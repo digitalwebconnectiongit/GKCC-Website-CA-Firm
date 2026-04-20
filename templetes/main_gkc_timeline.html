@@ -1,0 +1,232 @@
+{% extends 'main_gkc_base.html' %}
+{% block content %}
+
+
+<div style="margin-bottom:-44px;margin-top: 40px;margin: 0 auto;width: 78%;">
+    <h2 style="font-size: 38px;
+    margin-top: 130px;
+    margin-bottom:px;
+    text-align: center;
+    color: rgba(21, 62, 90, 1);" class="Risingsun_counts_heading">LEGACY </span></h2>
+  </div>
+
+    <div class="main_gkc_timeline-container">
+        <!-- Timeline Item 1 -->
+        <div class="main_gkc_timeline-item">
+            <div class="main_gkc_timeline-left">
+                <div class="main_gkc_timeline-year">1990</div>
+                <p class="main_gkc_timeline-text">Merger of Founder Firms:</p>
+                <div class="main_gkc_timeline-box" style="margin-left: 230px;">
+                    
+                </div>
+                <div class="main_gkc_timeline-line main_gkc_timeline-blue-line"></div>
+            </div>
+            <div class="main_gkc_timeline-right">
+                {% load static %}
+                <img src="{% static 'images/lagecy/lagecy1.png' %}" alt="1990">
+            </div>
+        </div>
+
+        <!-- Timeline Item 2 (Reversed) -->
+        <div class="main_gkc_timeline-item">
+            <div class="main_gkc_timeline-left">
+                <img src="{% static 'images/lagecy/lagecy2.png' %}" alt="1994">
+            </div>
+            <div class="main_gkc_timeline-right">
+                <div class="main_gkc_timeline-year">1994</div>
+                <p class="main_gkc_timeline-text">Merger of Founder Firms:</p>
+                <div class="main_gkc_timeline-box"></div>
+                <div class="main_gkc_timeline-line main_gkc_timeline-orange-line"></div>
+            </div>
+        </div>
+
+        <!-- Timeline Item 3 -->
+        <div class="main_gkc_timeline-item">
+            <div class="main_gkc_timeline-left">
+                <div class="main_gkc_timeline-year">1999</div>
+                <p class="main_gkc_timeline-text">Merger of Founder Firms:</p>
+                <div class="main_gkc_timeline-box" style="margin-left: 230px;"></div>
+                <div class="main_gkc_timeline-line main_gkc_timeline-blue-line"></div>
+            </div>
+            <div class="main_gkc_timeline-right">
+                <img src="{% static 'images/home_page/blogs1.png' %}" alt="1999">
+            </div>
+        </div>
+
+        <!-- Timeline Item 4 (Reversed) -->
+        <div class="main_gkc_timeline-item">
+            <div class="main_gkc_timeline-left">
+                <img src="{% static 'images/home_page/blogs1.png' %}" alt="2002">
+            </div>
+            <div class="main_gkc_timeline-right">
+                <div class="main_gkc_timeline-year">2002</div>
+                <p class="main_gkc_timeline-text">Merger of Founder Firms:</p>
+                <div class="main_gkc_timeline-box"></div>
+                <div class="main_gkc_timeline-line main_gkc_timeline-orange-line"></div>
+            </div>
+        </div>
+    </div>
+    <style>
+        /* Removed general body styles */
+        .main_gkc_timeline-container {
+            width: 86%;
+            margin: 0 auto;
+            position: relative;
+            padding: 20px 0;
+            margin-top: 50px;
+        }
+
+        /* Center Line */
+        .main_gkc_timeline-container:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 4px;
+            background: black;
+            transform: translateX(-50%);
+            z-index: 1;
+        }
+
+        /* Timeline Item */
+        .main_gkc_timeline-item {
+            display: flex;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        /* Left and Right Styling */
+        .main_gkc_timeline-left,
+        .main_gkc_timeline-right {
+            width: 45%;
+            position: relative;
+        }
+
+        /* Left Content */
+        .main_gkc_timeline-left {
+            text-align: right;
+            padding-right: 35px;
+        }
+
+        .main_gkc_timeline-left img {
+            width: 380px;
+            height: 249px;
+            margin-left: 80px;
+            border-radius: 5px;
+        }
+
+        /* Right Content */
+        .main_gkc_timeline-right {
+            text-align: left;
+            padding-left: 109px;
+        }
+
+        .main_gkc_timeline-right img {
+            width: 380px;
+            height: 249px;
+            margin-left: -4px;
+            border-radius: 5px;
+        }
+
+        /* Year, Text, Box, Line, and Circle */
+        .main_gkc_timeline-year {
+            font-size: 34px;
+            font-weight: bold;
+            margin-bottom: -14px;
+        }
+
+        .main_gkc_timeline-text {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .main_gkc_timeline-box {
+            width: 60%;
+            height: 100px;
+            border: 2px solid black;
+            border-radius: 5px;
+        }
+
+        .main_gkc_timeline-line {
+            height: 4px;
+            width: calc(73% + 20px);
+            margin-top: 10px;
+            position: relative;
+        }
+
+        .main_gkc_timeline-blue-line {
+            background-color: #0047ab;
+            margin-left: 209px;
+            height: 11px;
+        
+        }
+
+        .main_gkc_timeline-orange-line {
+            background-color: #ff6a00;
+            margin-left: -73px;
+            height: 10px;
+        }
+
+        .main_gkc_timeline-circle {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            border: 2px solid black;
+            border-radius: 50%;
+            top: 50%;
+            right: -10px;
+            background-color: white;
+            transform: translateY(-50%);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main_gkc_timeline-container {
+                width: 90%;
+            }
+
+            .main_gkc_timeline-item {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .main_gkc_timeline-left,
+            .main_gkc_timeline-right {
+                width: 100%;
+                text-align: center;
+                padding: 0;
+            }
+
+            .main_gkc_timeline-line {
+                width: 80%;
+                margin: 10px auto 0 auto;
+            }
+
+            .main_gkc_timeline-circle {
+                right: 50%;
+                transform: translate(50%, -50%);
+            }
+
+            .main_gkc_timeline-right img,
+            .main_gkc_timeline-left img {
+                width: 100%;
+            }
+
+            /* Hide center line for small devices */
+            .main_gkc_timeline-container:before {
+                display: none;
+            }
+
+            .main_gkc_timeline-blue-line {
+                display: none;
+            }
+    
+            .main_gkc_timeline-orange-line {
+                display: none;
+            }
+        }
+    </style>
+
+
+    {% endblock %}

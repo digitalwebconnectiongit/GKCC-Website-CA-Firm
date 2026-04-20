@@ -1,0 +1,982 @@
+{% extends 'base.html' %}
+{% block content %}
+
+
+
+
+
+<div class="top-image-section">
+    <div class="top-image-section-content">
+        <!-- <h3 class="top-image-section-heading" style="font-weight: 100;
+                    font-family: monospace;
+                    font-size: 30px;">WELCOME! START GROWING YOUR BUSINESS TODYA</h3> -->
+
+        <h2 class="top-image-section-subheading" style="font-size: 40px;"> Your Partner in Financial Growth</h2>
+        <h2 class="top-image-section-subheading" style="font-size: 40px;"> and Business Success </h2>
+
+        <!-- <p class="top-image-section-text">
+            This is some descriptive text that explains the purpose of this section.
+            The text is aligned to the left and <br> remains readable on all screen sizes.
+        </p> -->
+
+        <div class="top-image-section-buttons"><a href="{% url 'services' %}">
+                <button class="top-image-section-btn-primary">Our Services</button>
+            </a>
+
+            <button style="    background: rgb(235, 99, 32);" class="top-image-section-btn-secondary">Free
+                Consultant</button>
+        </div>
+        <!-- <form class="top-image-section-form">
+            <h1 style="text-align: center;">Let's Get in Touch</h1>
+            <input type="text" placeholder="Your Name">
+            <input type="Number" placeholder="Your Number">
+            <input type="text" placeholder="Your Country">
+            <textarea rows="4" placeholder="Type Your Message"></textarea>
+            <button type="submit">Submit</button>
+        </form> -->
+    </div>
+</div>
+
+<!-- <div class="our_services_div">
+    <h2 class="our_services_div_first">OUR SERVICES</h2>
+    <h1 class="our_services_div_second">Effective Services</h1>
+</div> -->
+
+<div class="card-container">
+    <!-- Card 1 -->
+    <div class="card" style="background: rgb(33 81 124);height: 428px;">
+        <div class="card-heading">Precision in Financial Planning</div>
+        <div class="card-text">We specialize in crafting detailed,
+            accurate financial plans for businesses and individuals.
+            Our deep understanding of financial intricacies ensures well-rounded strategies.
+            We focus on the numbers to guide your business toward long-term success.
+        </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card" style="background: rgb(10 53 92); margin-top: -30px;height: 473px;">
+        <div class="card-img">
+            <img src="https://cdn-icons-png.flaticon.com/256/1161/1161439.png" alt="Card Image 2">
+        </div>
+        <div class="card-heading" style="margin: 5px;">Proactive Problem Solving</div>
+        <div class="card-text">We anticipate potential financial challenges and address them before they arise.
+            Our team is one step ahead, providing practical solutions for complex issues.
+            With us, you can stay ahead of the curve and secure your finances.
+        </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="card" style="background: rgb(33 81 124);height: 428px;">
+        <div class="card-heading"> Personalized Client Service</div>
+        <div class="card-text">Every business has unique needs, and we tailor our services accordingly.
+            We take the time to understand your goals and provide bespoke financial solutions.
+            Our client-focused approach ensures your specific financial objectives are met.
+        </div>
+
+    </div>
+</div>
+
+
+<!-- 
+<div class="about_box-background-container">
+    <div class="about_box-content">
+        <div class="about_box-text">
+            Let's discuss about how we can help make your insurance better
+        </div>
+        <button class="about_box-button">
+            Get Started
+        </button>
+    </div>
+</div>     -->
+
+
+<div class="our_services_div">
+    <h2 class="our_services_div_first">OUR SERVICES</h2>
+    <h1 class="our_services_div_second">Effective Services</h1>
+</div>
+
+
+<div class="HomePage-main-container_top_box">
+    <div class="HomePage-main-container">
+        <!-- Left Section -->
+        <div class="HomePage-left-section">
+            <div style="background-color: rgb(35, 70, 109);;"
+                class="HomePage-card HomePage-green-card HomePage-left-card">
+                <div class="HomePage-left-card-header">
+                    <img class="HomePage-left-card-header_images"
+                        src="https://www.cac.net.in/blog/wp-content/uploads/2021/07/Business-Advisory-For-Freelancers-And-Smes.jpeg"
+                        alt="Management Consulting" class="HomePage-card-image">
+
+                </div>
+                <div>
+                    <h2 class="">Financial Strategy and Consulting</h2>
+                </div>
+                <div>
+                    <p class="HomePage-card-description">We specialize in providing tailored financial strategies that
+                        align with your business goals.
+                        Our consulting services help you navigate complex financial landscapes with clarity and
+                        precision.
+                        With our expert guidance, you can plan for sustainable growth and achieve your financial
+                        objectives.
+                    </p>
+                </div>
+            </div>
+        </div>
+        {% load static %}
+        <!-- Right Section -->
+        <div class="HomePage-right-section">
+            <div class="HomePage-slider">
+                <div class="HomePage-card">
+                    <img src="{% static 'images\home_page\Environment_Social_and_Governance.png' %}" alt="Home Icon"
+                        class="HomePage-card-image">
+                    <h2>Tax Planning and Compliance</h2>
+                    <p class="HomePage-right-section-p">Our tax experts ensure your business is fully
+                        compliant with all regulatory requirements.
+                        We optimize tax strategies to reduce liabilities while maximizing savings and returns.
+                        We provide proactive support, keeping you ahead of evolving tax laws and policies.
+                    </p>
+                </div>
+                <div class="HomePage-card">
+                    <img src="{% static 'images\home_page\risk-management.png' %}" alt="Home Icon"
+                        class="HomePage-card-image">
+                    <h2>Risk Assessment and Management</h2>
+                    <p class="HomePage-right-section-p">We help identify and mitigate financial risks that could impact
+                        your business.
+                        Our comprehensive risk management strategies ensure your financial stability and security.
+                        By understanding your unique needs, we offer personalized solutions to protect your assets.
+                    </p>
+                </div>
+                <div class="HomePage-card">
+                    <img src="https://cdn-icons-png.flaticon.com/256/2362/2362189.png" alt="Another Service"
+                        class="HomePage-card-image">
+                    <h2>Another Service</h2>
+                    <p class="HomePage-right-section-p">Description of the service here. Explain how it benefits users
+                        effectively.</p>
+                </div>
+            </div>
+            <div class="HomePage-slider-controls">
+                <button class="HomePage-prev"><i style="font-size:24px" class="fa">&#xf104;</i></button>
+                <button class="HomePage-next"><i style="font-size:24px" class="fa">&#xf105;</i></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="HomePage-main-container_top_box">
+    <div class="HomePage-main-container">
+        <!-- Left Section -->
+        <div class="HomePage-left-section">
+            <div style="background-color: rgb(235, 99, 32);"
+                class="HomePage-card HomePage-green-card HomePage-left-card">
+                <div class="HomePage-left-card-header">
+                    <img class="HomePage-left-card-header_images"
+                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFWiAO1zi5jvqZgrhJ7kj-MogXSzNsu8Yg1w&s"
+                        alt="Management Consulting" class="HomePage-card-image">
+
+                </div>
+                <div>
+                    <h2 class="">Financial Strategy Development</h2>
+                </div>
+                <div>
+                    <p class="HomePage-card-description">We design personalized financial strategies that align with
+                        your business vision.
+                        Our solutions ensure efficient resource allocation for sustainable growth.
+                        With expert guidance, we help businesses make informed, strategic decisions.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Section -->
+        <div class="HomePage-right-section">
+            <div class="HomePage-slider">
+                <div class="HomePage-card">
+                    <img src="{% static 'images\home_page\risk-management.png' %}" alt="Home Icon"
+                        class="HomePage-card-image">
+                    <h2>Business Restructuring and Optimizatione</h2>
+                    <p class="HomePage-right-section-p">We assist in streamlining your operations
+                        for improved efficiency and profitability.
+                        Our approach focuses on optimizing processes and reducing costs.
+                        We help you implement effective changes to drive long-term success.
+                    </p>
+                </div>
+                <div class="HomePage-card">
+                    <img src="{% static 'images\home_page\Environment_Social_and_Governance.png' %}" alt="Home Icon"
+                        class="HomePage-card-image">
+                    <h2>Financial Health Assessment</h2>
+                    <p class="HomePage-right-section-p">We evaluate your business’s financial
+                        status and provide actionable insights.
+                        Our detailed assessments identify strengths and areas for improvement.
+                        We deliver solutions that enhance your business’s financial well-being.
+                    </p>
+                </div>
+                <div class="HomePage-card">
+                    <img src="{% static 'images\home_page\Environment_Social_and_Governance.png' %}" alt="Home Icon"
+                        class="HomePage-card-image">
+                    <h2>Another Service</h2>
+                    <p class="HomePage-right-section-p">Description of the service here. Explain how it benefits users
+                        effectively.</p>
+                </div>
+            </div>
+            <div class="HomePage-slider-controls">
+                <button class="HomePage-prev"><i style="font-size:24px" class="fa">&#xf104;</i></button>
+                <button class="HomePage-next"><i style="font-size:24px" class="fa">&#xf105;</i></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const slider = document.querySelector('.HomePage-slider');
+        const nextButton = document.querySelector('.HomePage-next');
+        const prevButton = document.querySelector('.HomePage-prev');
+
+        nextButton.addEventListener('click', () => {
+            slider.scrollBy({ left: slider.offsetWidth, behavior: 'smooth' });
+        });
+
+        prevButton.addEventListener('click', () => {
+            slider.scrollBy({ left: -slider.offsetWidth, behavior: 'smooth' });
+        });
+
+        // Equalize the height of all cards
+        const cards = document.querySelectorAll('.HomePage-card');
+        let maxHeight = 0;
+        cards.forEach(card => {
+            card.style.height = 'auto'; // Reset height
+            maxHeight = Math.max(maxHeight, card.offsetHeight);
+        });
+        cards.forEach(card => {
+            card.style.height = `${maxHeight}px`; // Set all cards to the max height
+        });
+    });
+</script>
+
+<!-- 
+<div class="about_finbiz_container" style="margin-top: 100px;">
+    <img src="https://img.freepik.com/premium-photo/corporate-elevation-black-minds-motion-black-business-meeting-photo_960396-64967.jpg"
+        alt="Business Meeting">
+    <div class="about_finbiz_content">
+        <p class="about_finbiz_content_first_p">MODE ABOUT FINZBIZ</p>
+        <h1 class="about_finbiz_content_first_h1">Our Consulting For All Kind Of Finance Services</h1>
+        <p class="about_finbiz_content_second_p">
+            Molesting velit imperdiet parttitor at taciti penatibus tortor in sed curae urna lobortis ultricies
+            aptent integer bibendum parturient molestie risus.
+        </p>
+        <ul>
+            <li>
+                <h3>Global Insights</h3>
+                <p>Aliquet bibendum duis diam ultricies ruturn vulputate <br> platea lacinia tortor mollis nam dis.
+                </p>
+            </li>
+            <li>
+                <h3>Business Investment</h3>
+                <p>Aliquet bibendum duis diam ultricies ruturn vulputate <br> platea lacinia tortor mollis nam dis.
+                </p>
+            </li>
+            <li>
+                <h3>Yearly Calculations</h3>
+                <p>Aliquet bibendum duis diam ultricies ruturn vulputate <br> platea lacinia tortor mollis nam dis.
+                </p>
+            </li>
+        </ul>
+    </div>
+</div> -->
+
+
+<div class="about_finbiz_Second_container" style="margin-top: 100px;">
+    <img src="https://www.exceldashboardtemplates.com/wp-content/uploads/2015/09/Specific-RGB-Color-on-Company-Excel-Chart-and-Graph.png"
+        alt="Business Meeting">
+    <div class="about_finbiz_Second_content">
+        <p class="about_finbiz_Second_content_first_p">BUSSUNESS GROWTH</p>
+        <h1 class="about_finbiz_Second_content_first_h1">Business Growth: Advancing Your Financial Path</h1>
+        <p class="about_finbiz_Second_content_second_p">
+            We provide strategic financial advice to support your business’s growth and development.
+            Our solutions focus on improving profitability, optimizing operations, and minimizing financial risks.
+            With our guidance, you can make informed decisions that promote steady, long-term success.
+
+        </p>
+    </div>
+</div>
+
+
+
+<style>
+    .about_finbiz_Second_form_ani_container {
+        display: flex;
+        margin-left: auto;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 20px;
+        background-color: #234268;
+        padding: 20px;
+        border-radius: 10px;
+        margin: 20px;
+        width: 63%;
+        margin-right: auto;
+        margin-left: auto;
+        box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.5);
+    }
+
+    .about_finbiz_Second_form_ani_container img {
+        width: 28%;
+        height: auto;
+        border-radius: 10px;
+        object-fit: cover;
+        margin-top: -100px;
+    }
+</style>
+
+
+<style>
+    @import url('https://fonts.googleapis.com/css?family=Lato:300,400,700');
+
+    .home_mission_box-wrapper {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        padding: 20px;
+        width: 100%;
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    .home_mission_shape-box {
+        position: relative;
+        z-index: 1;
+        height: 430px;
+        box-shadow: 0 6px 30px 0 rgba(0, 0, 0, 0.12);
+        overflow: hidden;
+        width: 48%;
+    }
+
+    .home_mission_shape-box_half {
+        overflow: hidden;
+        text-align: left;
+    }
+
+    .home_mission_shape-box_half:before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        transform: skewY(19.5deg);
+        transform-origin: top left;
+        transition: transform 0.4s;
+        background: #fff;
+        z-index: 1;
+    }
+
+    .home_mission_shape-box>img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .home_mission_shape-box_half figcaption {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 0 30px 30px;
+        transition: transform 0.4s;
+        transform: translateY(100%);
+        z-index: 3;
+    }
+
+    .home_mission_shape-box_half figcaption .home_mission_show-cont {
+        position: absolute;
+        bottom: calc(100% + 30px);
+        left: 30px;
+        right: 30px;
+        transition: bottom 0.4s;
+    }
+
+    .home_mission_card-no {
+        font-size: 36px;
+        color: #ffa007;
+        margin: 10px 0;
+    }
+
+    .home_mission_card-main-title {
+        margin-top: 8px;
+        font-weight: 700;
+        font-size: 22px;
+        font-family: math;
+        color: #292b2c;
+    }
+
+    .home_mission_card-content {
+        color: #9f9f9f;
+        margin-top: 20px;
+        line-height: 22px;
+        font-size: 15px;
+    }
+
+    .home_mission_read-more-btn {
+        border: 2px solid #db3236;
+        font-size: 14px;
+        cursor: pointer;
+        padding: 10px 20px;
+        display: inline-block;
+        text-transform: uppercase;
+        letter-spacing: .08em;
+        font-weight: 600;
+        transition: all 0.3s;
+        background: #db3236;
+        color: #fff;
+        border-radius: 2px;
+        margin-top: 25px;
+        text-decoration: none;
+    }
+
+    .home_mission_read-more-btn:hover {
+        background: transparent;
+        color: #db3236;
+    }
+
+    .home_mission_shape-box_half>.home_mission_after {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        opacity: 0;
+        transition: opacity 0.4s;
+    }
+
+    /* Hover Effects */
+    .home_mission_shape-box_half:hover:before {
+        transform: skewY(20deg);
+    }
+
+    .home_mission_shape-box_half:hover figcaption {
+        transform: translateY(0);
+    }
+
+    .home_mission_shape-box_half:hover figcaption .home_mission_show-cont {
+        bottom: 100%;
+    }
+
+    .home_mission_shape-box_half:hover>.home_mission_after {
+        opacity: 1;
+    }
+
+    /* Responsive Styles */
+    @media (max-width: 768px) {
+        .home_mission_shape-box {
+            width: 100%;
+        }
+
+        .home_mission_shape-box_half figcaption {
+            padding: 20px;
+        }
+
+        .home_mission_card-no {
+            font-size: 28px;
+        }
+
+        .home_mission_card-main-title {
+            font-size: 20px;
+        }
+
+        .home_mission_card-content {
+            font-size: 14px;
+        }
+
+        .home_mission_read-more-btn {
+            font-size: 12px;
+            padding: 8px 16px;
+        }
+    }
+</style>
+<div class="home_mission_box-wrapper">
+    <figure class="home_mission_shape-box home_mission_shape-box_half">
+        <img src="https://img.freepik.com/free-vector/happy-corporate-man-done-his-job-as-vison-mission-celebrating-leadership-success-career-progress-concept-flat-illustration_1150-37407.jpg"
+            alt="Mission Image">
+        <figcaption>
+            <div class="home_mission_show-cont">
+                <h3 class="home_mission_card-no">Our Mission</h3>
+                <h4 class="home_mission_card-main-title">
+                    At GK Choksi, our mission is to provide expert financial services that empower
+                    businesses to make informed decisions.
+                    We aim to offer transparent, timely, and accurate advice in tax planning,
+                    compliance, and strategic financial management.
+                    Our goal is to help clients navigate the complexities of finance while
+                    achieving sustainable growth and financial security.
+
+            </div>
+            <a href="#" class="home_mission_read-more-btn">Read More</a>
+        </figcaption>
+        <span class="home_mission_after"></span>
+    </figure>
+    <figure class="home_mission_shape-box home_mission_shape-box_half">
+        <img src="https://img.freepik.com/free-vector/happy-corporate-man-done-his-job-as-vison-mission-celebrating-leadership-success-career-progress-concept-flat-illustration_1150-37407.jpg"
+            alt="Vision Image">
+        <figcaption>
+            <div class="home_mission_show-cont">
+                <h3 class="home_mission_card-no">Our Vision</h3>
+                <h4 class="home_mission_card-main-title">
+
+                    At GK Choksi, our vision is to become a trusted partner for businesses,
+                    offering innovative financial solutions that support long-term success.
+                    We strive to create lasting relationships by understanding each client’s
+                    unique needs and providing tailored, efficient financial services.
+                    With a commitment to integrity and excellence, GK Choksi aims to be the
+                    preferred CA firm for clients seeking reliable, strategic financial advice.
+
+
+                </h4>
+            </div>
+            <a href="#" class="home_mission_read-more-btn">Read More</a>
+        </figcaption>
+        <span class="home_mission_after"></span>
+    </figure>
+</div>
+
+
+
+
+<!-- 
+<div class="our_services_div">
+    <h2 class="our_services_div_first">OUR TEAM</h2> -->
+<!-- <h1 class="our_services_div_second">Effective Services</h1> -->
+<!-- </div> -->
+
+
+<!-- <div class="HomePage_pepoles_card-container">
+    <div class="HomePage_pepoles_card">
+        <div class="HomePage_pepoles_card-image">
+            <img src="https://static.everypixel.com/ep-gallerystock/1128/7181/7247/03361/11287181724703361572.jpg"
+                alt="Person 1">
+        </div>
+        <div class="HomePage_pepoles_card-info">
+            <h3 class="HomePage_pepoles_card-name">John Doe</h3>
+            <p class="HomePage_pepoles_card-job">Web Developer</p>
+            <div class="HomePage_pepoles_card-icons">
+                <i class="HomePage_pepoles_card-icon"><i style="font-size:24px" class="fa">&#xf08c;</i></i>
+                <i class="HomePage_pepoles_card-icon"><i style="font-size:24px" class="fa">&#xf0e0;</i></i>
+                <i class="HomePage_pepoles_card-icon"><i style="font-size:24px" class="fa">&#xf2bb;</i></i>
+            </div>
+        </div>
+    </div> -->
+<!-- <div class="HomePage_pepoles_card">
+        <div class="HomePage_pepoles_card-image">
+            <img src="https://img.freepik.com/free-photo/medium-shot-smiley-man-work_23-2149622834.jpg" alt="Person 2">
+        </div>
+        <div class="HomePage_pepoles_card-info">
+            <h3 class="HomePage_pepoles_card-name">Jane Smith</h3>
+            <p class="HomePage_pepoles_card-job">Graphic Designer</p>
+            <div class="HomePage_pepoles_card-icons">
+                <i class="HomePage_pepoles_card-icon"><i style="font-size:24px" class="fa">&#xf08c;</i></i>
+                <i class="HomePage_pepoles_card-icon"><i style="font-size:24px" class="fa">&#xf0e0;</i></i>
+                <i class="HomePage_pepoles_card-icon"><i style="font-size:24px" class="fa">&#xf2bb;</i></i>
+            </div>
+        </div>
+    </div> -->
+<!-- <div class="HomePage_pepoles_card">
+        <div class="HomePage_pepoles_card-image">
+            <img src="https://static.everypixel.com/ep-gallerystock/1128/7181/7247/03361/11287181724703361572.jpg"
+                alt="Person 1">
+        </div>
+        <div class="HomePage_pepoles_card-info">
+            <h3 class="HomePage_pepoles_card-name">John Doe</h3>
+            <p class="HomePage_pepoles_card-job">Web Developer</p>
+            <div class="HomePage_pepoles_card-icons">
+                <i class="HomePage_pepoles_card-icon"><i style="font-size:24px" class="fa">&#xf08c;</i></i>
+                <i class="HomePage_pepoles_card-icon"><i style="font-size:24px" class="fa">&#xf0e0;</i></i>
+                <i class="HomePage_pepoles_card-icon"><i style="font-size:24px" class="fa">&#xf2bb;</i></i>
+            </div>
+        </div>
+    </div>
+
+</div> -->
+
+
+
+
+
+
+<div class="card-container_third ">
+    {% load static %}
+    <!-- Card 1 -->
+    <div class="card_third">
+        <div class="card-img_third">
+            <!-- <img src="images\growth1.png" alt="Card Image 1"> -->
+            <img src="{% static 'images/growth1.png' %}" alt="Home Icon">
+        </div>
+        <div class="card-heading_third">Operational Efficiency</div>
+        <div class="card-text_third">Streamline processes to reduce overhead costs.</div>
+
+    </div>
+
+    <!-- Card 1 -->
+    <div class="card_third">
+        <div class="card-img_third">
+            <img src="{% static 'images/write1.png' %}" alt="Home Icon">
+        </div>
+        <div class="card-heading_third">Tax Planning</div>
+        <div class="card-text_third">Maximize tax savings through effective planning strategies.</div>
+
+    </div>
+
+
+    <!-- Card 1 -->
+    <div class="card_third">
+        <div class="card-img_third">
+            <img src="{% static 'images/success1.png' %}" alt="Home Icon">
+        </div>
+        <div class="card-heading_third">Sustainable Growthh</div>
+        <div class="card-text_third">Build a strong foundation for consistent long-term success.</div>
+
+    </div>
+    <!-- Card 1 -->
+    <div class="card_third">
+        <div class="card-img_third">
+            <img src="{% static 'images/growth_cak1.png' %}" alt="Home Icon">
+        </div>
+        <div class="card-heading_third"> Financial Forecastingg</div>
+        <div class="card-text_third">Use projections to anticipate future business needs.</div>
+
+    </div>
+
+
+    <!-- Card 1 -->
+    <div class="card_third">
+        <div class="card-img_third">
+            <!-- <img src="images\growth1.png" alt="Card Image 1"> -->
+            <img src="{% static 'images/growth1.png' %}" alt="Home Icon">
+        </div>
+        <div class="card-heading_third">Economic Resilience</div>
+        <div class="card-text_third">Ensure your business is prepared to handle economic fluctuations.
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+
+<div class="HomePageCount_card-container">
+    <!-- Card 1 -->
+    <div class="HomePageCount_card" data-count="100">
+        <div class="HomePageCount_logo">
+            <img src="https://cdn-icons-png.flaticon.com/256/12406/12406548.png" alt="Logo 1">
+        </div>
+        <div class="HomePageCount_counter">50 +</div>
+        <div class="HomePageCount_heading">Years of Service</div>
+    </div>
+    <!-- Card 2 -->
+    <div class="HomePageCount_card" data-count="150">
+        <div class="HomePageCount_logo">
+            <img src="https://cdn-icons-png.flaticon.com/256/1483/1483234.png" alt="Logo 2">
+        </div>
+        <div class="HomePageCount_counter">12 + </div>
+        <div class="HomePageCount_heading">Locations </div>
+    </div>
+    <!-- Card 3 -->
+    <div class="HomePageCount_card" data-count="80">
+        <div class="HomePageCount_logo">
+            <img src="https://cdn-icons-png.flaticon.com/256/2640/2640818.png" alt="Logo 3">
+        </div>
+        <div class="HomePageCount_counter">80 +</div>
+        <div class="HomePageCount_heading">Human Capital </div>
+    </div>
+    <!-- Card 4 -->
+    <div class="HomePageCount_card" data-count="120">
+        <div class="HomePageCount_logo">
+            <img src="https://cdn-icons-png.flaticon.com/256/11808/11808912.png" alt="Logo 4">
+        </div>
+        <div class="HomePageCount_counter">120 +</div>
+        <div class="HomePageCount_heading">Country Access</div>
+    </div>
+</div>
+
+
+<script src="script.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // Function to animate the counter
+        function animateCounter(card, targetCount) {
+            const counterElement = card.querySelector('.HomePageCount_counter');
+            let currentCount = 0;
+
+            // Interval to animate the counter
+            const interval = setInterval(function () {
+                if (currentCount < targetCount) {
+                    currentCount++;
+                    counterElement.textContent = currentCount;
+                } else {
+                    clearInterval(interval); // Stop when we reach the target count
+                }
+            }, 10); // Update the counter every 10ms (adjust for speed)
+        }
+
+        // Set the default counter values when the page is loaded
+        const cards = document.querySelectorAll('.HomePageCount_card');
+        cards.forEach(function (card) {
+            const targetCount = parseInt(card.getAttribute('data-count'));
+            card.querySelector('.HomePageCount_counter').textContent = targetCount;
+        });
+
+        // Add hover event listener to each card
+
+    });
+
+
+</script>
+
+
+
+<div class="our_services_div" style="text-align: center;">
+    <h2 class="our_services_div_first">POPULERS PROJECTS </h2>
+    <h1 class="our_services_div_second">Our Complited Projects </h1>
+</div>
+
+<div class="slider-wrapper">
+    <div class="slider-header-container">
+
+
+        <div class="top-arrows">
+            <div class="top-arrow left" onclick="prevSlide()">&#10094;</div>
+            <div class="slide-counter" id="slideCounter">1/3</div>
+            <div class="top-arrow right" onclick="nextSlide()">&#10095;</div>
+        </div>
+    </div>
+    <div class="slider-container">
+        <div class="slider">
+            <!-- Slide 1 -->
+            <div class="slide">
+                <div class="slide-image"
+                    style="background-image: url('https://blogimage.vantagecircle.com/content/images/2024/04/Team-Building-Activities-for-Higher-Productivity.webp');">
+                </div>
+                <div class="slide-content">
+                    <img style="width: 110px;" src="images\slider_growth_1.png">
+                    <h2>Growth Solution</h2>
+                    <p>Social media can be used for paid advertising, which can be targeted and optimized. Social media
+                        can also be used to leverage reviews, which can create a word-of-mouth effect</p>
+                    <button>Learn More</button>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="slide">
+                <div class="slide-image"
+                    style="background-image: url('https://www.stambaughness.com/wp-content/uploads/2020/07/project-management-office-old-new-810x650-1-2.jpg');">
+                </div>
+                <div class="slide-content">
+                    <img style="width: 110px;" src="images\slider_mon2.png">
+                    <h2>Money Make Solution</h2>
+                    <p>Social media can be used for paid advertising, which can be targeted and optimized. Social media
+                        can also be used to leverage reviews, which can create a word-of-mouth effect</p>
+                    <button>Learn More</button>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="slide">
+                <div class="slide-image"
+                    style="background-image: url('https://cdn.leantime.io/wp-content/uploads/2024/01/project-collaborative-tool-1024x585.jpg');">
+                </div>
+                <div class="slide-content">
+                    <img style="width: 110px;" src="images\slider_p3.png">
+                    <h2>Peoples Grow Gujrat</h2>
+                    <p>
+                        Slide 3 Description with additional text to demonstrate dynamic height adjustment for content.
+                        This ensures
+                        slides maintain a uniform height based on the tallest content.
+                    </p>
+                    <button>Learn More</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+<div>
+    <h2 style="    text-align: center;
+    margin-top: 120px;
+    margin-bottom: 70px;
+    font-weight: 600;
+    color: green;">INDUSTRIES </h2>
+</div>
+
+
+
+{% load static %}
+<div class="home_page_industry_container_top_bax">
+    <div class="home_page_industry_container">
+        <div class="home_page_industry_card">
+            <div class="home_page_industry_icon"><img src="{% static 'images/home_page/flight.png' %}" alt="Aviation">
+            </div>
+            <div class="home_page_industry_heading">Aviation</div>
+        </div>
+        <div class="home_page_industry_card">
+            <div class="home_page_industry_icon"><img src="{% static 'images/home_page/car-autometion.png' %}"
+                    alt="Automobiles"></div>
+            <div class="home_page_industry_heading">Automobiles</div>
+        </div>
+        <div class="home_page_industry_card">
+            <div class="home_page_industry_icon"><img src="{% static 'images/home_page/marketing.png' %}"
+                    alt="BPO / KPO"></div>
+            <div class="home_page_industry_heading">BPO / KPO</div>
+        </div>
+        <div class="home_page_industry_card">
+            <div class="home_page_industry_icon"><img src="{% static 'images/home_page/real_estate.png' %}"
+                    alt="Real Estate"></div>
+            <div class="home_page_industry_heading">Real Estate</div>
+        </div>
+        <div class="home_page_industry_card">
+            <div class="home_page_industry_icon"><img src="{% static 'images/home_page/engineering_steel.png' %}"
+                    alt="Engineering Steel"></div>
+            <div class="home_page_industry_heading">Engineering Steel</div>
+        </div>
+        <div class="home_page_industry_card">
+            <div class="home_page_industry_icon"><img src="{% static 'images/home_page/counsumers.png' %}"
+                    alt="Consumers"></div>
+            <div class="home_page_industry_heading">Consumers</div>
+        </div>
+        <div class="home_page_industry_card">
+            <div class="home_page_industry_icon"><img src="{% static 'images/home_page/energy_evn.png' %}"
+                    alt="Energy Environments"></div>
+            <div class="home_page_industry_heading">Energy Environments</div>
+        </div>
+        <div class="home_page_industry_card">
+            <div class="home_page_industry_icon"><img src="{% static 'images/home_page/hospital.png' %}"
+                    alt="Hospitality"></div>
+            <div class="home_page_industry_heading">Hospitality</div>
+        </div>
+        <div class="home_page_industry_card">
+            <div class="home_page_industry_icon"><img src="{% static 'images/home_page/infrastructures.png' %}"
+                    alt="Infrastructures"></div>
+            <div class="home_page_industry_heading">Infrastructures</div>
+        </div>
+        <div class="home_page_industry_card">
+            <div class="home_page_industry_icon"><img src="{% static 'images/home_page/consulting_Engineer.png' %}"
+                    alt="Consulting Engineer"></div>
+            <div class="home_page_industry_heading">Consulting Engineer</div>
+        </div>
+        <div class="home_page_industry_card">
+            <div class="home_page_industry_icon"><img src="{% static 'images/home_page/financial_services.png' %}"
+                    alt="Financial Services"></div>
+            <div class="home_page_industry_heading">Financial Services</div>
+        </div>
+        <div class="home_page_industry_card">
+            <div class="home_page_industry_icon"><img src="{% static 'images/home_page/banking.png' %}"
+                    alt="Banking and NBSC"></div>
+            <div class="home_page_industry_heading">Banking and NBSC</div>
+        </div>
+        <div class="home_page_industry_card">
+            <div class="home_page_industry_icon"><img src="{% static 'images/home_page/it.png' %}"
+                    alt="Information Technology"></div>
+            <div class="home_page_industry_heading">Information Technology</div>
+        </div>
+        <div class="home_page_industry_card">
+            <div class="home_page_industry_icon"><img src="{% static 'images/home_page/manufacturing.png' %}"
+                    alt="Manufacturing"></div>
+            <div class="home_page_industry_heading">Manufacturing</div>
+        </div>
+        <div class="home_page_industry_card">
+            <div class="home_page_industry_icon"><img src="{% static 'images/home_page/pharmaculture.png' %}"
+                    alt="Pharmaculture"></div>
+            <div class="home_page_industry_heading">Pharmaculture</div>
+        </div>
+        <div class="home_page_industry_card">
+            <div class="home_page_industry_icon"><img src="{% static 'images/home_page/mining.png' %}" alt="Mining">
+            </div>
+            <div class="home_page_industry_heading">Mining</div>
+        </div>
+    </div>
+</div>
+
+
+<!-- <div class="card-container_five"> -->
+
+<!-- Card 1 -->
+<!-- <div class="card_five">
+        <div class="card-img_five" style="display: flex;">
+            <img src="https://bcassetcdn.com/public/blog/wp-content/uploads/2023/01/23175242/Facebook-Logo-Meaning-1024x360.jpg"
+                alt="Card Image 1">
+              
+        </div>
+
+    </div> -->
+
+<!-- Card 1 -->
+<!-- <div class="card_five">
+        <div class="card-img_five">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqkrzqLXs0B4LufnLJZiDBVFErYmy6sDMK5XvulJjZpU9TVNGLlCOjkgZfxJwb_qT2icE&usqp=CAU"
+                alt="Card Image 1">
+        </div>
+
+    </div> -->
+
+<!-- </div> -->
+
+
+
+
+
+
+
+<div style="text-align: center;" class="card_six_Heading_main_dix">
+    <p class="card_six_top_text">BLOGS POST</p>
+    <h1 class="card_six_top_heading">News & Updates </h1>
+</div>
+
+
+
+<div class="card-container_six ">
+    <!-- Card 1 -->
+    <div class="card_six ">
+        <div class="card-img_six ">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqUvzVg0v_uuAKcZfzFWxyhm3kWsyZMWgWAw&s"
+                alt="Card Image 1">
+        </div>
+        <div class="card-heading_six "><span>BUSINESS OLUTION </span> / <span>BY DEVID DOLENE </span></div>
+        <div class="card-text_six ">This is some text for card 1. You can describe the content here.</div>
+        <button class="card-button_six ">Read More . . . . .</button>
+    </div>
+
+
+    <!-- Card 1 -->
+    <div class="card_six ">
+        <div class="card-img_six ">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTe7kBWQ4QFmDLadrgp0jPKMQv2OLc_ttG-sg&s"
+                alt="Card Image 1">
+        </div>
+        <div class="card-heading_six "><span>BUSINESS OLUTION </span> / <span>BY DEVID DOLENE </span></div>
+        <div class="card-text_six ">This is some text for card 1. You can describe the content here.</div>
+        <button class="card-button_six ">Read More . . . . .</button>
+    </div>
+
+    <div class="card_six ">
+        <div class="card-img_six ">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTe7kBWQ4QFmDLadrgp0jPKMQv2OLc_ttG-sg&s"
+                alt="Card Image 1">
+        </div>
+        <div class="card-heading_six "><span>BUSINESS OLUTION </span> / <span>BY DEVID DOLENE </span></div>
+        <div class="card-text_six ">This is some text for card 1. You can describe the content here.</div>
+        <button class="card-button_six ">Read More . . . . .</button>
+    </div>
+</div>
+
+
+
+
+
+{% endblock %}

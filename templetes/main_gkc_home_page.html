@@ -1,0 +1,1969 @@
+{% extends 'main_gkc_base.html' %}
+{% block content %}
+
+
+
+
+ <!-- top slider section  -->
+
+  <!-- Slider Container..................................... -->
+  <style>
+    /* Basic Slider Styles */
+    .GKC_top_sliders_container {
+      position: relative;
+      margin: 5rem auto 0;
+      width: 98%;
+      height: 600px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+  
+    .GKC_top_sliders_slides {
+      display: flex;
+      transition: transform 1s ease-in-out;
+    }
+  
+    .GKC_top_sliders_slide {
+      display: flex;
+      min-width: 100%;
+      position: relative;
+    }
+  
+    /* Left side background */
+    .left-side {
+      width: 48%;
+      background-color: rgba(21, 62, 90, 1); /* Left side background color */
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      color: white;
+    }
+  
+    .left-side h2 {
+      margin: 0 0 0.5rem;
+      font-size: 2.6rem;
+    }
+  
+    .left-side p {
+      margin: 0 0 1rem;
+      font-size: 26px;
+    }
+  
+    .left-side button {
+    padding: 11px 28px;
+    color: white;
+    width: 230px;
+    border: none;
+    font-size: 20px;
+    margin: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    }
+  
+    .left-side button:hover {
+      background: darkblue;
+    }
+  
+    /* Right side image */
+    .right-side {
+      width: 60%;
+    }
+  
+    .right-side img {
+      width: 100%;
+      height: 600px;
+      object-fit: cover;
+    }
+  
+    /* Triangle shape (between left and right sections) */
+    .triangle-right {
+      width: 0;
+      margin-top: -49px;
+      height: 0;
+      border-top: 314px solid transparent;
+      border-left: 87px solid rgba(21, 62, 90, 1);
+      border-bottom: 314px solid transparent;
+      position: absolute;
+      top: 50%;
+      left: 44%;
+    transform: translateY(-50%);
+    
+}
+.triangle-right-second{
+  width: 0;
+      margin-top: -49px;
+      height: 0;
+      border-top: 314px solid transparent;
+      border-left: 87px solid rgb(244, 139, 10);
+      border-bottom: 314px solid transparent;
+      position: absolute;
+      top: 50%;
+    left: 45%;
+    transform: translateY(-50%);
+}
+* {
+    }
+  
+    /* Slider change transition effect */
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+  
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  
+    .GKC_top_sliders_slide.active .GKC_top_sliders_content {
+      animation: slideIn 0.8s ease-out;
+    }
+  
+    /* Add smooth transition for the sliding effect */
+    .GKC_top_sliders_slides {
+      display: flex;
+      transition: transform 1s ease-in-out;
+      /* Smoother animation */
+    }
+  
+    .GKC_top_sliders_content {
+      transition: opacity 0.5s ease-in-out;
+      /* Fade effect on content */
+    }
+  
+    /* Slider container */
+    .GKC_top_sliders_container {
+      position: relative;
+      margin: 5rem auto 0;
+      width: 98%;
+      height: 500px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      perspective: 1000px;
+      /* For 3D effect */
+    }
+  
+    .curtain {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      /* Semi-transparent overlay */
+      z-index: 15;
+      /* Above slides */
+      transform: translateY(-100%);
+      /* Start hidden */
+      animation: curtainEffect 1s ease-in-out forwards;
+      /* Apply animation */
+    }
+  
+    /* Curtain animation */
+    @keyframes curtainEffect {
+      0% {
+        transform: translateY(-100%);
+      }
+  
+      50% {
+        transform: translateY(0);
+      }
+  
+      100% {
+        transform: translateY(100%);
+      }
+    }
+  
+    /* Responsive styles */
+    @media (max-width: 768px) {
+      .left-side {
+        width: 100%;
+        padding: 1rem;
+        text-align: center;
+      }
+  
+      .right-side {
+        width: 100%;
+      }
+  
+      .right-side img {
+        height: 350px; /* Adjust height for smaller screens */
+      }
+  
+      .left-side h2 {
+        font-size: 1.0rem;
+      }
+  
+      .left-side p {
+        font-size: 12px;
+      }
+  
+      .left-side button {
+        font-size: 10px;
+        padding: 10px 30px;
+        width: 130px;
+      }
+  
+      /* Hide the triangle on smaller screens */
+      .triangle-right {
+        display: none;
+      }
+      .triangle-right-second{
+        display: none;
+      }
+      .GKC_top_sliders_container {
+        position: relative;
+        margin: 3rem auto 0;
+        width: 98%;
+        height: 302px;
+        overflow: hidden;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        perspective: 1000px;
+    }
+    }
+  
+    @media (max-width: 480px) {
+      .left-side {
+        width: 100%;
+      }
+  
+      .right-side img {
+        height: 300px; /* Further adjust height for very small screens */
+      }
+  
+      /* Hide the triangle on very small screens */
+      .triangle-right {
+        display: none;
+      }
+      .triangle-right-second{
+        display: none;
+      }
+      .GKC_top_sliders_container {
+        position: relative;
+        margin: 3rem auto 0;
+        width: 98%;
+        height: 302px;
+        overflow: hidden;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        perspective: 1000px;
+    }
+    }
+  </style>
+  
+  <div class="GKC_top_sliders_container">
+    <div class="GKC_top_sliders_slides">
+      <!-- Slide 1 -->
+      <div class="GKC_top_sliders_slide">
+        <div class="left-side">
+          <h2>TAX AND LITIGATION SUPPORT</h2>
+          <p>Managing tax strategy in the wake of today's challenges.</p>
+          <!-- <button style="background-color: #3b3b9b;">Learn More</button> -->
+          <button style="background-color: #ff9012;">Learn More</button>
+        </div>
+        <div class="triangle-right-second"></div> 
+        <div class="triangle-right"></div> <!-- Triangle between left and right -->
+        
+        <div class="right-side">
+          {% load static %}
+          
+          <img
+           src="{% static 'images/home_page/slider1.png' %}" alt="Partners Image" alt="Slide 1">
+        </div>
+      </div>
+      <!-- Slide 2 -->
+      <div class="GKC_top_sliders_slide">
+        <div class="left-side">
+          <h2>TRANSACTION PROCESSING AND ADVISORY</h2>
+          <p>We gain an understanding of your purpose in making decisions.</p>
+          <!-- <button style="background-color: #3b3b9b;">Learn More</button> -->
+          <button style="background-color: #ff9012;">Learn More</button>
+        </div>
+        <div class="triangle-right-second"></div> 
+        <div class="triangle-right"></div> <!-- Triangle between left and right -->
+
+        <div class="right-side">
+          <img  src="{% static 'images/home_page/slider3.jpeg' %}" alt="Partners Image" alt="Slide 1">
+        </div>
+      </div>
+      <!-- Slide 3 -->
+      <div class="GKC_top_sliders_slide">
+        <div class="left-side">
+          <h2>AUDIT AND ASSURANCE</h2>
+          <p>Globalization of the Indian economy has been a major factor in business growth.</p>
+          <!-- <button style="background-color: #3b3b9b;">Learn More</button> -->
+          <button style="background-color: #ff9012;">Learn More</button>
+        </div>
+        <div class="triangle-right-second"></div> 
+        <div class="triangle-right"></div> <!-- Triangle between left and right -->
+
+        
+        <div class="right-side">
+        <img  src="{% static 'images/home_page/slider2.jpeg' %}" alt="Partners Image" alt="Slide 1">
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    // Check if the page is being reloaded (for first load only)
+    if (!localStorage.getItem("pageLoaded")) {
+      // Set a flag in localStorage to avoid animation repetition
+      localStorage.setItem("pageLoaded", "true");
+  
+      // Add animations on load
+      document.querySelector('.GKC_top_sliders_container').classList.add('animate-on-load');
+      const contentElements = document.querySelectorAll('.GKC_top_sliders_content');
+      contentElements.forEach(content => {
+        content.classList.add('animate-on-load-text');
+      });
+    }
+  
+    // Clear the flag after the page is loaded and animations are done
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        localStorage.removeItem("pageLoaded");
+      }, 1000); // Remove flag after 1 second (matches the animation duration)
+    });
+  
+    let currentIndex = 0;
+    const slides = document.querySelectorAll('.GKC_top_sliders_slide');
+    const slidesContainer = document.querySelector('.GKC_top_sliders_slides');
+  
+    function showNextSlide() {
+      slides[currentIndex].classList.remove('active');
+      currentIndex = (currentIndex + 1) % slides.length;
+      slidesContainer.style.transform = `translateX(-${currentIndex * 100}%)`;
+      slides[currentIndex].classList.add('active');
+    }
+  
+    // Initialize the first slide as active
+    slides[0].classList.add('active');
+  
+    // Start the interval for automatic sliding (but no animations triggered here)
+    setInterval(showNextSlide, 5000); // Change slide every 3 seconds
+  </script>
+  
+  
+
+
+
+<!-- Countion card ..........section ....... -->
+<style>
+  .home_counting_cards_container {
+      width: 90%;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 31px;
+      margin-top: 70px;
+  }
+
+  .home_counting_cards_card {
+      flex: 1 1 22%;
+      background-color: #ffffff;
+      border: 3px solid #000000;
+      border-radius: 15px;
+      box-shadow: 0 4px 5px rgba(0, 7, 5, 0.5);
+      text-align: center;
+      display: flex;
+      padding: 20px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      flex-direction: row;
+      align-items: center;
+  }
+
+  .home_counting_cards_card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
+  }
+
+  .home_counting_cards_image {
+      width: 60px;
+      height: 60px;
+      margin-right: 20px;
+  }
+
+  .home_counting_cards_number {
+      font-size: 2.6rem;
+      color: #000000;
+      font-weight: bold;
+      margin-bottom: 10px;
+  }
+
+  .home_counting_cards_heading {
+      font-size: 26px;
+      color: #141313;
+      margin: 0;
+      font-weight: 600;
+  }
+
+  .home_counting_cards_heading_text {
+      font-size: 18px;
+      color: #141313;
+      margin-top: 4px;
+      font-weight: 600;
+  }
+
+  .home_counting_cards_underline {
+      width: 195px;
+      height: 3px;
+      background-color: #ff5722;
+  }
+
+  .home_counting_cards_learn_more {
+      font-size: 1rem;
+      color: #007bff;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s ease;
+  }
+
+  .home_counting_cards_learn_more:hover {
+      color: #0056b3;
+  }
+
+  /* Responsive styles */
+  @media (max-width: 768px) {
+      .home_counting_cards_card {
+          flex: 1 1 calc(50% - 20px);
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+      }
+
+      .home_counting_cards_image {
+          margin-right: 0;
+          margin-bottom: 15px;
+      }
+
+      .home_counting_cards_heading {
+          font-size: 22px;
+      }
+
+      .home_counting_cards_heading_text {
+          font-size: 16px;
+      }
+  }
+
+  @media (max-width: 480px) {
+      .home_counting_cards_card {
+          flex: 1 1 100%;
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+      }
+
+      .home_counting_cards_image {
+          width: 50px;
+          height: 50px;
+          margin-bottom: 10px;
+      }
+
+      .home_counting_cards_number {
+          font-size: 2rem;
+      }
+
+      .home_counting_cards_heading {
+          font-size: 20px;
+      }
+
+      .home_counting_cards_heading_text {
+          font-size: 14px;
+      }
+  }
+</style>
+
+<div class="home_counting_cards_container">
+  <!-- Card 1 -->
+  <div class="home_counting_cards_card">
+      <div class="home_counting_cards_image">
+          {% load static %}
+          <img src="{% static 'images/home_card/card1.png' %}" alt="Partners Image" style="width: 100%; height: 100%; object-fit: contain;">
+      </div>
+      <div>
+          <div class="home_counting_cards_number">
+              <span id="number1">0</span>+
+          </div>
+          <div class="home_counting_cards_heading">
+              Partners
+          </div>
+        
+      </div>
+  </div>
+  <!-- Card 2 -->
+  <div class="home_counting_cards_card">
+      <div class="home_counting_cards_image">
+          {% load static %}
+          <img src="{% static 'images/home_card/card2.jpg' %}" alt="Teams Image" style="width: 100%; height: 100%; object-fit: contain;">
+      </div>
+      <div>
+          <div class="home_counting_cards_number">
+              <span id="number2">0</span>+
+          </div>
+          <div class="home_counting_cards_heading">
+              Teams
+          </div>
+      </div>
+  </div>
+  <!-- Card 3 -->
+  <div class="home_counting_cards_card">
+      <div class="home_counting_cards_image">
+          {% load static %}
+          <img src="{% static 'images/home_card/card3.png' %}" alt="Location Image" style="width: 100%; height: 100%; object-fit: contain;">
+      </div>
+      <div>
+          <div class="home_counting_cards_number">
+              <span id="number3">0</span>+
+          </div>
+          <div class="home_counting_cards_heading">
+              Location
+          </div>
+      </div>
+  </div>
+  <!-- Card 4 -->
+  <div class="home_counting_cards_card">
+      <div class="home_counting_cards_image">
+          {% load static %}
+          <img src="{% static 'images/home_card/card4.png' %}" alt="Associates Image" style="width: 100%; height: 100%; object-fit: contain;">
+      </div>
+      <div>
+          <div class="home_counting_cards_number">
+              <span id="number4">0</span>+
+          </div>
+          <div class="home_counting_cards_heading">
+              Associates
+          </div>
+      </div>
+  </div>
+</div>
+
+<script>
+  function animateCount(elementId, start, end, duration) {
+      let startTime = null;
+      const element = document.getElementById(elementId);
+
+      function countUp(timestamp) {
+          if (!startTime) startTime = timestamp;
+          const progress = timestamp - startTime;
+          const currentCount = Math.min(Math.floor(progress / duration * (end - start) + start), end);
+          element.textContent = currentCount;
+
+          if (progress < duration) {
+              requestAnimationFrame(countUp);
+          }
+      }
+
+      requestAnimationFrame(countUp);
+  }
+
+  // Initialize the count animations
+  window.onload = () => {
+      animateCount('number1', 0, 8, 1000);  // Count from 0 to 8 in 1 second
+      animateCount('number2', 0, 21, 1000);  // Count from 0 to 21 in 1 second
+      animateCount('number3', 0, 10, 1000);  // Count from 0 to 10 in 1 second
+      animateCount('number4', 0, 2, 1000);   // Count from 0 to 2 in 1 second
+  };
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Mission Vision Section ...................... -->
+
+<style>
+    
+
+
+    .home_mission_vision_section {
+      width: 90%;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 20px 0;
+      position: relative;
+      gap: 110px;
+      margin-top: 70px;
+    }
+
+    .home_mission_vision_section_left,
+    .home_mission_vision_section_right {
+      flex: 1;
+      border: 1px solid;
+      box-shadow: 0 4px 5px rgba(0, 7, 5, 0.5);
+      text-align: center;
+      padding: 10px;
+      position: relative;
+      background-color: #ffffff;
+      border-radius: 18px;
+
+
+
+    }
+
+    .home_mission_vision_section_left img,
+    .home_mission_vision_section_right img {
+      width: 457px;
+      height: 334px;
+      margin-top: 18px;
+      margin-left: 60px;
+      margin-bottom: 20px;
+    }
+
+    /* Centered Heading Over the Image */
+    .home_mission_vision_section_left .home_mission_vision_section_heading,
+    .home_mission_vision_section_right .home_mission_vision_section_heading {
+      position: absolute;
+      top: 10%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 24px;
+      color: #fff;
+      padding: 5px 15px;
+      border-radius: 5px;
+      z-index: 1;
+    }
+
+    .home_mission_vision_section_left h2,
+    .home_mission_vision_section_right h2 {
+      font-size: 30px;
+      color: #0056b3;
+      margin-top: -170px;
+      text-align: left;
+      margin-left: 76px;
+      /* color: #333; */
+      margin-bottom: 10px;
+
+    }
+
+    .home_mission_vision_section_left p,
+    .home_mission_vision_section_right p {
+      font-size: 24px;
+      text-align: justify;
+      color: #171717;
+      padding-right: 55px;
+      /* text-align: left; */
+      border-radius: 19px;
+      margin-right: 45px;
+      margin-top: -153px;
+      margin-bottom: 20px;
+      margin-left: 35px;
+      line-height: 1.6;
+      background-image: url(https://img.freepik.com/free-photo/cement-texture_1194-6523.jpg);
+      padding: 24px;
+      box-shadow: 0 4px 5px rgba(0, 7, 5, 0.5);
+    }
+
+    .home_mission_vision_section_top_icon {
+      width: 145px;
+      margin-left: -142px;
+      margin-top: -31px;
+      height: 145px;
+    }
+
+    @media (max-width: 1028px) {
+      .home_mission_vision_section {
+        flex-direction: column;
+        width: 90%;
+      }
+
+      .home_mission_vision_section_left h2,
+      .home_mission_vision_section_right h2 {
+        font-size: 32px;
+        color: #0056b3;
+        margin-top: -62px;
+        text-align: left;
+        margin-left: 76px;
+        /* color: #333; */
+        margin-bottom: 10px;
+      }
+
+      .home_mission_vision_section_left,
+      .home_mission_vision_section_right {
+        flex: none;
+        width: 91%;
+        margin-bottom: 20px;
+      }
+
+      .home_mission_vision_section_left img,
+      .home_mission_vision_section_right img {
+        width: 200px;
+        height: 200px;
+        margin-left: -48px;
+        margin-bottom: 20px;
+      }
+
+      .home_mission_vision_section_left .home_mission_vision_section_heading,
+      .home_mission_vision_section_right .home_mission_vision_section_heading {
+        font-size: 20px;
+        top: 8%;
+      }
+    }
+
+
+    .home_mission_vision_section_heading_small_logo{
+
+    }
+    @media (max-width: 768px) {
+
+      .home_mission_vision_section_left h2,
+      .home_mission_vision_section_right h2 {
+        font-size: 20px;
+        margin-top: -20px;
+      }
+
+      .home_mission_vision_section_left p,
+      .home_mission_vision_section_right p {
+        font-size: 14px;
+      }
+
+      .home_mission_vision_section_left .home_mission_vision_section_heading,
+      .home_mission_vision_section_right .home_mission_vision_section_heading {
+        font-size: 18px;
+        top: 6%;
+      }
+
+      .home_mission_vision_section_top_icon {
+        width: 145px;
+        margin-left: -142px;
+        margin-top: -31px;
+        height: 145px;
+      }
+    }
+
+    @media (max-width: 480px) {
+
+      .home_mission_vision_section_left h2,
+      .home_mission_vision_section_right h2 {
+        font-size: 18px;
+        width: 200px;
+
+      }
+      .home_mission_vision_section_left img, .home_mission_vision_section_right img {
+        width: 195px;
+        visibility: hidden;
+        height: 120px;
+        margin-left: -18px;
+    }
+
+      .home_mission_vision_section_left p,
+      .home_mission_vision_section_right p {
+        margin-top: -87px;
+        font-size: 13px;
+      }
+
+      .home_mission_vision_section_left img,
+      .home_mission_vision_section_right img {
+        width: 195px;
+        height: 120px;
+        margin-left: -18px;
+      }
+
+      .home_mission_vision_section_top_icon {
+        width: 145px;
+        margin-left: -142px;
+        margin-top: -31px;
+        height: 145px;
+      }
+
+      .home_mission_vision_section_left .home_mission_vision_section_heading,
+      .home_mission_vision_section_right .home_mission_vision_section_heading {
+        font-size: 16px;
+        top: 5%;
+      }
+    }
+
+    .home_mission_vision_section_learnmore_btn {
+      background-color: #f06306;
+      border: none;
+      padding: 13px;
+      width: 216px;
+      margin-bottom: 35px;
+      font-size: 16px;
+      color: white;
+      font-weight: 600;
+    }
+
+</style>
+
+<div class="home_mission_vision_section">
+    <div class="home_mission_vision_section_right">
+      <div class="home_mission_vision_section_heading" ><img class="home_mission_vision_section_heading_small_logo" class="home_mission_vision_section_top_icon"
+                                                                 style="width: 145px;
+                                                                  margin-left: -345px;
+                                                                  margin-top: -31px;
+                                                                  height: 145px;"
+          src="{% static 'images/mission/missionicon.png' %}">
+        <h2 style="margin-top: -109px;">Our Mission</h2>
+      </div>
+      {% load static %}
+      <img src="{% static 'images/mission/mission2.png' %}" alt="My Image">
+
+      <p style="background-image: url('https://img.freepik.com/free-photo/cement-texture_1194-6523.jpg');">
+        At G.K. Choksi & Co., our mission is to provide reliable and 
+        personalized financial and legal solutions that help businesses 
+        grow and stay compliant. We are committed to delivering excellence, integrity,
+         and value through our expertise and client-focused approach.
+        <br><br>
+        <span style="background-color: rgba(255, 106, 0, 1);font-size: 20px; padding: 11px; border-radius: 5px;  color: white;border: 1px solid black;">Learn More</span>
+      </p>
+      <!-- <p><button class="home_mission_vision_section_learnmore_btn">LEARN MORE</button></p> -->
+    </div>
+    <div class="home_mission_vision_section_right">
+      <div class="home_mission_vision_section_heading"><img class="home_mission_vision_section_top_icon" style="width: 145px;
+                                                                  margin-left: -345px;
+                                                                  margin-top: -31px;
+                                                                  height: 145px;"
+          src="{% static 'images/mission/visionicon.png' %}">
+        <h2 style="margin-top: -109px;">Our Vision</h2>
+      </div>
+      {% load static %}
+      <img src="{% static 'images/mission/mission2.png' %}" alt="My Image">
+
+      <p style="background-image: url('https://img.freepik.com/free-photo/cement-texture_1194-6523.jpg');">
+        Our vision is to be a trusted partner for businesses and individuals,
+         offering innovative and transparent solutions in financial, corporate, and legal advisory.
+         We aim to simplify complexities and empower our clients to achieve long-term success.
+        <br><br>
+        <span style="background-color: rgba(255, 106, 0, 1);font-size: 20px; padding: 11px; border-radius: 5px;  color: white;border: 1px solid black;">Learn More</span>
+      </p>
+      <!-- <p><button class="home_mission_vision_section_learnmore_btn">LEARN MORE</button></p> -->
+    </div>
+  </div>
+
+
+
+
+  <!-- certificate section ........................... -->
+
+  <style>
+    .home_certificates_slider_container {
+      display: flex;
+      flex-wrap: wrap;
+      max-width: 80%;
+      margin: auto;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-top: 70px;
+    }
+  
+    .home_certificates_slider_left-section {
+      flex: 1;
+      padding: 20px;
+    }
+  
+    .home_certificates_slider_left-section h2 {
+      color: #0056b3;
+      margin-bottom: 10px;
+      margin-top: -8px;
+      font-size: 31px;
+      text-decoration: underline;
+    }
+  
+    .home_certificates_slider_left-section ul {
+      list-style: none;
+      padding: 0;
+    }
+  
+    .home_certificates_slider_left-section ul li {
+      margin-bottom: 10px;
+      font-size: 23px;
+      line-height: 1.5;
+      color: #333;
+    }
+  
+    .home_certificates_slider_left-section ul li a {
+      color: rgba(21, 62, 90, 1);
+      text-decoration: none;
+    }
+  
+    .home_certificates_slider_right-section {
+      flex: 1;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+  
+    .home_certificates_slider_right-section h2 {
+      color: #0056b3;
+      text-decoration: underline;
+      margin-bottom: 10px;
+      font-size: 31px;
+      margin: 0;
+      padding: 10px 0;
+      width: 93%;
+    }
+  
+    .home_certificates_slider_slider {
+      position: relative;
+      overflow: hidden;
+      width: 90%;
+      height: 500px;
+      margin: 20px 0;
+      background-color: rgba(21, 62, 90, 1);
+    }
+  
+    .home_certificates_slider_slider img {
+      width: 84%;
+      margin: 0 auto;
+      background: rgba(21, 62, 90, 1);
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+  
+    .home_certificates_slider_slider img.active {
+      display: block;
+    }
+  
+    /* Add arrows */
+    .home_certificates_slider_arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0, 0, 0, 0.5);
+      color: #fff;
+      border: none;
+      padding: 10px;
+      font-size: 30px;
+      cursor: pointer;
+      z-index: 2;
+      border-radius: 4px;
+    }
+  
+    .home_certificates_slider_arrow.prev {
+      left: 10px;
+    }
+  
+    .home_certificates_slider_arrow.next {
+      right: 10px;
+    }
+  
+    .home_certificates_slider_caption {
+      position: absolute;
+      bottom: 10px;
+      left: 0;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      color: #fff;
+      text-align: center;
+      padding: 5px;
+      font-size: 16px;
+      display: none;
+    }
+  
+    .home_certificates_slider_slider img:hover + .home_certificates_slider_caption {
+      display: block;
+    }
+  
+    .home_certificates_slider_popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 45%;
+      height: 80%;
+      background: #fff;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+      border-radius: 8px;
+      overflow: hidden;
+      display: none;
+      flex-direction: column;
+      z-index: 1000;
+    }
+  
+    .home_certificates_slider_popup img {
+      width: 100%;
+      height: 69%;
+      object-fit: contain;
+    }
+  
+    .home_certificates_slider_popup .popup-text {
+      padding: 20px;
+      font-size: 18px;
+      line-height: 1.5;
+      color: #333;
+    }
+  
+    .home_certificates_slider_popup_close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #ff5c5c;
+      border: none;
+      color: #fff;
+      padding: 5px 10px;
+      cursor: pointer;
+      border-radius: 4px;
+      z-index: 1100;
+    }
+  
+    .home_certificates_slider_overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      z-index: 900;
+    }
+  
+    .popup-controls {
+      display: flex;
+      justify-content: space-between;
+      position: absolute;
+      top: 50%;
+      width: 100%;
+      padding: 10px 20px;
+      z-index: 1100;
+    }
+  
+    .popup-controls button {
+      background: rgba(0, 0, 0, 0.5);
+      color: #fff;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+  
+    @media (max-width: 768px) {
+      .home_certificates_slider_container {
+        flex-direction: column;
+      }
+  
+      .home_certificates_slider_left-section {
+        border-right: none;
+        border-bottom: 1px solid #ccc;
+      }
+  
+      .home_certificates_slider_slider {
+        height: 300px;
+      }
+  
+      .home_certificates_slider_popup {
+        width: 90%;
+        height: 450px;
+      }
+  
+      .home_certificates_slider_popup img {
+        height: 60%;
+      }
+    }
+  
+    @media (max-width: 480px) {
+      .home_certificates_slider_left-section ul li {
+        font-size: 0.85rem;
+      }
+  
+      .home_certificates_slider_slider {
+        height: 200px;
+      }
+  
+      .home_certificates_slider_popup {
+        width: 95%;
+        height: 400px;
+      }
+  
+      .home_certificates_slider_popup img {
+        height: 55%;
+      }
+    }
+  </style>
+  
+  <div class="home_certificates_slider_container">
+    <div class="home_certificates_slider_left-section">
+      <h2>Latest News</h2>
+      <ul>
+        <li>&#9679; Welcome aspirant CA who have cleared IPCC group. Few seats available.</li>
+        <li>&#9679; Mail your CV to <a href="mailto:hr@gkcco.com">hr@gkcco.com</a></li>
+        <li>&#9679; Looking for an experienced CA (Audit & Assurance) for the Ahmedabad location.</li>
+        <li>&#9679; Send your CV to <a href="mailto:hr@gkcco.com">hr@gkcco.com</a></li>
+      </ul>
+      <h2>Latest Updates</h2>
+      <ul>
+        <li>Get quick updates on regulatory changes, tax laws, and key events to keep your business compliant and ahead of the curve.</li>
+        <li>Stay up-to-date with the most recent developments in the corporate, legal, and financial sectors.</li>
+      </ul><br><br>
+      <span style="background-color: rgba(255, 106, 0, 1); padding: 10px; color: white;">Learn More</span>
+    </div>
+    <div class="home_certificates_slider_right-section">
+      <h2>Gallery</h2>
+      <div class="home_certificates_slider_slider">
+        <img src="https://www.gkcco.com/wp-content/uploads/2022/04/4b23826f-2693-43a9-9bb5-bf1c974969e6.jpg"
+          alt="Certificate 1" class="active" data-text="Our office article Anchal Shah Secured 4th position in Dastur
+          Essary Competition of Chamber of Tax Consultants. She has been called to Mumbai for facilitation..
+          majority students in top 10 was from law university ..">
+        <div class="home_certificates_slider_caption" style="text-align: justify; padding: 25px;">Our office article Anchal Shah Secured 4th position in Dastur
+          Essary Competition of Chamber of Tax Consultants. She has been called to Mumbai for facilitation..
+          majority students in top 10 was from law university ..
+          <br><br>
+          <span style="text-align: center;">PRIVATISATION OF PUBLIC SECTOR UNDERTAKINGS:</span><br><br>
+          <span style="text-align: center;">OPPORTUNITIES AND CHALLENGES</span>
+        </div>
+        <img src="https://www.gkcco.com/wp-content/uploads/2022/04/34a42783-1f0b-43b1-86ba-ecfb7d2775c1.jpg"
+          alt="Certificate 2" data-text="Our office article Anchal Shah Secured 4th position in Dastur
+          Essary Competition of Chamber of Tax Consultants. She has been called to Mumbai for facilitation..
+          majority students in top 10 was from law university ..">
+        <div class="home_certificates_slider_caption" style="text-align: justify; padding: 25px;">Our office article Anchal Shah Secured 4th position in Dastur
+          Essary Competition of Chamber of Tax Consultants. She has been called to Mumbai for facilitation..
+          majority students in top 10 was from law university ..
+          <br><br>
+          <span style="text-align: center;">PRIVATISATION OF PUBLIC SECTOR UNDERTAKINGS:</span><br><br>
+          <span style="text-align: center;">OPPORTUNITIES AND CHALLENGES</span>
+        </div>
+        <img src="https://www.gkcco.com/wp-content/uploads/2022/04/b4b5fd13-3c5b-4265-80e3-1c85218e3af4.jpg"
+          alt="Certificate 3" data-text="Our office article Anchal Shah Secured 4th position in Dastur
+          Essary Competition of Chamber of Tax Consultants. She has been called to Mumbai for facilitation..
+          majority students in top 10 was from law university ..">
+        <div class="home_certificates_slider_caption" style="text-align: justify; padding: 25px;">Our office article Anchal Shah Secured 4th position in Dastur
+          Essary Competition of Chamber of Tax Consultants. She has been called to Mumbai for facilitation..
+          majority students in top 10 was from law university ..
+          <br><br>
+          <span style="text-align: center;">PRIVATISATION OF PUBLIC SECTOR UNDERTAKINGS:</span><br><br>
+          <span style="text-align: center;">OPPORTUNITIES AND CHALLENGES</span>
+        </div>
+  
+        <button class="home_certificates_slider_arrow prev">&#9664;</button>
+        <button class="home_certificates_slider_arrow next">&#9654;</button>
+      </div>
+    </div>
+  </div>
+  
+  <br><br>
+  <hr style="margin: 0 auto;width: 80%;">
+  <div class="home_certificates_slider_overlay"></div>
+  
+  <div class="home_certificates_slider_popup" style="scroll-behavior: smooth;">
+    <button class="home_certificates_slider_popup_close">Close</button>
+    <div class="popup-controls">
+      <button class="popup-prev">&#9664;</button>
+      <button class="popup-next">&#9654;</button>
+    </div>
+    <img src="" alt="Popup Image">
+    <div class="popup-text" style="scroll-behavior: smooth;"></div>
+  </div>
+  
+  <script>
+    const home_certificates_slider_images = document.querySelectorAll('.home_certificates_slider_slider img');
+    const home_certificates_slider_prev = document.querySelector('.home_certificates_slider_arrow.prev');
+    const home_certificates_slider_next = document.querySelector('.home_certificates_slider_arrow.next');
+    const popup = document.querySelector('.home_certificates_slider_popup');
+    const popupImage = popup.querySelector('img');
+    const popupText = popup.querySelector('.popup-text');
+    const popupClose = document.querySelector('.home_certificates_slider_popup_close');
+    const overlay = document.querySelector('.home_certificates_slider_overlay');
+    const popupPrev = document.querySelector('.popup-prev');
+    const popupNext = document.querySelector('.popup-next');
+    let home_certificates_slider_currentIndex = 0;
+    let autoSlide;
+  
+    function showImage(index) {
+      home_certificates_slider_images[home_certificates_slider_currentIndex].classList.remove('active');
+      home_certificates_slider_currentIndex = (index + home_certificates_slider_images.length) % home_certificates_slider_images.length;
+      home_certificates_slider_images[home_certificates_slider_currentIndex].classList.add('active');
+    }
+  
+    function startAutoSlide() {
+      autoSlide = setInterval(() => {
+        showImage(home_certificates_slider_currentIndex + 1);
+      }, 2000); // Change image every 2 seconds
+    }
+  
+    function stopAutoSlide() {
+      clearInterval(autoSlide);
+    }
+  
+    home_certificates_slider_prev.addEventListener('click', () => {
+      showImage(home_certificates_slider_currentIndex - 1);
+      stopAutoSlide();
+    });
+  
+    home_certificates_slider_next.addEventListener('click', () => {
+      showImage(home_certificates_slider_currentIndex + 1);
+      stopAutoSlide();
+    });
+  
+    setTimeout(startAutoSlide, 1000); // Start the auto slide after the page loads
+  
+    home_certificates_slider_images.forEach((img, index) => {
+      img.addEventListener('click', () => {
+        popup.style.display = 'flex';
+        overlay.style.display = 'block';
+        popupImage.src = img.src;
+        popupText.textContent = img.dataset.text;
+        home_certificates_slider_currentIndex = index;
+      });
+  
+      // Stop the slide show when hovering over the image
+      img.addEventListener('mouseenter', () => {
+        stopAutoSlide();
+      });
+  
+      // Restart the slide show when mouse leaves
+      img.addEventListener('mouseleave', () => {
+        startAutoSlide();
+      });
+    });
+  
+    popupPrev.addEventListener('click', () => {
+      home_certificates_slider_currentIndex = (home_certificates_slider_currentIndex - 1 + home_certificates_slider_images.length) % home_certificates_slider_images.length;
+      popupImage.src = home_certificates_slider_images[home_certificates_slider_currentIndex].src;
+      popupText.textContent = home_certificates_slider_images[home_certificates_slider_currentIndex].dataset.text;
+    });
+  
+    popupNext.addEventListener('click', () => {
+      home_certificates_slider_currentIndex = (home_certificates_slider_currentIndex + 1) % home_certificates_slider_images.length;
+      popupImage.src = home_certificates_slider_images[home_certificates_slider_currentIndex].src;
+      popupText.textContent = home_certificates_slider_images[home_certificates_slider_currentIndex].dataset.text;
+    });
+  
+    popupClose.addEventListener('click', () => {
+      popup.style.display = 'none';
+      overlay.style.display = 'none';
+    });
+  
+    overlay.addEventListener('click', () => {
+      popup.style.display = 'none';
+      overlay.style.display = 'none';
+    });
+  </script>
+  
+
+
+
+
+
+
+
+
+ 
+  <div style="margin-bottom:-44px;margin-top: 40px;margin: 0 auto;width: 78%;">
+    <h2 style="font-size: 38px;
+    margin-top: 50px;
+    margin-bottom: 10px;
+    text-align: left;
+    color: rgba(21, 62, 90, 1);" class="Risingsun_counts_heading">Blogs </span></h2>
+  </div>
+  <!-- blogs section .................... -->
+  <section class="risingsun_extra_cards_section">
+    <div class="risingsun_extra_cards_container">
+        {% for blog in blogs_list %}
+      <div class="risingsun_extra_card">
+        <div class="risingsun_extra_card_content">
+          {% load static %}
+          <img class="risingsun_extra_card_image" src="{% static 'images/home_page/blogs1.png' %}">
+          <div class="risingsun_extra_card_inner">
+            <h3 class="risingsun_extra_card_title">{{ blog.blog_name }}</h3>
+            <p class="risingsun_extra_card_text">
+              Our team delivers value by providing independent advice to public,
+               private and not-for-profit organizations…
+            </p>
+          </div>
+          <p class="risingsun_extra_card_learn_more">Learn More</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  
+  <div style="margin-bottom: -44px; margin-top: 0px; margin: 0 auto; width: 83%;">
+    <button style="font-size: 23px;
+      margin-top: 11px;
+      font-family: auto;
+      border-radius: 5px;
+      padding: 8px;
+      color: white;
+      text-align: left;
+      background-color: rgba(255, 106, 0, 1);
+      float: right;" 
+      class="Risingsun_counts_heading">
+      Learn More
+    </button>
+  </div>
+  
+  
+  <style>
+    /* Section Layout */
+    .risingsun_extra_cards_section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 23px 20px;
+      background-color: #ffffff;
+    }
+  
+    .risingsun_extra_cards_container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: stretch; /* Ensure all cards stretch equally */
+      gap: 55px;
+      width: 90%;
+    }
+  
+    .risingsun_extra_card {
+      background-color: #ffffff;
+      border-radius: 10px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 381px;
+      box-sizing: border-box;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      flex: 1; /* Ensures equal height among all cards */
+    }
+  
+    .risingsun_extra_card_content {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between; /* Distribute content evenly */
+      align-items: center;
+      height: 100%; /* Make the content fill the height of the card */
+    }
+  
+    .risingsun_extra_card_inner {
+      flex: 1; /* Makes all inner content stretch equally */
+      width: 100%;
+      padding: 10px; /* Add padding for inner elements */
+      background-color: rgba(21, 62, 90, 1);
+      border-bottom-right-radius: 12px;
+      border-bottom-left-radius: 12px;
+    }
+  
+    .risingsun_extra_card_image {
+      width: 100%;
+      height: auto;
+    }
+  
+    .risingsun_extra_card_title {
+      font-size: 1.6rem;
+      text-align: left;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+  
+    .risingsun_extra_card_text {
+      font-size: 1.2rem;
+      text-align: left;
+      color: #f9f9f9;
+      margin-top: 0;
+      padding: 0 10px;
+    }
+  
+    .risingsun_extra_card_learn_more {
+      font-size: 20px;
+      margin-top: 15px;
+    }
+  
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      .risingsun_extra_cards_container {
+        gap: 20px;
+      }
+    }
+  
+    @media (max-width: 768px) {
+      .risingsun_extra_cards_container {
+        flex-direction: column;
+        gap: 15px;
+      }
+  
+      .risingsun_extra_card {
+        max-width: 100%;
+      }
+    }
+  </style>
+  
+
+
+
+
+
+
+
+
+
+
+
+  <!-- Alumni section ......................... -->
+
+  
+  <div style="margin-bottom:-44px;margin-top: 40px;margin: 0 auto;width: 78%;">
+    <h2 style="font-size: 38px;
+    margin-top: 104px;
+    margin-bottom: -80px;
+    text-align: left;
+    color: rgba(21, 62, 90, 1);" class="Risingsun_counts_heading">Alumni </span></h2>
+  </div>
+<!-- six section   -->
+<div class="risingsun_cards_container">
+  <div class="risingsun_cards_item">
+    {% load static %}
+      <img src="{% static 'images/home_page/Alumni1.png' %}"   alt="Home Repair" class="risingsun_cards_image">
+     
+
+  </div>
+  <div class="risingsun_cards_item" >
+
+      
+      <p class="risingsun_cards_text">
+      
+        At G.K. Choksi & Co., we celebrate the achievements of our alumni who have grown into leaders, 
+        innovators, and changemakers across various industries. Our alumni network thrives on shared knowledge,
+         professional connections, and a commitment to mutual success. By staying connected,
+         you remain part of a vibrant community that values growth, collaboration, and lifelong learning.
+
+      </p><br>
+      <p  class="risingsun_cards_text">
+        Stay connected with us to be part of a network that fosters growth, 
+        collaboration, and lasting relationships.
+      </p>
+     
+  </div>
+
+  <div class="risingsun_cards_item" >
+
+      <button style="    background-color: rgba(21, 62, 90, 1);
+    color: white;
+    width: 292px;
+    font-size: 20px;
+    padding: 10px;
+" >Register Now</button><br><br><br>
+      <button style="    background-color: rgba(21, 62, 90, 1);
+    color: white;
+    width: 292px;
+    font-size: 20px;
+    padding: 10px;
+">Join us on LinkedIn</button><br><br><br>
+      <button style="    background-color: rgba(21, 62, 90, 1);
+    color: white;
+    width: 292px;
+    font-size: 20px;
+    padding: 10px;
+">Join us on Twitter</button>
+  </div>
+</div>
+
+
+<div style="margin-bottom: -44px; margin-top: 0px; margin: 0 auto; width: 83%;">
+  <button style="font-size: 23px;
+    margin-top: -15px;
+    font-family: auto;
+    border-radius: 5px;
+    padding: 8px;
+    color: white;
+    margin-bottom: -100px;
+    text-align: left;
+    background-color: rgba(255, 106, 0, 1);
+    float: right;" 
+    class="Risingsun_counts_heading">
+    Connect With Us
+  </button>
+</div>
+
+
+
+
+<style>
+  /* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Main Container */
+.risingsun_cards_container {
+  display: flex;
+  margin-top: 88px;
+  flex-wrap: wrap;
+  justify-content: center;
+ 
+  padding: 2rem;
+}
+
+/* Card Style */
+.risingsun_cards_item {
+  background-color: #fff;
+  overflow: hidden;
+  width: 29%;
+  text-align: center;
+  padding: 0.5rem;
+  transition: transform 0.3s ease;
+}
+
+/* Hover Effect */
+.risingsun_cards_item:hover {
+  transform: translateY(-10px);
+}
+
+/* Title */
+.risingsun_cards_title {
+  font-size: 1.9rem;
+  color: #000000;
+  margin-bottom: 1rem;
+  font-weight: bold;
+  text-align: left;
+}
+
+/* Image */
+.risingsun_cards_image {
+  width: 100%;
+  height: 292px;
+}
+
+/* Text */
+.risingsun_cards_text {
+  font-size: 20px;
+    margin-left: 5px;
+    text-align: left;
+    color: #272626;
+    margin: 0rem 22px;
+}
+
+/* Link */
+.risingsun_cards_link {
+  font-size: 1.5rem;
+  color: #3b3b9b;
+  text-decoration: none;
+  display: inline-block;
+  margin-top: 1rem;
+}
+
+.risingsun_cards_link:hover {
+  color: #007bff;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .risingsun_cards_container {
+      justify-content: center;
+      gap: 1rem;
+  }
+
+  .risingsun_cards_item {
+      width: 250px;
+  }
+
+  .risingsun_cards_title {
+      font-size: 1.4rem;
+  }
+
+  .risingsun_cards_text {
+      font-size: 0.9rem;
+  }
+
+  .risingsun_cards_link {
+      font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .risingsun_cards_container {
+      flex-direction: column;
+      align-items: center;
+  }
+
+  .risingsun_cards_item {
+      width: 100%;
+  }
+
+  .risingsun_cards_title {
+      font-size: 1.2rem;
+  }
+
+  .risingsun_cards_text {
+      font-size: 0.85rem;
+  }
+
+  .risingsun_cards_link {
+      font-size: 1.1rem;
+  }
+}
+
+</style>
+
+
+
+
+
+
+
+
+<!-- Industry section ............................ -->
+
+
+
+<style>
+    /* Container for the cards */
+    .gkc_home_industry_slider {
+      width: 83%;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden; /* Prevent content from overflowing */
+    }
+  
+    /* Container for the cards (flexbox) */
+    .gkc_home_industry_cards {
+      display: flex;
+      gap: 35px;
+      transition: transform 0.5s ease;
+      width: 100%; /* Ensures the cards container doesn't exceed the width */
+    }
+  
+    /* Each card */
+    .gkc_home_industry_card {
+      background-color: #fff;
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      padding: 20px;
+      flex: 1 0 31%;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      min-width: 280px; /* Ensures the cards have a minimum width */
+      box-sizing: border-box;
+    }
+  
+    /* Buttons Container */
+    .gkc_home_industry_buttons {
+        display: flex ;
+            margin-right: 70px;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 32px;
+            margin-bottom: 86px;
+    }
+  
+    /* Buttons */
+    .gkc_home_industry_button {
+      background-color: #ff6a00;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 18px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  
+    /* Responsiveness for smaller screens */
+    @media (max-width: 768px) {
+      .gkc_home_industry_card {
+        flex: 1 0 45%; /* 2 cards per row on smaller screens */
+      }
+    }
+  
+    @media (max-width: 480px) {
+      .gkc_home_industry_card {
+        flex: 1 0 100%; /* 1 card per row on very small screens */
+      }
+    }
+
+    .gkc_home_industry_card_heading{
+        font-size: 25px;
+    color: rgba(255, 106, 0, 1);
+    margin-bottom: 18px;
+    margin-top: 12px;
+    }
+
+    .gkc_home_industry_card_text{
+        font-size: 21px;
+    color: rgba(21, 62, 90, 1);
+    line-height: 33px;
+    margin-bottom: 24px;
+    }
+  </style>
+  
+
+  <div style="margin-bottom:-44px;margin-top: 40px;margin: 0 auto;width: 78%;">
+    <h2 style="font-size: 38px;
+    margin-top: 104px;
+    margin-bottom: 40px;
+    text-align: left;
+    color: rgba(21, 62, 90, 1);" class="Risingsun_counts_heading">Industry </span></h2>
+  </div>
+
+  <div class="gkc_home_industry_slider">
+    <!-- Cards Container -->
+    <div class="gkc_home_industry_cards" id="card-container">
+      <!-- Card 1 -->
+      <div class="gkc_home_industry_card">
+        <img src="https://cdn-icons-png.flaticon.com/256/3550/3550176.png" style="width:70px;    margin-left: 6px;margin-top: 23px;">
+        <h3 class="gkc_home_industry_card_heading"> AUTO ANCILLARY</h3>
+        <p class="gkc_home_industry_card_text" class="gkc_home_industry_card_text">
+          Our company specializes in manufacturing high-quality components and systems for the automotive industry.
+           We are committed to delivering innovative,
+           reliable, and cost-effective solutions to support the global automotive supply chain
+        </p>
+      </div>
+      <!-- Card 2 -->
+      <div class="gkc_home_industry_card">
+        <img src="https://cdn-icons-png.flaticon.com/256/17844/17844546.png" style="width:70px;    margin-left: 6px;margin-top: 23px;">
+        <h3 class="gkc_home_industry_card_heading">BANKS & FINANCIAL SERVICES</h3>
+        <p class="gkc_home_industry_card_text">
+          Our expertise supports banks and financial institutions with audit, taxation, and advisory services to optimize performance and maintain
+           compliance in a dynamic regulatory environment.
+        </p>
+      </div>
+      <!-- Card 3 -->
+      <div class="gkc_home_industry_card">
+        <img src="https://cdn-icons-png.flaticon.com/256/16355/16355756.png" style="width:75px;    margin-left: 6px;margin-top: 23px;">
+        <h3 class="gkc_home_industry_card_heading">CHEMICALS & FERTILIZERS</h3>
+        <p class="gkc_home_industry_card_text">
+          We assist the chemical and fertilizer industry with specialized financial 
+          sadvisory and compliance services to help manage costs,
+           ensure regulatory adherence, and maximize profitability.
+        </p>
+      </div>
+      <!-- Card 4 -->
+      <div class="gkc_home_industry_card">
+        <img src="https://cdn-icons-png.flaticon.com/256/11339/11339507.png" style="width:75px;    margin-left: 6px;margin-top: 23px;">
+        <h3 class="gkc_home_industry_card_heading">DIAMOND & JEWELLERY</h3>
+        <p class="gkc_home_industry_card_text">From inventory management to tax compliance,
+           we offer expert financial services for the diamond and 
+          jewellery industry, ensuring smooth operations and sustainable growth.</p>
+      </div>
+      <!-- Card 5 -->
+      <div class="gkc_home_industry_card">
+        <img src="https://cdn-icons-png.flaticon.com/256/18578/18578827.png" style="width:70px;    margin-left: 6px;margin-top: 23px;">
+        <h3 class="gkc_home_industry_card_heading">EDUCATION</h3>
+        <p class="gkc_home_industry_card_text">We support educational institutions with financial 
+          planning, tax advisory, and compliance solutions, enabling them to focus on delivering quality
+           education while staying financially efficient.</p>
+      </div>
+      <!-- Card 6 -->
+      <div class="gkc_home_industry_card">
+        <img src="https://cdn-icons-png.flaticon.com/256/7998/7998628.png" style="width:70px;    margin-left: 6px;margin-top: 23px;">
+        <h3 class="gkc_home_industry_card_heading">ENGINEERING MINING</h3>
+        <p class="gkc_home_industry_card_text">Content for Card 6</p>
+      </div>
+
+
+      <div class="gkc_home_industry_card">
+        <img src="https://cdn-icons-png.flaticon.com/256/18578/18578827.png" style="width:70px;    margin-left: 6px;margin-top: 23px;">
+        <h3 class="gkc_home_industry_card_heading">HOSPITALITY </h3>
+        <p class="gkc_home_industry_card_text">We support educational institutions with financial 
+          planning, tax advisory, and compliance solutions, enabling them to focus on delivering quality
+           education while staying financially efficient.</p>
+      </div>
+
+      <div class="gkc_home_industry_card">
+        <img src="{% static 'images/mission/Aviation.png' %}" style="width:70px;    margin-left: 6px;margin-top: 23px;">
+        <h3 class="gkc_home_industry_card_heading">ENGINEERING MINING</h3>
+        <p class="gkc_home_industry_card_text">Content for Card 6</p>
+      </div>
+    </div>
+  
+    <!-- Buttons Container (Prev and Next) -->
+    <div class="gkc_home_industry_buttons">
+      <!-- Previous Button -->
+      <button class="gkc_home_industry_button" onclick="prevCards()"><i style='font-size:24px' class='fas'>&#xf060;</i></button>
+      <!-- Next Button -->
+      <button class="gkc_home_industry_button" onclick="nextCards()"><i style="font-size:24px" class="fa">&#xf061;</i></button>
+    </div>
+  </div>
+  
+  <script>
+    let currentIndex_one = 0;
+    const cards = document.querySelectorAll('.gkc_home_industry_card');
+    const totalCards = cards.length;
+    const cardsPerPage = 3; // Show 3 cards per page
+  
+    // Calculate how many pages are needed based on the total number of cards and the cards per page
+    const totalPages = Math.ceil(totalCards / cardsPerPage);
+  
+    function updateCardsPosition() {
+      const cardContainer = document.getElementById('card-container');
+      cardContainer.style.transform = `translateX(-${currentIndex_one * (100 / totalPages)}%)`;
+    }
+  
+    function nextCards() {
+      if (currentIndex_one < totalPages - 1) {
+        currentIndex_one++;
+      } else {
+        currentIndex_one = 2; // Reset to first set of cards when at the end
+      }
+      updateCardsPosition();
+    }
+  
+    function prevCards() {
+      if (currentIndex_one > 0) {
+        currentIndex_one--;
+      } else {
+        currentIndex_one = totalPages - 1; // Go to last set of cards when at the beginning
+      }
+      updateCardsPosition();
+    }
+  </script>
+  
+  
+
+
+
+
+
+
+
+
+
+
+  <div id="blogs">
+    {% for blog in blogs_list %}
+        <div class="blog">
+            <h2>{{ blog.title }}</h2>
+            <p>{{ blog.content|truncatewords:30 }}</p>
+        </div>
+    {% endfor %}
+</div>
+
+<!-- Popup HTML -->
+{% if show_popup %}
+<div id="overlay" class="show"></div>
+<div id="popup" class="show">
+    <span class="close" onclick="closePopup()">×</span>
+    <p>Welcome to GKC! Enjoy exploring our website.</p>
+</div>
+{% endif %}
+
+<script>
+    function closePopup() {
+        document.getElementById('popup').classList.remove('show');
+        document.getElementById('overlay').classList.remove('show');
+    }
+</script>
+
+<style>
+  /* General styles */
+  body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+  }
+
+  h1 {
+      text-align: center;
+      margin-top: 20px;
+  }
+
+  #blogs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      padding: 20px;
+      margin: 0;
+  }
+
+  .blog {
+      background: #f9f9f9;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+  }
+
+  .blog h2 {
+      font-size: 20px;
+      margin: 0 0 10px 0;
+  }
+
+  .blog p {
+      font-size: 16px;
+      color: #666;
+  }
+
+  /* Popup and overlay styles */
+  #overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 999;
+  }
+
+  #overlay.show {
+      display: block;
+  }
+
+  #popup {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 90%;
+      max-width: 400px;
+      padding: 20px;
+      background-color: white;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      border-radius: 8px;
+      z-index: 1000;
+  }
+
+  #popup.show {
+      display: block;
+  }
+
+  #popup .close {
+      cursor: pointer;
+      font-size: 20px;
+      float: right;
+  }
+
+  #popup p {
+      font-size: 18px;
+      text-align: center;
+      margin: 20px 0 0;
+  }
+
+  /* Responsive media queries */
+  @media (max-width: 768px) {
+      #blogs {
+          grid-template-columns: 1fr;
+      }
+
+      .blog h2 {
+          font-size: 18px;
+      }
+
+      .blog p {
+          font-size: 14px;
+      }
+  }
+
+  @media (max-width: 480px) {
+      #popup p {
+          font-size: 16px;
+      }
+
+      #popup {
+          padding: 15px;
+      }
+  }
+</style>
+
+
+{% endblock %}

@@ -1,0 +1,221 @@
+
+.our-team_mail_box{
+    margin: 30px;
+}
+
+
+.our-team {
+  padding: 30px 0 40px;
+  margin-bottom: 30px;
+  background-color: #f7f5ec;
+  text-align: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.our-team .picture {
+  display: inline-block;
+  height: 283px;
+  width: 369px;
+    z-index: 1;
+    position: relative;
+}
+
+.our-team .picture::before {
+  content: "";
+  width: 100%;
+  height: 0;
+  background-color: #1369ce;
+  position: absolute;
+  bottom: 135%;
+  right: 0;
+  left: 0;
+  opacity: 0.9;
+  transform: scale(3);
+  transition: all 0.3s linear 0s;
+}
+
+.our-team:hover .picture::before {
+  height: 100%;
+}
+
+.our-team .picture::after {
+  content: "";
+  width: 100%;
+  height: 100%;
+  background-color: #1369ce;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+
+.our-team .picture img {
+  width: 100%;
+  height: 99%;
+  transform: scale(1);
+  transition: all 0.9s ease 0s;
+}
+
+.our-team:hover .picture img {
+  box-shadow: 0 0 0 14px #f7f5ec;
+  transform: scale(0.9);
+}
+
+.our-team .title {
+  display: block;
+  font-size: 15px;
+  color: #4e5052;
+  text-transform: capitalize;
+}
+
+.our-team .social {
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  background-color: rgb(235, 99, 32);
+  position: absolute;
+  bottom: -100px;
+  left: 0;
+  transition: all 0.5s ease 0s;
+}
+
+.our-team:hover .social {
+  bottom: 0;
+}
+
+.our-team .social li {
+  display: inline-block;
+}
+
+.our-team .social li a {
+  display: block;
+  padding: 10px;
+  font-size: 17px;
+  color: white;
+  transition: all 0.3s ease 0s;
+  text-decoration: none;
+}
+
+.our-team .social li a:hover {
+  color: #1369ce;
+  background-color: #f7f5ec;
+}
+
+
+   
+
+.our_team_finbiz_Second_form_ani_container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 20px;
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 20px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+  
+  }
+  
+  .our_team_finbiz_Second_form_ani_container img {
+    width: 48%;
+    height: auto;
+    border-radius: 10px;
+    object-fit: cover;
+  }
+  
+  .our_team_finbiz_Second_form_ani_content {
+    flex: 1;
+    min-width: 280px;
+  }
+  
+  .our_team_finbiz_Second_form_ani_content_first_p {
+    font-size: 1.6em;
+    color: rgb(31, 31, 31);
+    margin-bottom: 0px;
+    margin: 14px;
+    margin-top: -20px;
+  }
+  
+  .our_team_finbiz_Second_form_ani_content_first_h1 {
+    font-size: 3.1em;
+    color: #0f5f0f;
+    font-weight: 600;
+    padding: 20px;
+    margin-bottom: 15px;
+    margin-top: -20px;
+  }
+  
+  .our_team_finbiz_Second_form_ani_content_second_p {
+    font-size: 1.4em;
+    color: #555;
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+  
+  .our_team_finbiz_Second_form_ani_content ul {
+    list-style-type: none;
+    padding-left: 0;
+  }
+  
+  .our_team_finbiz_Second_form_ani_content ul li {
+    margin-bottom: 15px;
+  }
+  
+  .our_team_finbiz_Second_form_ani_content ul li h3 {
+    font-size: 1.4em;
+    color: #333;
+    margin-bottom: 5px;
+  }
+  
+  .our_team_finbiz_Second_form_ani_content ul li p {
+    font-size: 1.4em;
+    color: #555;
+    line-height: 1.6;
+  }
+  
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .our_team_finbiz_Second_form_ani_container {
+        flex-direction: column;
+        text-align: center;
+    }
+  
+    .our_team_finbiz_Second_form_ani_container img {
+        width: 100%;
+        max-width: 300px;
+        margin: 0 auto;
+    }
+  
+    .our_team_finbiz_Second_form_ani_content {
+        text-align: center;
+    }
+  
+    .our_team_finbiz_Second_form_ani_content ul {
+        padding-left: 20px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .our_team_finbiz_Second_form_ani_content_first_p {
+        font-size: 1em;
+    }
+  
+    .our_team_finbiz_Second_form_ani_content_first_h1 {
+        font-size: 1.5em;
+    }
+  
+    .our_team_finbiz_Second_form_ani_content_second_p {
+        font-size: 1em;
+    }
+  
+    .our_team_finbiz_Second_form_ani_content ul li h3 {
+        font-size: 1.8em;
+    }
+  
+    .our_team_finbiz_Second_form_ani_content ul li p {
+        font-size: 0.9em;
+    }
+  }
+        

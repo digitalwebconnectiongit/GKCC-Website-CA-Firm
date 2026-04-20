@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Card</title>
+    <link rel="stylesheet" href="card.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"
+        integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<style>
+    .GKC_top_navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: white;
+        padding: 0.5rem 1rem;
+        position: fixed;
+        top: 0;
+        width: 98%;
+        left: 1%;
+        z-index: 1000;
+        box-sizing: border-box;
+    }
+
+    .GKC_top_navbar .GKC_top_navbar_logo {
+        color: rgba(21, 62, 90, 1);
+        font-size: 1.5rem;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    .GKC_top_navbar .GKC_top_navbar_menu {
+        display: flex;
+        align-items: center;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .GKC_top_navbar .GKC_top_navbar_menu li {
+        position: relative;
+        margin-left: 1.5rem;
+    }
+
+    .GKC_top_navbar .GKC_top_navbar_menu a {
+        color: blue;
+        text-decoration: none;
+        padding: 0.5rem;
+        display: block;
+        font-size: 23px;
+    }
+
+    .GKC_top_navbar .GKC_top_navbar_menu a:hover {
+        background-color: #e0e0e0;
+        border-radius: 5px;
+    }
+
+    .GKC_top_navbar .GKC_top_navbar_menu .GKC_top_navbar_dropdown {
+        position: relative;
+    }
+
+    .GKC_top_navbar .GKC_top_navbar_menu .GKC_top_navbar_dropdown_content {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background-color: white;
+        min-width: 310px;
+        box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+    }
+
+    .GKC_top_navbar .GKC_top_navbar_menu .GKC_top_navbar_dropdown_content a {
+        padding: 0.5rem;
+        color: blue;
+    }
+
+    .GKC_top_navbar .GKC_top_navbar_menu .GKC_top_navbar_dropdown:hover .GKC_top_navbar_dropdown_content {
+        display: block;
+    }
+
+    @media screen and (max-width: 768px) {
+        .GKC_top_navbar .GKC_top_navbar_menu {
+            flex-direction: column;
+            background-color: white;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            width: 100%;
+            display: none;
+        }
+
+        .GKC_top_navbar .GKC_top_navbar_menu.active {
+            display: flex;
+        }
+
+        .GKC_top_navbar .GKC_top_navbar_menu li {
+            margin: 0;
+            text-align: center;
+        }
+
+        .GKC_top_navbar .GKC_top_navbar_toggle {
+            display: block;
+            color: blue;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+    }
+
+    @media screen and (min-width: 769px) {
+        .GKC_top_navbar .GKC_top_navbar_toggle {
+            display: none;
+        }
+    }
+
+
+
+
+
+</style>
+
+<body>
+
+
+
+    <nav class="GKC_top_navbar">
+        <a href="#" class="GKC_top_navbar_logo"><img class="GKC_nav_logo"
+                src='https://www.gkcco.com/wp-content/uploads/2019/11/logo.jpg'></a>
+        <span class="GKC_top_navbar_toggle" onclick="toggleMenu()">&#9776;</span>
+        <ul class="GKC_top_navbar_menu">
+            <li><a href="#">Home</a></li>
+
+            <li class="GKC_top_navbar_dropdown">
+                <a href="#">About Us &#9662;</a>
+                <div class="GKC_top_navbar_dropdown_content">
+                    <a href="#">Firm & Values</a>
+                    <a href="#">The GKC Experience</a>
+                    <a href="#">Leadership</a>
+                </div>
+            </li>
+
+            <li class="GKC_top_navbar_dropdown">
+                <a href="#">Services &#9662;</a>
+                <div class="GKC_top_navbar_dropdown_content">
+                    <a href="#">Management Consulting</a>
+                    <a href="#">Business Advisory</a>
+                    <a href="#">Audit</a>
+                    <a href="#">Tax</a>
+                    <a href="#">Regulatory</a>
+                </div>
+            </li>
+            <li class="GKC_top_navbar_dropdown">
+                <a href="#">Life@ GKCC &#9662;</a>
+                <div class="GKC_top_navbar_dropdown_content">
+                    <a href="#">People & Culture</a>
+                    <a href="#">Syudent Membership</a>
+                    <a href="#">Carrer</a>
+                </div>
+            </li>
+
+
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Insights</a></li>
+
+        </ul>
+    </nav>
+
+
+    <style>
+        .gkc_service_detail_page{
+            margin: 0 auto;
+            width: 80%;
+            margin-top: 135px;
+        }
+        .gkc_service_detail_page_top_img{
+            width: 100%;
+            height: 600px;
+        }
+
+        @media only screen and (max-width: 600px) {
+            
+            .gkc_service_detail_page{
+                margin: 0 auto;
+                width: 90%;
+                
+            }
+            .gkc_service_detail_page_top_img{
+                width: 100%;
+                height: 400px;
+            }
+          }
+    </style>
+    {% load static %}
+    <div class="gkc_service_detail_page">
+        <img class="gkc_service_detail_page_top_img" src="{% static 'images/home_page/service1.png' %}">
+
+        <div>
+            
+        </div>
+    </div>
+
+
+</body>
+
+</html>

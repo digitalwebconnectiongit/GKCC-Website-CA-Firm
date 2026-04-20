@@ -1,0 +1,338 @@
+{% extends 'main_gkc_base.html' %}
+{% block content %}
+
+
+    
+<style>
+    ._risingsun_contact_form_box {
+        width: 85%;
+        margin: 50px auto;
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: flex-start;
+        background: rgba(255, 255, 255, 0.8); /* White with 80% opacity */
+       /* background-image: url('https://coldwellsolar.com/wp-content/uploads/2022/03/solar-panels-on-commercial-building.jpg');  Replace with your image URL */
+        background-size: cover;
+        background-position: center;
+        border-radius: 8px;
+        overflow: hidden;
+        padding: 20px;
+        box-sizing: border-box;
+        margin-top: 100px;
+    }
+    
+
+    /* Left Section (Text Content) */
+    ._risingsun_contact_form_content {
+        flex: 1 1 50%;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    ._risingsun_contact_form_heading {
+        font-size: 34px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        color: rgba(21, 62, 90, 1);
+    }
+
+    ._risingsun_contact_form_paragraph {
+        color: rgb(0, 0, 0);
+    font-size: 25px;
+    text-align: justify;
+    line-height: 1.6;
+    margin-top: -10px;
+    }
+
+    ._risingsun_contact_form_get_btn {
+        padding: 12px 65px;
+        border: 2px solid #F1A722;
+        font-weight: 600;
+        font-size: 19px;
+        border-radius: 8px;
+        background: #fff;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    ._risingsun_contact_form_get_btn:hover {
+        background: linear-gradient(180deg, #FDC115 0%, #EE5F3C 100%);
+        color: #fff;
+        border-color: #000;
+    }
+
+    /* Right Section (Form) */
+    ._risingsun_contact_form_form_section {
+       
+        padding: 20px;
+        border-radius: 8px;
+        background: rgb(255, 255, 255);
+        box-sizing: border-box;
+    }
+
+    ._risingsun_contact_form_label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 20px;
+        color: #ffffff;
+    }
+
+    ._risingsun_contact_form_input,
+    ._risingsun_contact_form_textarea {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 16px;
+        box-sizing: border-box;
+    }
+
+    ._risingsun_contact_form_textarea {
+        resize: none;
+        height: 100px;
+    }
+
+    ._risingsun_contact_form_button {
+        background: rgb(0, 0, 0);
+        color: white;
+        padding: 13px 21px;
+        border: none;
+        border-radius: 6px;
+        font-size: 18px;
+        font-weight: 600;
+        margin-top: 20px;
+        width: 500px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    ._risingsun_contact_form_button:hover {
+        background: linear-gradient(180deg, #d49e08 0%, #ea532d 100%);
+    }
+
+
+
+
+    .risingsun_contact_form_box_top_text{
+        margin: 0 auto;
+        width: 80%;
+    }
+
+    .risingsun_contact_form_box_top_text_con{
+        font-size: 25px;
+        margin-bottom: -119px;
+        text-align: justify;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+        ._risingsun_contact_form_box {
+            flex-wrap: wrap;
+        }
+
+        ._risingsun_contact_form_content,
+        ._risingsun_contact_form_form_section {
+            flex: 1 1 100%;
+        }
+    }
+
+    @media (max-width: 768px) {
+        ._risingsun_contact_form_box {
+            width: 95%;
+        }
+        ._risingsun_contact_form_button {
+            background: rgba(255, 106, 0, 1);
+            color: white;
+            padding: 13px 21px;
+            border: none;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 20px;
+            width: 200px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .firm_image1 {
+            width: 304px;
+            height: 250px;
+        }
+
+        ._risingsun_contact_form_heading {
+            font-size: 24px;
+        }
+
+        ._risingsun_contact_form_input,
+        ._risingsun_contact_form_textarea {
+            font-size: 14px;
+            padding: 8px;
+        }
+
+        ._risingsun_contact_form_button {
+            font-size: 16px;
+        }
+    }
+
+
+    .firm_image1{
+        width: 600px;
+        height: 440px;
+    }
+    .firm_image2{
+        width: 500px;
+        height: 400px;
+    }
+    @media (max-width: 480px) {
+        ._risingsun_contact_form_box {
+            width: 100%;
+            padding: 10px;
+        }
+
+        .firm_image1 {
+            width: 304px;
+            height: 250px;
+        }
+
+        .firm_image2{
+            width: 304px;
+            height: 250px;
+        }
+        ._risingsun_contact_form_heading {
+            font-size: 20px;
+        }
+
+        ._risingsun_contact_form_input,
+        ._risingsun_contact_form_textarea {
+            font-size: 12px;
+        }
+
+        ._risingsun_contact_form_button {
+            font-size: 14px;
+            padding: 8px;
+        }
+    }
+</style>
+
+<div class="risingsun_contact_form_box_top_text">
+    <p style="color: rgba(21, 62, 90, 1);font-size: 34px;font-weight: 600;text-decoration: underline;     margin-top: 120px;">Firm </p>
+    <p class="risingsun_contact_form_box_top_text_con">
+        <span style="color: rgba(255, 106, 0, 1);">G. K. Choksi & Co. (GKC)</span> formed in 1970, has gratified on values such as competency, professionalism, 
+        responsibility and accountability, honesty, integrity and dedication.
+    </p>
+</div>
+
+<div class="_risingsun_contact_form_box">
+    <!-- Left Section: Content -->
+    <div class="_risingsun_contact_form_content">
+      
+        <p class="_risingsun_contact_form_paragraph">
+            An era of expansion began in early 90’s with Globalization as India emerged on a global 
+            platform. GKC evolved with this growth and today it stands with work force of more than 
+            200 personnel and H.O. in Ahmedabad and two other offices with one each in the commercial
+             capital and political capital of India, catering to domestic, national and transnational
+              organization needs. In its endeavor to service its existing clients effectively and efficiently and
+             to increase its presence in country’s capital. GKC established a branch in New Delhi.
+        </p>
+    </div>
+    <!-- Right Section: Form -->
+    <div class="_risingsun_contact_form_form_section">
+        {% load static %}
+        <img class="firm_image1" src="{% static 'images/home_page/slider1.png' %}" alt="Partners Image" alt="Slide 1">
+    </div>
+</div>
+
+
+
+<div class="risingsun_contact_form_box_top_text" style="margin-top: -77px;">
+    <p class="risingsun_contact_form_box_top_text_con">
+        <span >Team GKC comprising of professionals,
+             “who work dedicatedly to provide”our client with value added services in the areas of audit, tax,
+             accounting consultancy, litigation support, startup services.
+    </p>
+</div>
+
+
+
+
+<div class="risingsun_contact_form_box_top_text" style="margin-top: 190px; margin-bottom: -106px;">
+    <p style="color: rgba(21, 62, 90, 1);font-size: 34px;font-weight: 600;text-decoration: underline;">Values </p>
+   
+</div>
+
+<div class="_risingsun_contact_form_box">
+    <!-- Left Section: Content -->
+    <div class="_risingsun_contact_form_content">
+        {% load static %}
+        <img class="firm_image2" src="{% static 'images/fire/firm1.png' %}" alt="Partners Image" alt="Slide 1">
+        
+    </div>
+    <!-- Right Section: Form -->
+    <div class="_risingsun_contact_form_form_section">
+        <p style="color: rgba(255, 106, 0, 1); font-size: 30px;font-weight: 600;">Credibility</p>
+        <p class="_risingsun_contact_form_paragraph">
+            We at GKC believe that the biggest measure of an institution’s success is 
+            the faith and goodwill reposed in it by its various stakeholders. 
+            GKC consciously works towards being incredibly credible by focussing on
+             integrity & honesty of its people and on orientation & confidentiality 
+             of its clients. Not just ‘clients’ but ‘client relations’ is what drives
+              us and Transparency in our client relationships helps us maintain the credibility.
+
+        </p>
+       
+    </div>
+</div>
+
+
+
+
+
+
+<div class="_risingsun_contact_form_box" style="margin-top: -100px;">
+    <!-- Left Section: Content -->
+    <div class="_risingsun_contact_form_content">
+        <p style="color: rgba(255, 106, 0, 1); font-size: 30px;font-weight: 600;">Objectivity</p>
+        <p class="_risingsun_contact_form_paragraph">
+            Robust risk-management procedures and a comprehensiv policy on independence ensure a
+             high level of integrity in people and objectivity in deliverables. Each partner /
+              employee at GKC is required to provide all necessary details pertaining to all direct 
+              and indirect interests held in various client organisations. 
+            Adherence to these policies is non-negotiable and the firm observes zero tolerance.
+        </p>
+       
+    </div>
+    <!-- Right Section: Form -->
+    <div class="_risingsun_contact_form_form_section">
+        {% load static %}
+        <img class="firm_image2" src="{% static 'images/fire/firm2.png' %}" alt="Partners Image" alt="Slide 1">
+        
+        
+    </div>
+</div>
+
+
+
+<div class="_risingsun_contact_form_box" style="margin-top: -115px;">
+    <!-- Left Section: Content -->
+    <div class="_risingsun_contact_form_content">
+        {% load static %}
+        <img class="firm_image2" src="{% static 'images/fire/firm3.png' %}" alt="Partners Image" alt="Slide 1">
+        
+    </div>
+    <!-- Right Section: Form -->
+    <div class="_risingsun_contact_form_form_section">
+        <p style="color: rgba(255, 106, 0, 1); font-size: 30px;font-weight: 600;">Innovation</p>
+        <p class="_risingsun_contact_form_paragraph">
+            We strive to follow the dream of Prof G K Choksi of providing a learning ground to students
+             of accountancy. In the process, GKC encourages its people to continuously imagine, explore,
+              innovate and ideate; these being the essentials towards enhancing value of the firm and its clientele. In the era
+             of AI and machine learning, we thrive on human intelligence first, supported by technology.
+        </p>
+       
+    </div>
+</div>
+
+
+
+
+{% endblock %}

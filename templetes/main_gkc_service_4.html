@@ -1,0 +1,351 @@
+{% extends 'main_gkc_base.html' %}
+{% block content %}
+
+<style>
+    .gck_service_detail_page_top_img{
+        margin: 0 auto;
+        width: 85%;
+        height: 500px;
+    }
+    .gck_service_detail_page_img{
+        width: 100%;
+        height: 100%;
+    }
+
+    .gck_service_detail_page_heading{
+        margin: 0 auto;
+        width: 85%;
+    }
+
+</style>
+
+<style>
+    .gck_service_detail_page__outer_container {
+        width: 85%;
+        margin: 0 auto; /* Center the outer container */
+      }
+      
+      .gck_service_detail_page__cards_container {
+        display: flex;
+        margin-top: 10px;
+        margin-bottom: 50px;
+        justify-content: space-between; /* Space out the cards in the row */
+      }
+      
+      .gck_service_detail_page__card {
+        width: 20%;
+        border: 2px solid rgba(21, 62, 90, 1);
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        background-color: white;
+        text-align: center;
+        padding: 20px;
+      }
+      
+      .gck_service_detail_page__image {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+      }
+      
+      .gck_service_detail_page__text {
+        margin-top: 15px;
+      }
+      
+      .gck_service_detail_page__name {
+        font-size: 24px;
+        font-weight: bold;
+        margin: 5px 0;
+        color: rgba(21, 62, 90, 1);
+      }
+      
+      .gck_service_detail_page__position {
+        font-size: 20px;
+    margin-top: -4px;
+        color: rgba(255, 106, 0, 1);
+        margin-bottom: 15px;
+        
+      }
+      
+      .gck_service_detail_page__icons {
+         margin-top: 20px;
+        justify-content: space-around;
+      }
+      
+      .gck_service_detail_page__icon {
+        font-size: 24px;
+        cursor: pointer;
+      }
+      
+      @media (max-width: 1024px) {
+        .gck_service_detail_page__card {
+          width: 45%; /* On medium screens (tablets) show 2 cards per row */
+        }
+      }
+      
+      @media (max-width: 768px) {
+        .gck_service_detail_page__card {
+          width: 48%; /* On smaller tablets, show 2 cards per row with smaller width */
+        }
+      }
+      
+      @media (max-width: 480px) {
+        .gck_service_detail_page__card {
+          width: 90%; /* On small screens (phones), show 1 card per row */
+        }
+      
+        .gck_service_detail_page__image {
+          height: 150px; /* Adjust image height for smaller screens */
+        }
+      
+        .gck_service_detail_page__name {
+          font-size: 16px;
+        }
+      
+        .gck_service_detail_page__position {
+          font-size: 12px;
+        }
+      
+        .gck_service_detail_page__icon {
+          font-size: 20px;
+        }
+      }
+      
+</style>
+
+
+<style>
+    .gkc_center_card_service_container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 150px;
+      }
+      
+      .gkc_center_card_service {
+        background-color: #fff;
+        width: 280px;
+        border-radius: 15px;
+        text-align: center;
+        padding: 15px;
+        transition: transform 0.3s ease;
+        
+        border: 2px solid rgba(21, 62, 90, 1);
+      }
+      
+     
+      
+      .gkc_center_card_service_image {
+        width: 100%;
+        object-fit: cover;
+        border-radius: 11px;
+    
+      }
+      
+      .gkc_center_card_service_name {
+        margin: 15px 0 5px;
+        font-size: 24px;
+        color: rgba(21, 62, 90, 1);
+      }
+      
+      .gkc_center_card_service_position {
+        font-size: 20px;
+        margin-top: -1px;
+        color: rgba(255, 106, 0, 1);
+      }
+      
+      .gkc_center_card_service_icons {
+        display: flex;
+        justify-content: space-evenly;
+        margin-bottom: 9px;
+        margin-top: 15px;
+      }
+      
+      .gkc_center_card_service_icons i {
+        font-size: 18px;
+        color: #007BFF;
+        cursor: pointer;
+        transition: color 0.3s ease;
+      }
+      
+      .gkc_center_card_service_icons i:hover {
+        color: #0056b3;
+      }
+      
+      /* Responsive styling */
+      @media (max-width: 768px) {
+        .gkc_center_card_service {
+          width: 250px;
+          padding: 15px;
+        }
+      
+        .gkc_center_card_service_name {
+          font-size: 20px;
+        }
+      
+        .gkc_center_card_service_position {
+          font-size: 14px;
+        }
+      
+        .gkc_center_card_service_icons i {
+          font-size: 16px;
+        }
+      }
+      
+      @media (max-width: 480px) {
+        .gkc_center_card_service {
+          width: 200px;
+          padding: 10px;
+        }
+      
+        .gkc_center_card_service_name {
+          font-size: 18px;
+        }
+      
+        .gkc_center_card_service_position {
+          font-size: 12px;
+        }
+      
+        .gkc_center_card_service_icons i {
+          font-size: 14px;
+        }
+      }
+      
+</style>
+
+
+
+<div class="gck_service_detail_page_top_img">
+ <img src="https://www.gkcco.com/wp-content/uploads/2019/12/2.jpg" class="gck_service_detail_page_img" >
+</div>
+
+<div class="gck_service_detail_page_heading">
+ <h1>Corporate and Other Laws</h1>
+ <p style="font-size: 24px;">
+    Managing tax strategy in the wake of today’s labyrinthine Tax Laws, Rules, Regulations, and Procedures can drain time, money and resources. At G. K. Choksi & Co., Erudite Tax Professionals will complement your team with our compliance services and customized tax planning advice and formulations of Strategies.
+
+    Our hands-on client-oriented comprehensive tax counseling approach to preserve wealth, maintain tax compliance and optimize tax outflow is unique and premier.
+</p>
+<h2>
+    Our Transaction Services includes:
+<br>
+Domestic Tax Services [Direct Tax]
+</h2>
+ <ul style="font-size: 24px;line-height: 38px;">
+  <li>Domestic Tax Planning and Consultancy</li>
+  <li>Tax Administrations including submission of Tax Returns</li>
+  <li>Assessment [Drafting of submissions appearing Before Tax Authorities]</li>
+  <li>Appellate proceedings before Commissioner of Income-tax.</li>
+  <li>Conversion of Private Limited into Limited Liability Partnership</li>
+  <li>Statutory Due Diligence Reviews</li>
+  <li>Secretarial Audit</li>
+  <li>SEBI Compliance</li>
+  <li>Income Tax Appellate Tribunal proceedings</li>
+  <li>FEMA and RBI Compliance on FDI</li>
+  <li>Formation of Section 8 Company and Electoral Trust</li>
+  <li>Formation of Charitable Trust under Bombay Public Trust Act, 1950/Indian Trusts Act, 1882</li>
+  <li>Formation of Society under Societies Registration Act, 1860</li>
+  <li>Filing of Application for Registration/Prior Approval under Foreign Contribution (Regulation) Act, 2010 and related services</li>
+
+
+ </ul>
+
+ <p style="font-size: 22px;">
+   <h4 style="font-size: 24px;"> Indirect Tax</h4>
+<p  style="font-size: 24px;">
+    Service Tax Compliance and Consultancy<br>
+GST Compliance and Consultancy services<br>
+Value Added Tax Compliance and Consultancy<br>
+Tax Advisory Services in connection with Survey, Search and Seizure Action under GST
+</p>
+ </p>
+</div>
+
+
+
+<div class="gkc_center_card_service_container">
+    <div class="gkc_center_card_service">
+      <img src="https://www.gkcco.com/wp-content/uploads/2019/12/jdpatel.jpg" alt="Card Image" class="gkc_center_card_service_image">
+      <h3 class="gkc_center_card_service_name">Jayvant D. Patel</h3>
+      <p class="gkc_center_card_service_position">B.Com, FCA</p>
+      <div class="gkc_center_card_service_icons">
+        <i class="fa fa-phone"></i>
+        <i class="fa fa-envelope"></i>
+        <i class="fa fa-location-arrow"></i>
+      </div>
+    </div>
+    
+  </div>
+  
+
+<div style="margin: 0 auto; width: 85%; text-align: left;font-size: 24;margin-top: 100px;">
+   <h1 style="color: rgba(21, 62, 90, 1);">Our Team</h1>
+</div>
+
+<div class="gck_service_detail_page__outer_container">
+    <div class="gck_service_detail_page__cards_container">
+        <div class="gck_service_detail_page__card">
+            <img src="https://www.gkcco.com/wp-content/uploads/2019/12/Nailesh-R-Patel.jpg" alt="Image" class="gck_service_detail_page__image" />
+            <div class="gck_service_detail_page__text">
+                <h3 class="gck_service_detail_page__name">Nailesh R. Patel</h3>
+                <p class="gck_service_detail_page__position">B.Com, FCA, DISA</p>
+            </div>
+            <div class="gkc_center_card_service_icons">
+                <i class="fa fa-phone"></i>
+                <i class="fa fa-envelope"></i>
+                <i class="fa fa-location-arrow"></i>
+              </div>
+        </div>
+
+        <div class="gck_service_detail_page__card">
+            <img src="https://www.gkcco.com/wp-content/uploads/2019/12/Manan-H-Shah.jpg" alt="Image" class="gck_service_detail_page__image" />
+            <div class="gck_service_detail_page__text">
+                <h3 class="gck_service_detail_page__name">Manan H. Shah</h3>
+                <p class="gck_service_detail_page__position">B.Com, FCA</p>
+            </div>
+            <div class="gkc_center_card_service_icons">
+                <i class="fa fa-phone"></i>
+                <i class="fa fa-envelope"></i>
+                <i class="fa fa-location-arrow"></i>
+              </div>
+        </div>
+
+        <div class="gck_service_detail_page__card">
+            <img src="https://www.gkcco.com/wp-content/uploads/2019/12/Nehal-D-Shah.jpg" alt="Image" class="gck_service_detail_page__image" />
+            <div class="gck_service_detail_page__text">
+                <h3 class="gck_service_detail_page__name">Nehal D.Shah</h3>
+                <p class="gck_service_detail_page__position">B.Com, FCA, DISA</p>
+            </div>
+            <div class="gkc_center_card_service_icons">
+                <i class="fa fa-phone"></i>
+                <i class="fa fa-envelope"></i>
+                <i class="fa fa-location-arrow"></i>
+              </div>
+        </div>
+
+        <div class="gck_service_detail_page__card">
+            <img src="https://www.gkcco.com/wp-content/uploads/2019/12/Padam-A-Shah.jpg" alt="Image" class="gck_service_detail_page__image" />
+            <div class="gck_service_detail_page__text">
+                <h3 class="gck_service_detail_page__name">Himanshu Vora</h3>
+                <p class="gck_service_detail_page__position">B.Com, FCA</p>
+            </div>
+            <div class="gkc_center_card_service_icons">
+                <i class="fa fa-phone"></i>
+                <i class="fa fa-envelope"></i>
+                <i class="fa fa-location-arrow"></i>
+              </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+  
+  
+
+{% endblock %}

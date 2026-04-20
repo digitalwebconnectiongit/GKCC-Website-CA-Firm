@@ -1,0 +1,141 @@
+<div style="margin-bottom:-44px;margin-top: 40px;margin: 0 auto;width: 78%;">
+    <h2 style="font-size: 38px;
+    margin-top: 50px;
+    margin-bottom: 10px;
+    text-align: left;
+    color: rgba(21, 62, 90, 1);" class="Risingsun_counts_heading">Blogs</h2>
+</div>
+
+<!-- Blogs Section -->
+<section class="risingsun_extra_cards_section">
+    <div class="risingsun_extra_cards_container">
+        {% for blog in blogs %}
+        <div class="risingsun_extra_card">
+            <div class="risingsun_extra_card_content">
+                {% load static %}
+                <img class="risingsun_extra_card_image" src="{% static 'images/home_page/blogs1.png' %}" alt="Blog Image">
+                <div class="risingsun_extra_card_inner">
+                    <h3 class="risingsun_extra_card_title">{{ blog.blog_name }}</h3>
+                    <p class="risingsun_extra_card_text">
+                        Our team delivers value by providing independent advice to public,
+                        private and not-for-profit organizations…
+                    </p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<style>
+/* Section Layout */
+.risingsun_extra_cards_section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background-color: #ffffff;
+    box-sizing: border-box;
+}
+
+.risingsun_extra_cards_container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+/* Card Layout */
+.risingsun_extra_card {
+    background-color: #ffffff;
+    border-radius: 10px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.risingsun_extra_card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Card Content */
+.risingsun_extra_card_content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    overflow: hidden;
+}
+
+.risingsun_extra_card_inner {
+    padding: 20px;
+    background-color: rgba(21, 62, 90, 1);
+    color: #ffffff;
+    border-bottom-right-radius: 10px;
+    border-bottom-left-radius: 10px;
+}
+
+.risingsun_extra_card_image {
+    width: 100%;
+    height: auto;
+    border-top-right-radius: 10px;
+    border-top-left-radius: 10px;
+    object-fit: cover;
+}
+
+.risingsun_extra_card_title {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    text-align: left;
+    font-weight: 700;
+}
+
+.risingsun_extra_card_text {
+    font-size: 1rem;
+    text-align: left;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .risingsun_extra_cards_container {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .risingsun_extra_cards_container {
+        grid-template-columns: 1fr; /* Single-column layout for smaller screens */
+        gap: 15px;
+    }
+
+    .risingsun_extra_card_title {
+        font-size: 1.4rem;
+    }
+
+    .risingsun_extra_card_text {
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .risingsun_extra_card_inner {
+        padding: 15px;
+    }
+
+    .risingsun_extra_card_title {
+        font-size: 1.2rem;
+    }
+
+    .risingsun_extra_card_text {
+        font-size: 0.9rem;
+    }
+}
+</style>

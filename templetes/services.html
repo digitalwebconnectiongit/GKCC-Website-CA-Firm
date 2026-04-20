@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="banner">
+    <img src="https://img.freepik.com/free-photo/businessman-using-tablet-working-car-inside_53876-22918.jpg?t=st=1733906683~exp=1733910283~hmac=51840c651686a90c94567048094371c4558d4ff2de4177cbd2472f8a55f0f232&w=1380" alt="Top Banner">
+</div>
+<div class="about-section">
+    <h1 >Our Services</h1>
+    <div style="width: 253px;" class="underline"></div>
+</div>
+
+<div style="text-align: center;
+    margin-top: 20px;
+    font-size: 23px;
+    font-family: none;">
+    It is a long established fact that a reader will be distracted by the readable content of a <br>
+   page when looking at its layout. The point of using Lorem Ipsum
+</div>
+
+<br>
+
+
+
+<div class="card-container_service_page ">
+    {% load static  %}
+    <div class="card_service_page " >
+        <div class="card-img_service_page ">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqUvzVg0v_uuAKcZfzFWxyhm3kWsyZMWgWAw&s" alt="Card Image 1">
+        </div>
+        <div class="card-heading_service_page ">
+          
+          <img class="card-heading_service_images" src="{% static 'images/servicepage_1.png' %}" alt="Home Icon">
+          <p class="card-heading_service_page_heading "><a href="/services_detail">Finacial Grow</a></p>
+          <p class="card-heading_service_page_text">  Our standard service includes is 
+            any dusting, vacue disinfectio</p>
+            <p style="font-weight: 600; color: #077CEA;">Learn More <i style="font-size:15px" class="fa">&#xf061;</i>          </p>
+        </div>
+    </div>
+  
+  
+     <!-- Card 1 -->
+     <div class="card_service_page ">
+        <div class="card-img_service_page ">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTe7kBWQ4QFmDLadrgp0jPKMQv2OLc_ttG-sg&s" alt="Card Image 1">
+        </div>
+        <div class="card-heading_service_page ">
+          
+          <span><img class="card-heading_service_images" src="{% static 'images/servicepage_2.png' %}" alt="Home Icon"></span>
+    
+          <p class="card-heading_service_page_heading "><a href="/services_detail">Filing Tax Returns</a></p>
+          <p class="card-heading_service_page_text">  Our standard service includes is any dusting, 
+            vacuuming, mopping, surface disinfectio</p>
+            <p style="font-weight: 600; color: #077CEA;">Learn More <i style="font-size:15px" class="fa">&#xf061;</i>        
+        </div>
+       
+    </div>
+  
+  
+    <div class="card_service_page ">
+      <div class="card-img_service_page ">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTe7kBWQ4QFmDLadrgp0jPKMQv2OLc_ttG-sg&s" alt="Card Image 1">
+      </div>
+      <div class="card-heading_service_page ">
+        
+        <img class="card-heading_service_images" src="{% static 'images/servicepage_3.png' %}" alt="Home Icon">
+        <p class="card-heading_service_page_heading ">GST registration</p>
+        <p class="card-heading_service_page_text">  Our standard service includes is any dusting, 
+          vacuuming, mopping, surface disinfectio</p>
+          <p style="font-weight: 600; color: #077CEA;">Learn More <i style="font-size:15px" class="fa">&#xf061;</i>        
+      </div>
+     
+  </div>
+  
+  
+  <div class="card_service_page ">
+    <div class="card-img_service_page ">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTe7kBWQ4QFmDLadrgp0jPKMQv2OLc_ttG-sg&s" alt="Card Image 1">
+    </div>
+    <div class="card-heading_service_page ">
+      
+      <img class="card-heading_service_images" src="{% static 'images/servicepage_4.png' %}" alt="Home Icon">
+      <p class="card-heading_service_page_heading "> Aannual Filing</p>
+      <p class="card-heading_service_page_text">  Our standard service includes is any dusting, vacuuming,
+         mopping, surface disinfectio</p>
+         <p style="font-weight: 600; color: #077CEA;">Learn More <i style="font-size:15px" class="fa">&#xf061;</i>        
+    </div>
+   
+  </div>
+    
+  </div>
+
+
+
+
+
+  <!-- Bellow Secion .... -->
+  <div class="service_page_let_wark_together">
+    <div>
+        <h1 class="service_page_let_wark_together_h1">Let’s work together</h1>
+    </div>
+    <div>
+        <p class="service_page_let_wark_together_text">
+            Each demo built with Teba will look different. <br>
+            You can customize anything appearance of your website with only a few clicks
+        </p>
+    </div>
+    <div style="margin-top: 55px;">
+        <a class="service_page_let_wark_together_btn">Let’s work together</a>
+    </div>
+  </div>
+
+
+{% endblock %}

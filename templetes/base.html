@@ -1,0 +1,2152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Design with Slider</title>
+  <style>
+    .GKC_top_navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: white;
+      padding: 0.5rem 1rem;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      box-sizing: border-box;
+    }
+    
+    .GKC_top_navbar_logo img {
+      max-height: 40px;
+      width: auto;
+    }
+    
+    .GKC_top_navbar .GKC_top_navbar_menu {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    
+    .GKC_top_navbar .GKC_top_navbar_menu li {
+      position: relative;
+      margin-left: 1.5rem;
+    }
+    
+    .GKC_top_navbar .GKC_top_navbar_menu a {
+      color: blue;
+      text-decoration: none;
+      padding: 0.5rem;
+      display: block;
+      font-size: 1rem;
+    }
+    
+    .GKC_top_navbar .GKC_top_navbar_menu a:hover {
+      background-color: #e0e0e0;
+      border-radius: 5px;
+    }
+    
+    .GKC_top_navbar .GKC_top_navbar_menu .GKC_top_navbar_dropdown {
+      position: relative;
+    }
+    
+    .GKC_top_navbar .GKC_top_navbar_menu .GKC_top_navbar_dropdown_content {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: white;
+      min-width: 200px;
+      box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+    }
+    
+    .GKC_top_navbar .GKC_top_navbar_menu .GKC_top_navbar_dropdown_content a {
+      padding: 0.5rem;
+      color: blue;
+    }
+    
+    .GKC_top_navbar .GKC_top_navbar_menu .GKC_top_navbar_dropdown:hover .GKC_top_navbar_dropdown_content {
+      display: block;
+    }
+    
+    @media screen and (max-width: 768px) {
+      .GKC_top_navbar {
+        flex-wrap: wrap;
+      }
+    
+      .GKC_top_navbar .GKC_top_navbar_menu {
+        flex-direction: column;
+        background-color: white;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 100%;
+        display: none;
+      }
+    
+      .GKC_top_navbar .GKC_top_navbar_menu.active {
+        display: flex;
+      }
+    
+      .GKC_top_navbar .GKC_top_navbar_menu li {
+        margin: 0;
+        text-align: center;
+      }
+    
+      .GKC_top_navbar .GKC_top_navbar_toggle {
+        display: block;
+        color: blue;
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+    }
+    
+    @media screen and (min-width: 769px) {
+      .GKC_top_navbar .GKC_top_navbar_toggle {
+        display: none;
+      }
+    }
+    
+
+
+
+
+
+
+    /*top slider ....*/
+
+
+    /* Basic Slider Styles */
+
+
+    .GKC_top_sliders_container {
+      position: relative;
+      margin: 5rem auto 0;
+      width: 98%;
+      height: 600px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .GKC_top_sliders_slides {
+      display: flex;
+      transition: transform 1s ease-in-out;
+    }
+
+    .GKC_top_sliders_slide {
+      min-width: 100%;
+      position: relative;
+    }
+
+    .GKC_top_sliders_slide img {
+      width: 100%;
+      display: block;
+      height: 600px;
+    }
+
+    /* Text Content Styling */
+    .GKC_top_sliders_content {
+      position: absolute;
+      top: 50%;
+      left: 10%;
+      color: white;
+      padding: 1rem;
+      border-radius: 5px;
+      transform: translateY(-50%);
+      opacity: 1;
+      /* Ensure text is always visible */
+    }
+
+    .GKC_top_sliders_content h2 {
+      margin: 0 0 0.5rem;
+      font-size: 2.6rem;
+    }
+
+    .GKC_top_sliders_content p {
+      margin: 0 0 1rem;
+      font-size: 26px;
+    }
+
+    .GKC_top_sliders_content button {
+      padding: 12px 49px;
+      color: white;
+      border: none;
+      font-size: 21px;
+      margin: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .GKC_top_sliders_content button:hover {
+      background: darkblue;
+    }
+
+    /* Keyframe for container "falling" effect */
+    @keyframes fallFromTop {
+      0% {
+        transform: translateY(-100%);
+      }
+
+      100% {
+        transform: translateY(0);
+      }
+    }
+
+    /* Slider change transition effect */
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .GKC_top_sliders_slide.active .GKC_top_sliders_content {
+      /* Removed animation */
+    }
+
+    /* Animation trigger when page reloads */
+    .animate-on-load {
+      animation: fallFromTop 1s forwards;
+      /* Whole container falls from the top */
+    }
+
+    .animate-on-load-text {
+      animation: textFallFromTop 1s forwards;
+      /* Text falling animation */
+    }
+
+
+
+
+
+
+
+    /* Animation for slide content */
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .GKC_top_sliders_slide.active .GKC_top_sliders_content {
+      animation: slideIn 0.8s ease-out;
+    }
+
+    /* Add smooth transition for the sliding effect */
+    .GKC_top_sliders_slides {
+      display: flex;
+      transition: transform 1s ease-in-out;
+      /* Smoother animation */
+    }
+
+    .GKC_top_sliders_content {
+      transition: opacity 0.5s ease-in-out;
+      /* Fade effect on content */
+    }
+
+    /* Slider container */
+    .GKC_top_sliders_container {
+      position: relative;
+      margin: 5rem auto 0;
+      width: 98%;
+      height: 500px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      perspective: 1000px;
+      /* For 3D effect */
+    }
+
+    .curtain {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      /* Semi-transparent overlay */
+      z-index: 15;
+      /* Above slides */
+      transform: translateY(-100%);
+      /* Start hidden */
+      animation: curtainEffect 1s ease-in-out forwards;
+      /* Apply animation */
+    }
+
+    /* Curtain animation */
+    @keyframes curtainEffect {
+      0% {
+        transform: translateY(-100%);
+      }
+
+      50% {
+        transform: translateY(0);
+      }
+
+      100% {
+        transform: translateY(100%);
+      }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    .home_certificates_slider_container {
+      display: flex;
+      flex-wrap: wrap;
+      max-width: 80%;
+      margin: auto;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-top: 70px;
+    }
+
+    .home_certificates_slider_left-section {
+      flex: 1;
+      padding: 20px;
+
+    }
+
+    .home_certificates_slider_left-section h2 {
+      color: #0056b3;
+      margin-bottom: 10px;
+      font-size: 31px;
+      text-decoration: underline;
+    }
+
+    .home_certificates_slider_left-section ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .home_certificates_slider_left-section ul li {
+      margin-bottom: 10px;
+      font-size: 23px;
+      line-height: 1.5;
+      color: #333;
+    }
+
+    .home_certificates_slider_left-section ul li a {
+      color: rgba(21, 62, 90, 1);
+      text-decoration: none;
+    }
+
+    .home_certificates_slider_right-section {
+      flex: 1;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .home_certificates_slider_right-section h2 {
+
+      color: #0056b3;
+      text-decoration: underline;
+      margin-bottom: 10px;
+      font-size: 31px;
+      margin: 0;
+      padding: 10px 0;
+      width: 93%;
+    }
+
+    .home_certificates_slider_slider {
+      position: relative;
+      overflow: hidden;
+      ;
+      width: 90%;
+      height: 500px;
+      margin: 20px 0;
+    }
+
+    .home_certificates_slider_slider img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .home_certificates_slider_slider img.active {
+      display: block;
+    }
+
+    .home_certificates_slider_slider .home_certificates_slider_caption {
+      position: absolute;
+      bottom: 10px;
+      left: 0;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      color: #fff;
+      text-align: center;
+      padding: 5px;
+      font-size: 16px;
+      display: none;
+    }
+
+    .home_certificates_slider_slider img:hover+.home_certificates_slider_caption {
+      display: block;
+    }
+
+    .home_certificates_slider_controls {
+      display: flex;
+      justify-content: center;
+      gap: 200px;
+      margin-top: 10px;
+      margin-bottom: 30px;
+    }
+
+    .home_certificates_slider_controls button {
+      background: #0056b3;
+      border: none;
+      color: #fff;
+      padding: 5px 20px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .home_certificates_slider_popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 45%;
+      height: 80%;
+
+      background: #fff;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+      border-radius: 8px;
+      overflow: hidden;
+      display: none;
+      flex-direction: column;
+      z-index: 1000;
+    }
+
+    .home_certificates_slider_popup img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .home_certificates_slider_popup .popup-text {
+      padding: 20px;
+      font-size: 18px;
+      line-height: 1.5;
+      color: #333;
+    }
+
+    .home_certificates_slider_popup_close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #ff5c5c;
+      border: none;
+      color: #fff;
+      padding: 5px 10px;
+      cursor: pointer;
+      border-radius: 4px;
+      z-index: 1100;
+    }
+
+    .home_certificates_slider_overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      z-index: 900;
+    }
+
+    .popup-controls {
+      display: flex;
+      justify-content: space-between;
+      position: absolute;
+      top: 50%;
+      width: 100%;
+      padding: 10px 20px;
+      z-index: 1100;
+    }
+
+    .popup-controls button {
+      background: rgba(0, 0, 0, 0.5);
+      color: #fff;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    @media (max-width: 768px) {
+      .home_certificates_slider_container {
+        flex-direction: column;
+      }
+
+      .home_certificates_slider_left-section {
+        border-right: none;
+        border-bottom: 1px solid #ccc;
+      }
+
+      .home_certificates_slider_slider {
+        height: 300px;
+      }
+
+      .home_certificates_slider_popup {
+        width: 90%;
+        height: 450px;
+      }
+
+      .home_certificates_slider_popup img {
+        height: 60%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .home_certificates_slider_left-section ul li {
+        font-size: 0.85rem;
+      }
+
+      .home_certificates_slider_slider {
+        height: 200px;
+      }
+
+      .home_certificates_slider_popup {
+        width: 95%;
+        height: 400px;
+      }
+
+      .home_certificates_slider_popup img {
+        height: 55%;
+      }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+    .home_mission_vision_section {
+      width: 80%;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 20px 0;
+      position: relative;
+      gap: 110px;
+      margin-top: 70px;
+    }
+
+    .home_mission_vision_section_left,
+    .home_mission_vision_section_right {
+      flex: 1;
+      border: 1px solid;
+      box-shadow: 0 4px 5px rgba(0, 7, 5, 0.5);
+      text-align: center;
+      padding: 10px;
+      position: relative;
+      background-color: #ffffff;
+      border-radius: 18px;
+
+
+
+    }
+
+    .home_mission_vision_section_left img,
+    .home_mission_vision_section_right img {
+      width: 457px;
+      height: 334px;
+      margin-top: 18px;
+      margin-left: 60px;
+      margin-bottom: 20px;
+    }
+
+    /* Centered Heading Over the Image */
+    .home_mission_vision_section_left .home_mission_vision_section_heading,
+    .home_mission_vision_section_right .home_mission_vision_section_heading {
+      position: absolute;
+      top: 10%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 24px;
+      color: #fff;
+      padding: 5px 15px;
+      border-radius: 5px;
+      z-index: 1;
+    }
+
+    .home_mission_vision_section_left h2,
+    .home_mission_vision_section_right h2 {
+      font-size: 32px;
+      color: #0056b3;
+      margin-top: -170px;
+      text-align: left;
+      margin-left: 76px;
+      /* color: #333; */
+      margin-bottom: 10px;
+
+    }
+
+    .home_mission_vision_section_left p,
+    .home_mission_vision_section_right p {
+      font-size: 21px;
+      text-align: justify;
+      color: #171717;
+      padding-right: 55px;
+      /* text-align: left; */
+      border-radius: 19px;
+      margin-right: 34px;
+      margin-top: -173px;
+      margin-bottom: 20px;
+      margin-left: 73px;
+      line-height: 1.5;
+      background-image: url(https://img.freepik.com/free-photo/cement-texture_1194-6523.jpg);
+      padding: 24px;
+      box-shadow: 0 4px 5px rgba(0, 7, 5, 0.5);
+    }
+
+    .home_mission_vision_section_top_icon {
+      width: 145px;
+      margin-left: -142px;
+      margin-top: -31px;
+      height: 145px;
+    }
+
+    @media (max-width: 1028px) {
+      .home_mission_vision_section {
+        flex-direction: column;
+        width: 90%;
+      }
+
+      .home_mission_vision_section_left h2,
+      .home_mission_vision_section_right h2 {
+        font-size: 32px;
+        color: #0056b3;
+        margin-top: -62px;
+        text-align: left;
+        margin-left: 76px;
+        /* color: #333; */
+        margin-bottom: 10px;
+      }
+
+      .home_mission_vision_section_left,
+      .home_mission_vision_section_right {
+        flex: none;
+        width: 100%;
+        margin-bottom: 20px;
+      }
+
+      .home_mission_vision_section_left img,
+      .home_mission_vision_section_right img {
+        width: 200px;
+        height: 200px;
+        margin-left: -48px;
+        margin-bottom: 20px;
+      }
+
+      .home_mission_vision_section_left .home_mission_vision_section_heading,
+      .home_mission_vision_section_right .home_mission_vision_section_heading {
+        font-size: 20px;
+        top: 8%;
+      }
+    }
+
+    @media (max-width: 768px) {
+
+      .home_mission_vision_section_left h2,
+      .home_mission_vision_section_right h2 {
+        font-size: 20px;
+        margin-top: -20px;
+      }
+
+      .home_mission_vision_section_left p,
+      .home_mission_vision_section_right p {
+        font-size: 14px;
+      }
+
+      .home_mission_vision_section_left .home_mission_vision_section_heading,
+      .home_mission_vision_section_right .home_mission_vision_section_heading {
+        font-size: 18px;
+        top: 6%;
+      }
+
+      .home_mission_vision_section_top_icon {
+        width: 145px;
+        margin-left: -142px;
+        margin-top: -31px;
+        height: 145px;
+      }
+    }
+
+    @media (max-width: 480px) {
+
+      .home_mission_vision_section_left h2,
+      .home_mission_vision_section_right h2 {
+        font-size: 18px;
+
+      }
+
+      .home_mission_vision_section_left p,
+      .home_mission_vision_section_right p {
+        font-size: 12px;
+      }
+
+      .home_mission_vision_section_left img,
+      .home_mission_vision_section_right img {
+        width: 180px;
+        height: 180px;
+        margin-left: 0px;
+      }
+
+      .home_mission_vision_section_top_icon {
+        width: 145px;
+        margin-left: -142px;
+        margin-top: -31px;
+        height: 145px;
+      }
+
+      .home_mission_vision_section_left .home_mission_vision_section_heading,
+      .home_mission_vision_section_right .home_mission_vision_section_heading {
+        font-size: 16px;
+        top: 5%;
+      }
+    }
+
+    .home_mission_vision_section_learnmore_btn {
+      background-color: #f06306;
+      border: none;
+      padding: 13px;
+      width: 216px;
+      margin-bottom: 35px;
+      font-size: 16px;
+      color: white;
+      font-weight: 600;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    .home_counting_cards_container {
+      width: 90%;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 31px;
+      margin-top: 70px;
+    }
+
+    .home_counting_cards_card {
+      flex: 1 1 calc(18% - 20px);
+      display: flex;
+      background-color: #ffffff;
+      border: 3px solid #000000;
+      border-radius: -3px;
+      border-radius: 15px;
+      box-shadow: 0 4px 5px rgba(0, 7, 5, 0.5);
+      text-align: left;
+      padding: 20px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .home_counting_cards_card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .home_counting_cards_number {
+      font-size: 2.5rem;
+      color: #ff5722;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .home_counting_cards_underline {
+      width: 195px;
+      height: 3px;
+      background-color: #ff5722;
+
+    }
+
+    .home_counting_cards_heading {
+      font-size: 65px;
+      color: #141313;
+      margin: 24px;
+      margin-top: 4px;
+      font-weight: 600;
+      margin-bottom: 27px;
+    }
+
+    .home_counting_cards_heading_text {
+      font-size: 32px;
+      color: #141313;
+      margin-top: -10px;
+      font-weight: 600;
+      margin-bottom: -12px;
+    }
+
+    .home_counting_cards_learn_more {
+      font-size: 1rem;
+      color: #007bff;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+
+    .home_counting_cards_learn_more:hover {
+      color: #0056b3;
+    }
+
+    /* Responsive styles */
+    @media (max-width: 768px) {
+      .home_counting_cards_card {
+        flex: 1 1 calc(50% - 20px);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .home_counting_cards_card {
+        flex: 1 1 100%;
+      }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+    /* images gallary section ... */
+
+
+    .Gkc_images_gallery_container {
+      width: 80%;
+      position: relative;
+      overflow: hidden;
+      margin: auto;
+      margin-top: 20px;
+
+    }
+
+    .Gkc_images_gallery_wrapper {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .Gkc_images_gallery_item {
+      flex: 0 0 317px;
+      width: 300px;
+      height: 300px;
+      margin: 0 10px;
+      object-fit: cover;
+    }
+
+    .Gkc_images_gallery_controls {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      transform: translateY(-50%);
+      width: 100%;
+    }
+
+    .Gkc_images_gallery_button {
+      background: rgba(0, 0, 0, 0.5);
+      color: white;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+      font-size: 18px;
+      border-radius: 5px;
+    }
+
+    .Gkc_images_gallery_button:hover {
+      background: rgba(0, 0, 0, 0.7);
+    }
+
+    /* Responsive Styles */
+    @media screen and (max-width: 768px) {
+      .Gkc_images_gallery_item {
+        flex: 0 0 200px;
+        /* Smaller size for mobile */
+        height: 200px;
+      }
+    }
+
+    @media screen and (max-width: 480px) {
+      .Gkc_images_gallery_item {
+        flex: 0 0 270px;
+        /* Even smaller for smaller devices */
+        height: 160px;
+      }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+    /*  Industry section ........ */
+
+
+
+    .home_page_industry_container_top_bax {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #ffffff;
+      margin-bottom: 80px;
+    }
+
+    .home_page_industry_container {
+      width: 85%;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .home_page_industry_card {
+      display: flex;
+      align-items: center;
+      background: #fff;
+      border-radius: 8px;
+      padding: 10px;
+      width: calc(25% - 20px);
+      /* 4 cards per row */
+      box-sizing: border-box;
+      transition: transform 0.3s ease;
+    }
+
+    .home_page_industry_card:hover {
+      transform: translateY(-9px);
+      color: #ff9012;
+
+    }
+
+    .home_page_industry_heading:hover {
+      color: #ff9012;
+    }
+
+    .home_page_industry_icon {
+      font-size: 24px;
+      margin-right: 10px;
+    }
+
+    .home_page_industry_icon img {
+      width: 60px;
+    }
+
+    .home_page_industry_heading {
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    @media (max-width: 1200px) {
+      .home_page_industry_card {
+        width: calc(25% - 20px);
+        /* 4 cards per row */
+      }
+    }
+
+    @media (max-width: 992px) {
+      .home_page_industry_card {
+        width: calc(33.33% - 20px);
+        /* 3 cards per row */
+      }
+    }
+
+    @media (max-width: 768px) {
+      .home_page_industry_card {
+        width: calc(50% - 20px);
+        /* 2 cards per row */
+      }
+    }
+
+    @media (max-width: 576px) {
+      .home_page_industry_card {
+        width: calc(100% - 20px);
+        /* 1 card per row */
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+
+
+
+
+  <nav class="GKC_top_navbar">
+    <a href="#" class="GKC_top_navbar_logo">
+      <img class="GKC_nav_logo" src="https://www.gkcco.com/wp-content/uploads/2019/11/logo.jpg" alt="Logo">
+    </a>
+    <span class="GKC_top_navbar_toggle" onclick="toggleMenu()">&#9776;</span>
+    <ul class="GKC_top_navbar_menu">
+      <li><a href="#">Home</a></li>
+      <li class="GKC_top_navbar_dropdown">
+        <a href="#">About Us &#9662;</a>
+        <div class="GKC_top_navbar_dropdown_content">
+          <a href="#">Firm & Values</a>
+          <a href="#">The GKC Experience</a>
+          <a href="#">Leadership</a>
+        </div>
+      </li>
+      <li class="GKC_top_navbar_dropdown">
+        <a href="#">Services &#9662;</a>
+        <div class="GKC_top_navbar_dropdown_content">
+          <a href="#">Management Consulting</a>
+          <a href="#">Business Advisory</a>
+          <a href="#">Audit</a>
+          <a href="#">Tax</a>
+          <a href="#">Regulatory</a>
+        </div>
+      </li>
+      <li class="GKC_top_navbar_dropdown">
+        <a href="#">Life@ GKCC &#9662;</a>
+        <div class="GKC_top_navbar_dropdown_content">
+          <a href="#">People & Culture</a>
+          <a href="#">Student Membership</a>
+          <a href="#">Career</a>
+        </div>
+      </li>
+      <li><a href="#">Contact Us</a></li>
+      <li><a href="#">Insights</a></li>
+    </ul>
+  </nav>
+  <script src="script.js"></script>
+
+
+<script>
+  // JavaScript for menu toggle
+function toggleMenu() {
+  const menu = document.querySelector('.GKC_top_navbar_menu');
+  menu.classList.toggle('active');
+}
+
+// Close menu when clicking outside
+document.addEventListener('click', function (e) {
+  const menu = document.querySelector('.GKC_top_navbar_menu');
+  const toggle = document.querySelector('.GKC_top_navbar_toggle');
+
+  if (!menu.contains(e.target) && !toggle.contains(e.target)) {
+    menu.classList.remove('active');
+  }
+});
+
+</script>
+
+
+
+
+
+
+  <!-- top slider section  -->
+
+  <!-- Slider Container..................................... -->
+
+
+  <div class="GKC_top_sliders_container">
+
+    <div class="GKC_top_sliders_slides">
+      <!-- Slide 1 -->
+      <div class="GKC_top_sliders_slide">
+        <img
+          src="https://img.freepik.com/premium-photo/cartoon-office-mentor-blue-background-with-copy-space_1077802-430292.jpg?w=1380"
+          alt="Slide 1">
+        <div class="GKC_top_sliders_content">
+          <h2>TAX AND LITIGATION SUPPORT</h2>
+          <p>Managing tax strategy in the wake of today's challenges.</p>
+          <button style="background-color: #3b3b9b;">Learn More</button>
+          <button style="background-color: #ff9012;">Learn More</button>
+        </div>
+      </div>
+      <!-- Slide 2 -->
+      <div class="GKC_top_sliders_slide">
+        <img
+          src="https://img.freepik.com/premium-photo/girl-write-open-white-book-accounting-minimal-clean-light-blue-desk-with-laptop-accessories-copy-space-flat-lay-top-view-mock-up_315337-7591.jpg?w=1380"
+          alt="Slide 2">
+        <div class="GKC_top_sliders_content">
+          <h2>TRANSACTION PROCESSING AND ADVISORY</h2>
+          <p>We gain an understanding of your purpose in making decisions.</p>
+          <button style="background-color: #3b3b9b;">Learn More</button>
+          <button style="background-color: #ff9012;">Learn More</button>
+        </div>
+      </div>
+      <!-- Slide 3 -->
+      <div class="GKC_top_sliders_slide">
+        <img
+          src="https://img.freepik.com/free-photo/flat-lay-boss-s-day-composition-with-copy-space_23-2148664138.jpg?t=st=1734273005~exp=1734276605~hmac=0fb4a567fb92e69b238ad231869e1c8136d7395edca79c1727b40bfb6fd9cc90&w=1380"
+          alt="Slide 3">
+        <div class="GKC_top_sliders_content">
+          <h2>AUDIT AND ASSURANCE</h2>
+          <p>Globalization of the Indian economy has been a major factor in business growth.</p>
+          <button style="background-color: #3b3b9b;">Learn More</button>
+          <button style="background-color: #ff9012;">Learn More</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Check if the page is being reloaded (for first load only)
+    if (!localStorage.getItem("pageLoaded")) {
+      // Set a flag in localStorage to avoid animation repetition
+      localStorage.setItem("pageLoaded", "true");
+
+      // Add animations on load
+      document.querySelector('.GKC_top_sliders_container').classList.add('animate-on-load');
+      const contentElements = document.querySelectorAll('.GKC_top_sliders_content');
+      contentElements.forEach(content => {
+        content.classList.add('animate-on-load-text');
+      });
+    }
+
+    // Clear the flag after the page is loaded and animations are done
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        localStorage.removeItem("pageLoaded");
+      }, 1000); // Remove flag after 1 second (matches the animation duration)
+    });
+
+    let currentIndex = 0;
+    const slides = document.querySelectorAll('.GKC_top_sliders_slide');
+    const slidesContainer = document.querySelector('.GKC_top_sliders_slides');
+
+    function showNextSlide() {
+      slides[currentIndex].classList.remove('active');
+      currentIndex = (currentIndex + 1) % slides.length;
+      slidesContainer.style.transform = `translateX(-${currentIndex * 100}%)`;
+      slides[currentIndex].classList.add('active');
+    }
+
+    // Initialize the first slide as active
+    slides[0].classList.add('active');
+
+    // Start the interval for automatic sliding (but no animations triggered here)
+    setInterval(showNextSlide, 3000); // Change slide every 3 seconds
+  </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <div class="home_counting_cards_container">
+    <!-- Card 1 -->
+    <div class="home_counting_cards_card">
+      <div class="home_counting_cards_number">
+        {% load static %}
+        <img style="margin-top:18px" src="{% static 'images/home_card/card1.png' %}" alt="My Image">
+      </div>
+      <!-- <div class="home_counting_cards_underline"></div> -->
+      <div class="home_counting_cards_heading">
+        40+
+        <p class="home_counting_cards_heading_text">Partners</p>
+      </div>
+    </div>
+    <!-- Card 2 -->
+    <div class="home_counting_cards_card">
+      <div class="home_counting_cards_number">
+        {% load static %}
+        <img style="margin-top:18px" src="{% static 'images/home_card/card2.jpg' %}" alt="My Image">
+      </div>
+      <!-- <div class="home_counting_cards_underline"></div> -->
+      <div class="home_counting_cards_heading">
+        20+
+        <p class="home_counting_cards_heading_text"> Teams</p>
+      </div>
+    </div>
+    <!-- Card 3 -->
+    <div class="home_counting_cards_card">
+      <div class="home_counting_cards_number">
+        {% load static %}
+        <img style="margin-top:18px" src="{% static 'images/home_card/card3.png' %}" alt="My Image">
+      </div>
+      <!-- <div class="home_counting_cards_underline"></div> -->
+      <div class="home_counting_cards_heading">
+        10+
+        <p class="home_counting_cards_heading_text">Experience</p>
+      </div>
+    </div>
+    <!-- Card 4 -->
+    <div class="home_counting_cards_card">
+      <div class="home_counting_cards_number">
+        {% load static %}
+        <img style="margin-top:18px" src="{% static 'images/home_card/card4.png' %}" alt="My Image">
+      </div>
+      <!-- <div class="home_counting_cards_underline"></div> -->
+      <div class="home_counting_cards_heading">
+        02+
+        <p class="home_counting_cards_heading_text"> Associates</p>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+  <div class="home_mission_vision_section">
+    <div class="home_mission_vision_section_right">
+      <div class="home_mission_vision_section_heading"><img class="home_mission_vision_section_top_icon" style="width: 145px;
+                                                                  margin-left: -345px;
+                                                                  margin-top: -31px;
+                                                                  height: 145px;"
+          src="{% static 'images/mission/missionicon.png' %}">
+        <h2 style="margin-top: -109px;">Our Mission</h2>
+      </div>
+      {% load static %}
+      <img src="{% static 'images/mission/mission.png' %}" alt="My Image">
+
+      <p style="background-image: url('https://img.freepik.com/free-photo/cement-texture_1194-6523.jpg');">
+        At GK Choksi & Co., we are committed to empowering businesses and individuals with innovative financial
+        solutions. Guided by integrity, excellence, and trust,
+        we simplify complexities, helping you achieve your financial goals with clarity and confidence.
+        <br><br>
+        <span style="background-color: rgba(255, 106, 0, 1); padding: 10px;  color: white;">Learn More</span>
+      </p>
+      <!-- <p><button class="home_mission_vision_section_learnmore_btn">LEARN MORE</button></p> -->
+    </div>
+    <div class="home_mission_vision_section_right">
+      <div class="home_mission_vision_section_heading"><img class="home_mission_vision_section_top_icon" style="width: 145px;
+                                                                  margin-left: -345px;
+                                                                  margin-top: -31px;
+                                                                  height: 145px;"
+          src="{% static 'images/mission/visionicon.png' %}">
+        <h2 style="margin-top: -109px;">Our Vision</h2>
+      </div>
+      {% load static %}
+      <img src="{% static 'images/mission/mission.png' %}" alt="My Image">
+
+      <p style="background-image: url('https://img.freepik.com/free-photo/cement-texture_1194-6523.jpg');">
+        To be a trusted leader in financial and advisory services, empowering growth and success through
+        innovative solutions and unwavering integrity.
+        We strive to build lasting partnerships that drive sustainable progress for our clients and communities.
+        <br><br>
+        <span style="background-color: rgba(255, 106, 0, 1); padding: 10px;  color: white;">Learn More</span>
+      </p>
+      <!-- <p><button class="home_mission_vision_section_learnmore_btn">LEARN MORE</button></p> -->
+    </div>
+  </div>
+
+
+
+
+
+
+
+  <div class="home_certificates_slider_container">
+    <div class="home_certificates_slider_left-section">
+      <h2>Latus Updates</h2>
+      <ul>
+        <li>&#9679; Get timely insights on the latest amendments, tax laws,
+          corporate regulations, and industry-specific news.</li>
+        <li>&#9679; Mail your CV to <a href="mailto:hr@gkcco.com">hr@gkcco.com</a></li>
+        <li>&#9679; Looking for an experienced CA (Audit & Assurance) for the Ahmedabad location.</li>
+        <li>&#9679; Send your CV to <a href="mailto:hr@gkcco.com">hr@gkcco.com</a></li>
+      </ul>
+      <h2>Latus Updates</h2>
+      <ul>
+
+        <li>&#9679; Mail your CV to <a href="mailto:hr@gkcco.com">hr@gkcco.com</a></li>
+        <li>&#9679; Looking for an experienced CA (Audit & Assurance) for the Ahmedabad location.</li>
+        <li>&#9679; Send your CV to <a href="mailto:hr@gkcco.com">hr@gkcco.com</a></li>
+      </ul>
+    </div>
+    <div class="home_certificates_slider_right-section">
+      <h2>Certificates</h2>
+      <div class="home_certificates_slider_slider">
+        <img src="https://www.gkcco.com/wp-content/uploads/2022/04/4b23826f-2693-43a9-9bb5-bf1c974969e6.jpg"
+          alt="Certificate 1" class="active" data-text="Certificate 1: Description or Details">
+        <div class="home_certificates_slider_caption">Certificate 1: Description or Details</div>
+        <img src="https://www.gkcco.com/wp-content/uploads/2022/04/34a42783-1f0b-43b1-86ba-ecfb7d2775c1.jpg"
+          alt="Certificate 2" data-text="Certificate 2: Description or Details">
+        <div class="home_certificates_slider_caption">Certificate 2: Description or Details</div>
+        <img src="https://www.gkcco.com/wp-content/uploads/2022/04/b4b5fd13-3c5b-4265-80e3-1c85218e3af4.jpg"
+          alt="Certificate 3" data-text="Certificate 3: Description or Details">
+        <div class="home_certificates_slider_caption">Certificate 3: Description or Details</div>
+      </div>
+      <!-- <div class="home_certificates_slider_controls">
+        <button class="home_certificates_slider_prev">&#9664;</button>
+        <button class="home_certificates_slider_next">&#9654;</button>
+      </div> -->
+    </div>
+  </div>
+
+  <div class="home_certificates_slider_overlay"></div>
+
+  <div class="home_certificates_slider_popup">
+    <button class="home_certificates_slider_popup_close">Close</button>
+    <div class="popup-controls">
+      <button class="popup-prev">&#9664;</button>
+      <button class="popup-next">&#9654;</button>
+    </div>
+    <img src="" alt="Popup Image">
+    <div class="popup-text"></div>
+  </div>
+
+  <script>
+    const home_certificates_slider_images = document.querySelectorAll('.home_certificates_slider_slider img');
+    const home_certificates_slider_prev = document.querySelector('.home_certificates_slider_prev');
+    const home_certificates_slider_next = document.querySelector('.home_certificates_slider_next');
+    const popup = document.querySelector('.home_certificates_slider_popup');
+    const popupImage = popup.querySelector('img');
+    const popupText = popup.querySelector('.popup-text');
+    const popupClose = document.querySelector('.home_certificates_slider_popup_close');
+    const overlay = document.querySelector('.home_certificates_slider_overlay');
+    const popupPrev = document.querySelector('.popup-prev');
+    const popupNext = document.querySelector('.popup-next');
+    let home_certificates_slider_currentIndex = 0;
+
+    function showImage(index) {
+      home_certificates_slider_images[home_certificates_slider_currentIndex].classList.remove('active');
+      home_certificates_slider_currentIndex = (index + home_certificates_slider_images.length) % home_certificates_slider_images.length;
+      home_certificates_slider_images[home_certificates_slider_currentIndex].classList.add('active');
+    }
+
+    home_certificates_slider_prev.addEventListener('click', () => {
+      showImage(home_certificates_slider_currentIndex - 1);
+    });
+
+    home_certificates_slider_next.addEventListener('click', () => {
+      showImage(home_certificates_slider_currentIndex + 1);
+    });
+
+    setInterval(() => {
+      showImage(home_certificates_slider_currentIndex + 1);
+    }, 3000); // Change image every 3 seconds
+
+    home_certificates_slider_images.forEach((img, index) => {
+      img.addEventListener('click', () => {
+        popup.style.display = 'flex';
+        overlay.style.display = 'block';
+        popupImage.src = img.src;
+        popupText.textContent = img.dataset.text;
+        home_certificates_slider_currentIndex = index;
+      });
+    });
+
+    popupPrev.addEventListener('click', () => {
+      home_certificates_slider_currentIndex = (home_certificates_slider_currentIndex - 1 + home_certificates_slider_images.length) % home_certificates_slider_images.length;
+      popupImage.src = home_certificates_slider_images[home_certificates_slider_currentIndex].src;
+      popupText.textContent = home_certificates_slider_images[home_certificates_slider_currentIndex].dataset.text;
+    });
+
+    popupNext.addEventListener('click', () => {
+      home_certificates_slider_currentIndex = (home_certificates_slider_currentIndex + 1) % home_certificates_slider_images.length;
+      popupImage.src = home_certificates_slider_images[home_certificates_slider_currentIndex].src;
+      popupText.textContent = home_certificates_slider_images[home_certificates_slider_currentIndex].dataset.text;
+    });
+
+    popupClose.addEventListener('click', () => {
+      popup.style.display = 'none';
+      overlay.style.display = 'none';
+    });
+
+    overlay.addEventListener('click', () => {
+      popup.style.display = 'none';
+      overlay.style.display = 'none';
+    });
+  </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- <h2 style="  margin-top: 70px;;
+ color: #3b3b9b;
+ font-size: 35px;
+ text-align: center;">53rd Foundation Day Celebration !!</h2>
+  <div class="Gkc_images_gallery_container">
+    <div class="Gkc_images_gallery_wrapper"> -->
+  <!-- First Set of 5 Images -->
+  <!-- <img class="Gkc_images_gallery_item" src="https://www.gkcco.com/wp-content/uploads/2022/12/5.jpg" alt="Image 1">
+      <img class="Gkc_images_gallery_item" src="https://www.gkcco.com/wp-content/uploads/2022/12/1.jpg" alt="Image 2">
+      <img class="Gkc_images_gallery_item" src="https://www.gkcco.com/wp-content/uploads/2022/12/2.jpg" alt="Image 3">
+      <img class="Gkc_images_gallery_item" src="https://www.gkcco.com/wp-content/uploads/2022/12/3.jpg" alt="Image 4">
+      <img class="Gkc_images_gallery_item" src="https://www.gkcco.com/wp-content/uploads/2022/12/5.jpg" alt="Image 5"> -->
+  <!-- Second Set of 5 Images -->
+  <!-- <img class="Gkc_images_gallery_item" src="https://www.gkcco.com/wp-content/uploads/2022/12/1.jpg" alt="Image 6">
+      <img class="Gkc_images_gallery_item" src="https://www.gkcco.com/wp-content/uploads/2022/12/2.jpg" alt="Image 7">
+      <img class="Gkc_images_gallery_item" src="https://www.gkcco.com/wp-content/uploads/2022/12/5.jpg" alt="Image 8">
+      <img class="Gkc_images_gallery_item" src="https://www.gkcco.com/wp-content/uploads/2022/12/1.jpg" alt="Image 9">
+      <img class="Gkc_images_gallery_item" src="https://www.gkcco.com/wp-content/uploads/2022/12/3.jpg" alt="Image 10">
+    </div> -->
+
+  <!-- Controls -->
+  <!-- <div class="Gkc_images_gallery_controls">
+      <button class="Gkc_images_gallery_button" id="prevButton">Prev</button>
+      <button class="Gkc_images_gallery_button" id="nextButton">Next</button>
+    </div>
+  </div> -->
+
+  <!-- <script>
+    const wrapper = document.querySelector('.Gkc_images_gallery_wrapper');
+    const prevButton = document.getElementById('prevButton');
+    const nextButton = document.getElementById('nextButton');
+    const totalImages = document.querySelectorAll('.Gkc_images_gallery_item').length;
+    const visibleImages = 5; // Number of images to show at once
+    let gallary_currentIndex = 0;
+
+    // Function to update the gallery display
+    function updateGallery() {
+      const offset = -gallary_currentIndex * 310; // 300px width + 10px margin
+      wrapper.style.transform = `translateX(${offset}px)`;
+    }
+
+    // Handle Next Button Click
+    nextButton.addEventListener('click', () => {
+      if (gallary_currentIndex < totalImages - visibleImages) {
+        gallary_currentIndex++;
+      } else {
+        gallary_currentIndex = 0; // Reset to the first set of images
+      }
+      updateGallery();
+    });
+
+    // Handle Prev Button Click
+    prevButton.addEventListener('click', () => {
+      if (gallary_currentIndex > 0) {
+        gallary_currentIndex--;
+      } else {
+        gallary_currentIndex = totalImages - visibleImages; // Go to the last set of images
+      }
+      updateGallery();
+    });
+
+    // Initialize the gallery
+    updateGallery();
+  </script> -->
+
+
+
+
+
+
+
+
+
+
+  <div style="margin-bottom:-44px;margin-top: 40px;margin: 0 auto;width: 78%;">
+    <h2 style="font-size: 38px;
+    margin-top: 104px;
+    margin-bottom: -9px;
+    text-align: left;
+    color: rgba(21, 62, 90, 1);" class="Risingsun_counts_heading">Blogs </span></h2>
+  </div>
+  <!-- eight section  -->
+  <section class="risingsun_extra_cards_section">
+    <div class="risingsun_extra_cards_container">
+      <div class="risingsun_extra_card">
+        <div class="risingsun_extra_card_content">
+          {% load static %}
+          <img class="risingsun_extra_card_image" src="{% static 'images/home_page/blogs1.png' %}">
+          <div style="background-color: rgba(21, 62, 90, 1); border-bottom-right-radius: 12px; border-bottom-left-radius: 12px;">
+            <h3 class="risingsun_extra_card_title">Key Duties of a Company Secretary</h3>
+            <p class="risingsun_extra_card_text">
+              Welcome to Corporate and Other Laws—your go-to source for navigating Indian corporate and legal
+              frameworks.
+            </p>
+          </div>
+          <p style="margin-top: 5px;font-size: 20px;">Learn More</p>
+        </div>
+      </div>
+      <div class="risingsun_extra_card">
+        <div class="risingsun_extra_card_content">
+          {% load static %}
+          <img class="risingsun_extra_card_image" src="{% static 'images/home_page/blogs1.png' %}">
+          <div style="background-color: rgba(21, 62, 90, 1); border-bottom-right-radius: 12px; border-bottom-left-radius: 12px;">
+            <h3 class="risingsun_extra_card_title">Key Duties of a Company Secretary</h3>
+            <p class="risingsun_extra_card_text">
+              Welcome to Corporate and Other Laws—your go-to source for navigating Indian corporate and legal
+              frameworks.
+            </p>
+          </div>
+          <p style="margin-top: 5px;font-size: 20px;">Learn More</p>
+        </div>
+      </div>
+      <div class="risingsun_extra_card">
+        <div class="risingsun_extra_card_content">
+          {% load static %}
+          <img class="risingsun_extra_card_image" src="{% static 'images/home_page/blogs1.png' %}">
+          <div style="background-color: rgba(21, 62, 90, 1); border-bottom-right-radius: 12px; border-bottom-left-radius: 12px;">
+            <h3 class="risingsun_extra_card_title">Key Duties of a Company Secretary</h3>
+            <p class="risingsun_extra_card_text">
+              Welcome to Corporate and Other Laws—your go-to source for navigating Indian corporate and legal
+              frameworks.
+            </p>
+          </div>
+          <p style="margin-top: 5px;font-size: 20px;">Learn More</p>
+        </div>
+      </div>
+  </section>
+  <div style="margin-bottom:-44px;margin-top: 0px;margin: 0 auto;width: 78%;">
+    <button style="font-size: 23px;
+      margin-top: -15px;
+      font-family: auto;
+      border-radius: 9px;
+      padding: 8px;
+      color: white;
+      margin-bottom: -100px;
+      text-align: left;
+      background-color: rgba(255, 106, 0, 1);" class="Risingsun_counts_heading">Learn More</span></button>
+  </div>
+  
+  <!-- Include FontAwesome for icons -->
+  <script src="https://kit.fontawesome.com/a076d05399.js"></script>
+
+  <style>
+    /* Section Layout */
+    .risingsun_extra_cards_section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 50px 20px;
+      background-color: #ffffff;
+    }
+
+    .risingsun_extra_cards_container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 55px;
+      width: 90%;
+    }
+
+    .risingsun_extra_card {
+      background-color: #ffffff;
+      border-radius: 10px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 399px;
+      box-sizing: border-box;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .risingsun_extra_card:hover {
+      transform: translateY(-0px);
+    }
+
+    .risingsun_extra_card_image {
+      width: 100%;
+      height: auto;
+    }
+
+    .risingsun_extra_card_title {
+      font-size: 1.6rem;
+      text-align: left;
+      padding: 13px;
+      margin-top: 3px;
+      color: #ffffff;
+      margin-bottom: -29px;
+    }
+
+    .risingsun_extra_card_text {
+      font-size: 1.2rem;
+      text-align: left;
+      padding: 15px;
+      color: #f9f9f9;
+    }
+
+    /* Ensure All Cards Have Same Height */
+   
+
+    .risingsun_extra_card_content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      .risingsun_extra_cards_container {
+        gap: 20px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .risingsun_extra_cards_container {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .risingsun_extra_card {
+        max-width: 100%;
+      }
+    }
+  </style>
+
+
+
+
+
+  <div style="margin-bottom:-44px;margin-top: 40px;margin: 0 auto;width: 78%;">
+    <h2 style="font-size: 38px;
+    margin-top: 104px;
+    margin-bottom: -100px;
+    text-align: left;
+    color: rgba(21, 62, 90, 1);" class="Risingsun_counts_heading">Alumni </span></h2>
+  </div>
+<!-- six section   -->
+<div class="risingsun_cards_container">
+  <div class="risingsun_cards_item">
+    {% load static %}
+      <img src="{% static 'images/home_page/Alumni1.png' %}"   alt="Home Repair" class="risingsun_cards_image">
+     
+
+  </div>
+  <div class="risingsun_cards_item" >
+
+      
+      <p class="risingsun_cards_text">
+        We take pride in the success of our alumni who
+         have gone on to achieve remarkable milestones in their careers and businesses. 
+         Our strong alumni community continues to thrive through ongoing connections,
+          shared knowledge, and mutual support.
+
+      </p>
+      <p  class="risingsun_cards_text">
+        Stay connected with us to be part of a network that fosters growth, 
+        collaboration, and lasting relationships.
+      </p>
+     
+  </div>
+
+  <div class="risingsun_cards_item" >
+
+      <button style="    background-color: rgba(21, 62, 90, 1);
+    color: white;
+    width: 292px;
+    font-size: 20px;
+    padding: 10px;
+" >Register Now</button><br><br><br>
+      <button style="    background-color: rgba(21, 62, 90, 1);
+    color: white;
+    width: 292px;
+    font-size: 20px;
+    padding: 10px;
+">Join us on LinkedIn</button><br><br><br>
+      <button style="    background-color: rgba(21, 62, 90, 1);
+    color: white;
+    width: 292px;
+    font-size: 20px;
+    padding: 10px;
+">Join us on Twitter</button>
+  </div>
+</div>
+
+
+<div style="margin-bottom:-44px;margin-top: 0px;margin: 0 auto;width: 78%;">
+  <button style="font-size: 23px;
+    margin-top: -15px;
+    font-family: auto;
+    border-radius: 9px;
+    padding: 8px;
+    color: white;
+    margin-bottom: -100px;
+    text-align: left;
+    background-color: rgba(255, 106, 0, 1);" class="Risingsun_counts_heading">Connect With Us </span></button>
+</div>
+
+<style>
+  /* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Main Container */
+.risingsun_cards_container {
+  display: flex;
+  margin-top: 88px;
+  flex-wrap: wrap;
+  justify-content: center;
+ 
+  padding: 2rem;
+}
+
+/* Card Style */
+.risingsun_cards_item {
+  background-color: #fff;
+  overflow: hidden;
+  width: 27%;
+  text-align: center;
+  padding: 0.5rem;
+  transition: transform 0.3s ease;
+}
+
+/* Hover Effect */
+.risingsun_cards_item:hover {
+  transform: translateY(-10px);
+}
+
+/* Title */
+.risingsun_cards_title {
+  font-size: 1.9rem;
+  color: #000000;
+  margin-bottom: 1rem;
+  font-weight: bold;
+  text-align: left;
+}
+
+/* Image */
+.risingsun_cards_image {
+  width: 100%;
+  height: auto;
+}
+
+/* Text */
+.risingsun_cards_text {
+  font-size: 23px;
+    margin-left: 5px;
+    text-align: left;
+    color: #272626;
+    margin: 0rem 22px;
+}
+
+/* Link */
+.risingsun_cards_link {
+  font-size: 1.5rem;
+  color: #3b3b9b;
+  text-decoration: none;
+  display: inline-block;
+  margin-top: 1rem;
+}
+
+.risingsun_cards_link:hover {
+  color: #007bff;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .risingsun_cards_container {
+      justify-content: center;
+      gap: 1rem;
+  }
+
+  .risingsun_cards_item {
+      width: 250px;
+  }
+
+  .risingsun_cards_title {
+      font-size: 1.4rem;
+  }
+
+  .risingsun_cards_text {
+      font-size: 0.9rem;
+  }
+
+  .risingsun_cards_link {
+      font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .risingsun_cards_container {
+      flex-direction: column;
+      align-items: center;
+  }
+
+  .risingsun_cards_item {
+      width: 100%;
+  }
+
+  .risingsun_cards_title {
+      font-size: 1.2rem;
+  }
+
+  .risingsun_cards_text {
+      font-size: 0.85rem;
+  }
+
+  .risingsun_cards_link {
+      font-size: 1.1rem;
+  }
+}
+
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- industry section ........ -->
+
+
+  <div>
+    <h2 style="margin-top: 118px;
+    color: #3b3b9b;
+    font-size: 35px;
+    text-align: center">INDUSTRIES </h2>
+  </div>
+
+
+
+  {% load static %}
+  <div class="home_page_industry_container_top_bax">
+    <div class="home_page_industry_container">
+      <div class="home_page_industry_card">
+        <div class="home_page_industry_icon"><img src="{% static 'images/home_page/flight.png' %}" alt="Aviation">
+        </div>
+        <div class="home_page_industry_heading">Aviation</div>
+      </div>
+      <div class="home_page_industry_card">
+        <div class="home_page_industry_icon"><img src="{% static 'images/home_page/car-autometion.png' %}"
+            alt="Automobiles"></div>
+        <div class="home_page_industry_heading">Automobiles</div>
+      </div>
+      <div class="home_page_industry_card">
+        <div class="home_page_industry_icon"><img src="{% static 'images/home_page/marketing.png' %}" alt="BPO / KPO">
+        </div>
+        <div class="home_page_industry_heading">BPO / KPO</div>
+      </div>
+      <div class="home_page_industry_card">
+        <div class="home_page_industry_icon"><img src="{% static 'images/home_page/real_estate.png' %}"
+            alt="Real Estate"></div>
+        <div class="home_page_industry_heading">Real Estate</div>
+      </div>
+      <div class="home_page_industry_card">
+        <div class="home_page_industry_icon"><img src="{% static 'images/home_page/engineering_steel.png' %}"
+            alt="Engineering Steel"></div>
+        <div class="home_page_industry_heading">Engineering Steel</div>
+      </div>
+      <div class="home_page_industry_card">
+        <div class="home_page_industry_icon"><img src="{% static 'images/home_page/counsumers.png' %}" alt="Consumers">
+        </div>
+        <div class="home_page_industry_heading">Consumers</div>
+      </div>
+      <div class="home_page_industry_card">
+        <div class="home_page_industry_icon"><img src="{% static 'images/home_page/energy_evn.png' %}"
+            alt="Energy Environments"></div>
+        <div class="home_page_industry_heading">Energy Environments</div>
+      </div>
+      <div class="home_page_industry_card">
+        <div class="home_page_industry_icon"><img src="{% static 'images/home_page/hospital.png' %}" alt="Hospitality">
+        </div>
+        <div class="home_page_industry_heading">Hospitality</div>
+      </div>
+      <div class="home_page_industry_card">
+        <div class="home_page_industry_icon"><img src="{% static 'images/home_page/infrastructures.png' %}"
+            alt="Infrastructures"></div>
+        <div class="home_page_industry_heading">Infrastructures</div>
+      </div>
+      <div class="home_page_industry_card">
+        <div class="home_page_industry_icon"><img src="{% static 'images/home_page/consulting_Engineer.png' %}"
+            alt="Consulting Engineer"></div>
+        <div class="home_page_industry_heading">Consulting Engineer</div>
+      </div>
+      <div class="home_page_industry_card">
+        <div class="home_page_industry_icon"><img src="{% static 'images/home_page/financial_services.png' %}"
+            alt="Financial Services"></div>
+        <div class="home_page_industry_heading">Financial Services</div>
+      </div>
+      <div class="home_page_industry_card">
+        <div class="home_page_industry_icon"><img src="{% static 'images/home_page/banking.png' %}"
+            alt="Banking and NBSC"></div>
+        <div class="home_page_industry_heading">Banking and NBSC</div>
+      </div>
+      <div class="home_page_industry_card">
+        <div class="home_page_industry_icon"><img src="{% static 'images/home_page/it.png' %}"
+            alt="Information Technology"></div>
+        <div class="home_page_industry_heading">Information Technology</div>
+      </div>
+      <div class="home_page_industry_card">
+        <div class="home_page_industry_icon"><img src="{% static 'images/home_page/manufacturing.png' %}"
+            alt="Manufacturing"></div>
+        <div class="home_page_industry_heading">Manufacturing</div>
+      </div>
+      <div class="home_page_industry_card">
+        <div class="home_page_industry_icon"><img src="{% static 'images/home_page/pharmaculture.png' %}"
+            alt="Pharmaculture"></div>
+        <div class="home_page_industry_heading">Pharmaculture</div>
+      </div>
+      <div class="home_page_industry_card">
+        <div class="home_page_industry_icon"><img src="{% static 'images/home_page/mining.png' %}" alt="Mining">
+        </div>
+        <div class="home_page_industry_heading">Mining</div>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+
+
+
+  <section id="footer">
+    <div class="main-footer">
+      <div class="logoinfo" data-aos="fade-up">
+        <h2>Responsive Footer</h2>
+        <p>By Nikhil</p>
+
+        <div class="contact-details">
+          <h1>Contact Us</h1>
+          <li>
+            <div class="fa fa-phone"></div><a href="tel:+919326048690">+91 0987654321</a>
+          </li>
+          <li>
+            <div class="fa fa-envelope"></div><a href="mailto:yourmail@gmail.com">yourmail@gmail.com</a>
+          </li>
+          </li>
+        </div>
+      </div>
+      <div class="com " data-aos="fade-up">
+        <h1>About</h1>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Projects</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="info" data-aos="fade-up">
+        <h1>Social Media</h1>
+        <div class="sociallogos">
+          <div class="logobox">
+            <a href="#" class="fa fa-instagram"></a>
+            <a href="#" class="fa fa-linkedin"></a>
+            <a href="#" class="fa fa-facebook"></a>
+            <a href="#" class="fa fa-youtube-play"></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer>© Your Copyright 2021 All Rights Reserved</footer>
+  </section>
+
+
+  <style>
+    .main-footer {
+      padding: 70px 0;
+      display: flex;
+      justify-content: space-evenly;
+      background-color: rgb(87 114 144);
+    }
+
+    .main-footer ul {
+      list-style: none;
+    }
+
+    .main-footer h1 {
+      font-size: 22px;
+      line-height: 117%;
+      color: #ffffff;
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    .main-footer h2 {
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    .main-footer ul li a {
+      color: #ffffffcc;
+      text-decoration: none;
+    }
+
+    footer {
+      background-color: #19302E;
+      border-top: 1px solid #6EB981;
+      font-size: 17px;
+      padding: 15px 5px;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    footer a {
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .logoinfo p {
+      color: #6EB981;
+      font-size: 17px;
+      margin-top: 5px;
+    }
+
+    .contact-details {
+      margin-top: 20px;
+    }
+
+    .contact-details li {
+      list-style: none;
+      margin: 10px 0;
+    }
+
+    .contact-details li a {
+      text-decoration: none;
+      color: #f1f1f1;
+    }
+
+    .contact-details .fa {
+      color: #f1f1f1;
+      margin-right: 10px;
+    }
+
+    .sociallogos {
+      padding: 20px 0;
+    }
+
+    .sociallogos .logobox a {
+      padding: 0 10px;
+      text-decoration: none;
+      color: #ffffff;
+      font-size: 22px;
+    }
+
+    .com ul li {
+      padding: 5px 0;
+    }
+
+    @media only screen and (max-width: 749px) {
+      .main-footer {
+        padding: 20px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .info {
+        padding: 20px 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .main-footer {
+        grid-template-columns: 1fr;
+      }
+
+      .sociallogos {
+        padding: 20px 0;
+      }
+
+      .com {
+        padding: 20px 0;
+      }
+
+    }
+  </style>
+
+</body>
+
+</html>

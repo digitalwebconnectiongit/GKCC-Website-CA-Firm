@@ -1,0 +1,369 @@
+{% extends 'main_gkc_base.html' %}
+{% block content %}
+
+<style>
+    .card {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #ffffff;
+    }
+
+    .container {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+        width: 85%;
+        margin: 0 auto;
+    }
+
+    .box {
+        border-radius: 10px;
+        border: 1px solid #ccc;
+        background-color: #fff;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: 15px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        position: relative;
+    }
+
+    .box-img {
+        width: 100%;
+        height: 250px;
+        margin-bottom: 15px;
+    }
+
+    .box-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+
+    .box-name {
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+    .box-name h3 {
+        margin: 5px 0;
+        font-size: 20px;
+        color: rgba(21, 62, 90, 1);
+    }
+
+    .box-name h4 {
+        font-size: 18px;
+        margin-top: 2px;
+        color: #ff6f00;
+        font-weight: 600;
+    }
+
+    .box-profile i {
+        font-size: 24px;
+        color: #0077b5;
+        position: absolute;
+        bottom: 15px;
+        right: 15px;
+        cursor: pointer;
+        transition: color 0.3s ease;
+    }
+
+    .box-profile i:hover {
+        color: #005582;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+        .container {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .box {
+            height: auto;
+        }
+
+        .box-img {
+            height: 200px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .container {
+            grid-template-columns: 1fr;
+        }
+
+        .box {
+            max-width: 90%;
+            margin: 0 auto;
+        }
+
+        .box-img {
+            height: 200px;
+        }
+    }
+</style>
+
+<div style="margin: 0 auto; width: 83%; margin-top: 150px;">
+    <h2 style="font-size: 38px; text-align: left; color: rgba(21, 62, 90, 1);" class="Risingsun_counts_heading">
+        Partner Details
+    </h2>
+    <p style="font-size: 27px; margin-bottom: 68px; margin-top: -26px;">Meet Our Team</p>
+</div>
+
+<div class="card">
+    <div class="container">
+        <div class="box">
+            <div class="box-img">
+                <img src="https://www.gkcco.com/wp-content/uploads/2019/12/gautamkchoksi.jpg"
+                    alt="profile">
+            </div>
+            <div class="box-name" style="text-align: left;">
+                <h3>Gautam K. Choksi</h3>
+                <h4 >Qualification: B.Com, FCA</h4>
+                <h4 style="margin-top: -19px;">Experience (Years): 50</h4>
+
+            </div>
+            <div class="box-profile">
+                <i class="fa-brands fa-linkedin"></i>
+            </div>
+        </div>
+
+        <div class="box">
+            <div class="box-img">
+                <img src="https://www.gkcco.com/wp-content/uploads/2019/12/sandipparikh.jpg"
+                    alt="profile">
+            </div>
+            <div class="box-name" style="text-align: left;">
+                <h3>Sandip A. Parikh</h3>
+                <h4 >Qualification: B.Com, FCA</h4>
+                <h4 style="margin-top: -19px;">Experience (Years): 31</h4>
+
+            </div>
+            <div class="box-profile">
+                <i class="fa-brands fa-linkedin"></i>
+            </div>
+        </div>
+
+        <div class="box">
+            <div class="box-img">
+                <img src="https://www.gkcco.com/wp-content/uploads/2019/12/rohitkchoksi.jpg"
+                    alt="profile">
+            </div>
+            <div class="box-name" style="text-align: left;">
+                <h3>Rohit K. Choksi                </h3>
+                <h4 >Qualification: B.Com, FCA</h4>
+                <h4 style="margin-top: -19px;">Experience (Years): 40</h4>
+
+            </div>
+            <div class="box-profile">
+                <i class="fa-brands fa-linkedin"></i>
+            </div>
+        </div>
+
+        <div class="box">
+            <div class="box-img">
+                <img src="https://www.gkcco.com/wp-content/uploads/2019/12/jdpatel.jpg"
+                    alt="profile">
+            </div>
+            <div class="box-name" style="text-align: left;">
+                <h3>Jayvant D. Patel</h3>
+                <h4 >Qualification: B.Com, FCA</h4>
+                <h4 style="margin-top: -19px;">Experience (Years): 38</h4>
+
+            </div>
+            <div class="box-profile">
+                <i class="fa-brands fa-linkedin"></i>
+            </div>
+        </div>
+
+
+        <div class="box">
+            <div class="box-img">
+                <img src="https://www.gkcco.com/wp-content/uploads/2019/12/shaunakmuzumdar.jpg"
+                    alt="profile">
+            </div>
+            <div class="box-name" style="text-align: left;">
+                <h3>Shaunak Muzumdar</h3>
+                <h4 >Qualification: B.Com, FCA</h4>
+                <h4 style="margin-top: -19px;">Experience (Years): 35</h4>
+
+            </div>
+            <div class="box-profile">
+                <i class="fa-brands fa-linkedin"></i>
+            </div>
+        </div>
+
+        <div class="box">
+            <div class="box-img">
+                <img src="https://www.gkcco.com/wp-content/uploads/2019/12/shreyanshparikh.jpg"
+                    alt="profile">
+            </div>
+            <div class="box-name" style="text-align: left;">
+                <h3>Shreyas V. Parikh</h3>
+                <h4 >Qualification: B.Com, FCA</h4>
+                <h4 style="margin-top: -19px;">Experience (Years): 38</h4>
+
+            </div>
+            <div class="box-profile">
+                <i class="fa-brands fa-linkedin"></i>
+            </div>
+        </div>
+
+        <div class="box">
+            <div class="box-img">
+                <img src="https://www.gkcco.com/wp-content/uploads/2019/12/manangchoksi.jpg"
+                    alt="profile">
+            </div>
+            <div class="box-name" style="text-align: left;">
+                <h3>Manan G. Choksi</h3>
+                <h4 >Qualification:  M.Com, LLB, FCA, CISA, DISA</h4>
+                <h4 style="margin-top: -19px;">Experience (Years): 13</h4>
+
+            </div>
+            <div class="box-profile">
+                <i class="fa-brands fa-linkedin"></i>
+            </div>
+        </div>
+
+        <div class="box">
+            <div class="box-img">
+                <img src="https://www.gkcco.com/wp-content/uploads/2019/12/vartikchoksi.jpg"
+                    alt="profile">
+            </div>
+            <div class="box-name" style="text-align: left;">
+                <h3>Vartik R. Choksi</h3>
+                <h4 >Qualification: M.Com, FCA, CPA</h4>
+                <h4 style="margin-top: -19px;">Experience (Years): 13</h4>
+
+            </div>
+            <div class="box-profile">
+                <i class="fa-brands fa-linkedin"></i>
+            </div>
+        </div>
+
+
+    </div>
+</div>
+
+
+
+
+
+<div style="margin: 0 auto; width: 83%; margin-top: 150px;">
+    <h2 style="font-size: 38px; text-align: left; color: rgba(21, 62, 90, 1);" class="Risingsun_counts_heading">
+        Key Management Team & Associates
+    </h2>
+    <p style="font-size: 27px; margin-bottom: 68px; margin-top: -26px;">Meet Our Team</p>
+</div>
+
+<div class="card" style="margin-bottom: 80px;">
+    <div class="container">
+        <div class="box">
+            <div class="box-img">
+                <img src="https://www.gkcco.com/wp-content/uploads/2019/12/Nitin-V-Parikh.jpg"
+                    alt="profile">
+            </div>
+            <div class="box-name" style="text-align: left;">
+                <h3>Nitin V. Parikh</h3>
+                <h4 >Qualification: B.Com, FCA</h4>
+                <h4 style="margin-top: -19px;">Experience (Years): 40</h4>
+
+            </div>
+            <div class="box-profile">
+                <i class="fa-brands fa-linkedin"></i>
+            </div>
+        </div>
+
+        <div class="box">
+            <div class="box-img">
+                <img src="https://www.gkcco.com/wp-content/uploads/2019/12/Pravin-M-Mehta.jpg"
+                    alt="profile">
+            </div>
+            <div class="box-name" style="text-align: left;">
+                <h3>Pravin M. Mehta</h3>
+                <h4 >Qualification: B.Com, FCA</h4>
+                <h4 style="margin-top: -19px;">Experience (Years): 46</h4>
+
+            </div>
+            <div class="box-profile">
+                <i class="fa-brands fa-linkedin"></i>
+            </div>
+        </div>
+
+        <div class="box">
+            <div class="box-img">
+                <img src="https://www.gkcco.com/wp-content/uploads/2019/12/Rajendra-M-Mulani.jpg"
+                    alt="profile">
+            </div>
+            <div class="box-name" style="text-align: left;">
+                <h3>Rajendra M. Mulani	 </h3>
+                <h4 >Qualification: B.Com, FCA</h4>
+                <h4 style="margin-top: -19px;">Experience (Years): 31</h4>
+
+            </div>
+            <div class="box-profile">
+                <i class="fa-brands fa-linkedin"></i>
+            </div>
+        </div>
+
+        <div class="box">
+            <div class="box-img">
+                <img src="https://www.gkcco.com/wp-content/uploads/2019/12/Ullas-G-Shah.jpg"
+                    alt="profile">
+            </div>
+            <div class="box-name" style="text-align: left;">
+                <h3>Ullas G. Shah</h3>
+                <h4 >Qualification: B.Com, FCA, CPA</h4>
+                <h4 style="margin-top: -19px;">Experience (Years): 21</h4>
+
+            </div>
+            <div class="box-profile">
+                <i class="fa-brands fa-linkedin"></i>
+            </div>
+        </div>
+
+
+        <div class="box">
+            <div class="box-img">
+                <img src="https://www.gkcco.com/wp-content/uploads/2019/12/Kamlesh-H-Shah.jpg"
+                    alt="profile">
+            </div>
+            <div class="box-name" style="text-align: left;">
+                <h3>Kamlesh H. Shah</h3>
+                <h4 >Qualification:B.Com, FCA, DISA</h4>
+                <h4 style="margin-top: -19px;">Experience (Years): 33</h4>
+
+            </div>
+            <div class="box-profile">
+                <i class="fa-brands fa-linkedin"></i>
+            </div>
+        </div>
+
+        <div class="box">
+            <div class="box-img">
+                <img src="https://www.gkcco.com/wp-content/uploads/2019/12/Parag-R-Raval.jpg"
+                    alt="profile">
+            </div>
+            <div class="box-name" style="text-align: left;">
+                <h3>Parag R. Raval</h3>
+                <h4 >Qualification: B.Com, FCA, DISA, AICWA</h4>
+                <h4 style="margin-top: -19px;">Experience (Years): 26</h4>
+
+            </div>
+            <div class="box-profile">
+                <i class="fa-brands fa-linkedin"></i>
+            </div>
+        </div>
+
+       
+
+      
+
+
+    </div>
+</div>
+{% endblock %}

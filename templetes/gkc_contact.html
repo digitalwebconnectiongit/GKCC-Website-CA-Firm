@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact</title>
+    <link rel="stylesheet" href="contact.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"
+        integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <style>
+        
+
+.contact {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    width: 100%;
+    min-height: 100vh;
+    justify-content: center;
+    align-items: center;  
+    padding: 20px;
+    margin-top: 20px; 
+}
+
+.contact-flex {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.contact-info {
+    position: relative;
+    background-image: url(https://s3-alpha-sig.figma.com/img/d51a/31af/237e23dcee3f21d8efe386e70a461e18?Expires=1736726400&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=VKl9qgVYUFA-aa5lsZ9xSA99n00A~6UYB5zhHc57nG0eHlyFZIDtfsI4Cqm6B6vjVWybQMJboveRUZV4lzGqB4dgiR-nnc4gtD0ULilfcJAuSBG-K4MHxgDh1S1GUsY2MwiHs1a-PjAaW85Zou0fEHr0-JilbLO6EEJ~1AzaU2Yeqqm-6vLfnO3qU7~B5cGFWVDgTrhOy6OV5C~GPkCaijMKQR~0CiajlWKotDzPfALqhXZi1pL4kaerYZP08tZBmSGldzfVyclumZmSc0eyKs~919ROorYo02XiGTyPjnYhtG5Sq-zlrmPgPvM7NwVE13ZFC3-kas7QHRcXXaF2oA);
+    background-size: cover;
+    background-position: center;
+    height: auto;
+    min-height: 80vh;
+    width: 35%;
+    display: flex;
+    flex-direction: column;
+    justify-content: stretch;
+    align-items: start;
+    padding: 40px;
+    color: #fff; /* Ensure text color is readable */
+    z-index: 1; /* To keep text above the overlay */
+}
+
+.contact-info::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Semi-transparent black overlay */
+    z-index: -1; /* Keep it below the content */
+}
+
+
+.contact-info h2 {
+    margin: 0 0 20px 0;
+}
+
+.contact-info h1:nth-child(2) {
+    color: orange;
+    text-decoration: underline;
+}
+
+.contact-detail {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.detail-flex{
+    display: flex;
+    align-items: center;
+}
+
+.contact-info p {
+    margin: 20px 0;
+}
+
+.contact-info i {
+    color: orange;
+    font-size: 1.8rem;
+    margin: 10px 10px 10px 5px;
+}
+
+.contact-info a {
+    text-decoration: none;
+    color: white;
+}
+
+.contact-form {
+    background-color: #000080;
+    color: white;
+    height: auto;
+    min-height: 80vh; 
+    max-width: 768px;
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 10px 20px 10px 0;
+}
+
+.form-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 50px;
+    padding: 0;
+    margin: 0;
+}
+
+form input,
+select,
+textarea,
+button {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+input,
+select,
+textarea {
+    background-color: #fff;
+    border: 1px solid #ccc;
+}
+
+textarea {
+    resize: vertical;
+    height: 150px;
+}
+
+button {
+    background-color: orange;
+    color: white;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    width: fit-content;
+    padding: 10px 30px;
+}
+
+button:hover {
+    opacity: 0.8;
+}
+
+input,
+select,
+textarea::placeholder {
+    color: black;
+    font-weight: 500;
+}
+
+
+.office{
+    width: 85%;
+    height: 50vh auto;
+}
+
+.office-flex{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+}
+
+.office-city{
+    display: flex;
+    gap: 20px;
+}
+
+.flex-one{
+    border-right: 2px solid black;
+}
+
+.flex-two{
+    margin-left: 20px;
+}
+
+.contact-detail {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.detail-flex{
+    display: flex;
+    align-items: center;
+}
+
+.office h1{
+    color: orange;
+    text-decoration: underline;
+    margin-bottom: 20px;
+}
+
+.office p {
+    margin: 20px 0;
+}
+
+.office i {
+    color: orange;
+    font-size: 1.8rem;
+    margin: 10px 10px 10px 5px;
+}
+
+.office a {
+    text-decoration: none;
+    color: black;
+}
+
+.map {
+    width: 85%;
+    height: 50vh;
+}
+
+.map iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px 4px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 1200px) {
+    .contact-info, .contact-form {
+        width: 45%;
+    }
+
+    .office {
+        width: 90%;
+    }
+
+    .office-flex {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .flex-one, .flex-two {
+        width: 100%;
+        margin: 0;
+    }
+
+    .flex-one{
+        border: none;
+        border-bottom: 2px solid black;
+    }
+}
+
+@media (max-width: 992px) {
+    .contact-info, .contact-form {
+        width: 80%;
+    }
+
+    .office-flex {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .flex-one, .flex-two {
+        width: 100%;
+    }
+}
+
+@media (max-width: 820px) {
+    .contact-info, .contact-form {
+        width: 100%;
+        height: auto;
+        margin: auto;
+        padding: 15px;
+    }
+
+    .contact-flex {
+        flex-wrap: wrap;
+        flex-direction: column-reverse;
+    }
+
+    .contact-info h2 {
+        font-size: 1.3rem;
+    }
+
+    .contact-info p {
+        font-size: 14px;
+    }
+
+    button {
+        padding: 10px 20px;
+        width: 100%;
+    }
+
+    .office {
+        width: 100%;
+    }
+
+    .office-flex {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .flex-one, .flex-two {
+        width: 100%;
+    }
+
+    .office h1, .office h2 {
+        font-size: 1.5rem;
+    }
+
+    .office p {
+        font-size: 14px;
+    }
+    .map {
+        width: 90%;
+        height: 40vh;
+    }
+}
+
+@media (max-width:600px) {
+    .office-city{
+        display: flex;
+        flex-direction: column;
+    }
+
+    .contact i{
+        font-size: 1.3rem;
+    }
+
+    .map {
+        width: 100%;
+        height: 30vh;
+    }
+}
+
+@media (max-width: 480px) {
+    .contact{
+        width: 83%;
+    }
+    
+    .contact-info, .contact-form {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .form-flex {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .contact-info p {
+        font-size: 14px;
+    }
+
+    button {
+        padding: 10px 20px;
+    }
+    .office {
+        width: 100%;
+    }
+
+    .office-flex {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .flex-one, .flex-two {
+        width: 100%;
+    }
+
+    .office h1, .office h2 {
+        font-size: 1.2rem;
+    }
+
+    .office p {
+        font-size: 12px;
+    }
+}
+
+    </style>
+    <div class="contact">
+        <div class="contact-flex">
+            <div class="contact-info">
+                <h2>Reach Out to us for expert financial guidance and tailored solutions!</h2>
+
+                <h1>Head Office</h1>
+                <h1>Ahmedabad</h1>
+
+                <div class="contact-detail">
+                    <div class="detail-flex">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <p>
+                            “Madhuban”, Nr. Madalpur Underbridge, Ellisbridge, <br>
+                            Ahmedabad - 380 006
+                        </p>
+                    </div>
+
+                    <div class="detail-flex">
+                        <i class="fa-solid fa-phone"></i>
+                        <p>
+                            <a href="tel:+91 79 68198900">+91 79 68198900,</a>
+                            <a href="tel:+91 79 68198800">+91 79 68198800</a>
+                            <a href="tel:+91 79 2644 8877">+91 79 2644 8877</a>
+                        </p>
+                    </div>
+
+                    <div class="detail-flex">
+                        <i class="fa-regular fa-envelope"></i><a href="mailto:info@gkcco.com">info@gkcco.com,</a>
+                        <p>
+                            <a href="mailto:ahmedabad@gkcco.com">ahmedabad@gkcco.com</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="contact-form">
+                <h1>Contact Us</h1>
+
+                <form action="">
+                    <label for="">Full Name*
+                        <input type="text" name="name" id="">
+                    </label>
+
+                    <div class="form-flex">
+                        <label for="">Email*
+                            <input type="email" name="email" id="">
+                        </label>
+
+                        <label for="">Contact Number*
+                            <input type="tel" name="number" id="">
+                        </label>
+                    </div>
+
+                    <label for="">Subject*
+                        <input type="text" name="Subject">
+                    </label>
+
+                    <label for="">Your Message
+                        <textarea name="messafe" id=""></textarea>
+                    </label>
+                    <button type="submit">Send</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="office">
+            <div class="office-flex">
+                <div class="flex-one">
+                    <h1>Associate Office</h1>
+                    <h2>Mumbai</h2>
+                    <div class="contact-detail">
+                        <div class="detail-flex">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <p>
+                                708/709, Raheja chambers,Free press journal road,
+                                Nariman point, Mumbai - 400 021
+                            </p>
+                        </div>
+
+                        <div class="detail-flex">
+                            <i class="fa-solid fa-phone"></i>
+                            <p>
+                                <a href="tel:+91 79 2644 8877">+91 79 68198900,</a>
+                                <a href="tel:+91 79 68198900">+91 79 68198900</a>
+                                <a href="tel:+91 79 68198800">+91 79 68198800</a>
+                            </p>
+                        </div>
+
+                        <div class="detail-flex">
+                            <i class="fa-regular fa-envelope"></i><a href="mailto:info@gkcco.com">info@gkcco.com,</a>
+                            <p>
+                                <a href="mailto:ahmedabad@gkcco.com">ahmedabad@gkcco.com</a>
+                            </p>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex-two">
+                    <h1>Our Branches</h1>
+                    <div class="office-city">
+                        <div class="city-1">
+                            <h2>Petlad, Gujarat</h2>
+                            <div class="contact-detail">
+                                <div class="detail-flex">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                    <p>
+                                        “Surya Bhavan”,
+                                        Station Road, Petlad - 388 450
+                                    </p>
+                                </div>
+
+                                <div class="detail-flex">
+                                    <i class="fa-solid fa-phone"></i>
+                                    <p>
+                                        <a href="tel:+91 2697 309214">+91 2697 309214, </a>
+                                        <a href="tel:+91 2697 224108">+91 2697 224108</a>
+                                    </p>
+                                </div>
+
+                                <div class="detail-flex">
+                                    <i class="fa-regular fa-envelope"></i>
+                                    <p>
+                                        <a href="mailto:petlad@gkcco.com">petlad@gkcco.com</a>
+                                    </p>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="city-2">
+                            <h2>New Delhi</h2>
+                            <div class="contact-detail">
+                                <div class="detail-flex">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                    <p>
+                                        207, Tolstoy House,
+                                        Tolstoy Marg Janpath, New Delhi - 110001
+                                    </p>
+                                </div>
+
+                                <div class="detail-flex">
+                                    <i class="fa-solid fa-phone"></i>
+                                    <p>
+                                        <a href="tel:+91 11 43717773"> +91 11 43717773</a>
+
+                                    </p>
+                                </div>
+
+                                <div class="detail-flex">
+                                    <i class="fa-regular fa-envelope"></i>
+                                    <p>
+                                        <a href="mailto:delhi@gkcco.com">delhi@gkcco.com</a>
+                                    </p>
+
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="map">
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d14688.302547404568!2d72.5509667!3d23.0209949!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e8456022fa835%3A0xcb9ff4b30a115602!2sMadhuban%20Complex!5e0!3m2!1sen!2sin!4v1735808919867!5m2!1sen!2sin"
+                width="600"
+                height="450"
+                style="border: 0; width: 100%; height: 100%;"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+        </div>
+        
+        
+    </div>
+</body>
+
+</html>

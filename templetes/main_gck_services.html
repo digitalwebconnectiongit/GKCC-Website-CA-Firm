@@ -1,0 +1,259 @@
+{% extends 'main_gkc_base.html' %}
+{% block content %}
+
+
+<style>
+    .card {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #ffffff;
+    }
+
+    .container {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        place-items: center;
+        gap: 30px;
+        width: 85%;
+        /* padding: 20px 0; */
+    }
+
+    .box {
+        width: 82%;
+        background-color: #fff;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: 20px;
+    }
+
+    .box-img {
+        width: 100%;
+        height: 405px;
+        /* padding-bottom: 15px; */
+        text-align: center;
+    }
+
+    .box-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .box-profile {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        text-align: center;
+        margin-top: 10px;
+    }
+
+    .box-name h3 {
+        text-align: left;
+
+        margin-top: 3px;
+        font-size: 30px;
+        /* color: #333; */
+        color: rgba(21, 62, 90, 1);
+    }
+
+    .box-name h4 {
+        font-size: 21px;
+        color: #ff6f00;
+        text-decoration: underline;
+        font-weight: 600;
+        margin-top: -17px;
+        text-align: left;
+    }
+
+    .box-profile i {
+        font-size: 40px;
+        margin-top: 1px;
+        color: #0077b5;
+        margin-top: 54px;
+        cursor: pointer;
+        transition: color 0.3s ease;
+    }
+
+    .box-profile i:hover {
+        color: #005582;
+    }
+
+
+    @media (max-width: 820px) {
+        .container {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .box {
+            max-width: 280px;
+        }
+
+        .box-img {
+            height: 250px;
+        }
+
+        .box-name h3 {
+            font-size: 18px;
+        }
+
+        .box-name h4 {
+            font-size: 14px;
+        }
+
+        .box-profile i {
+            font-size: 30px;
+        }
+    }
+    
+
+    @media (max-width: 480px) {
+        .container {
+            grid-template-columns: 1fr;
+            gap: 20px;
+            padding: 20px 0;
+        }
+
+        .box {
+            max-width: 90%;
+            height: auto;
+            margin: 0 auto;
+        }
+
+        .box-img {
+            height: 300px;
+        }
+
+        .box-name h3 {
+            font-size: 18px;
+        }
+
+        .box-name h4 {
+            font-size: 12px;
+        }
+
+        .box-profile {
+            margin: 0;
+        }
+
+        .box-profile i {
+            font-size: 28px;
+        }
+        .triangle-left {
+           
+            border-top: 108px solid transparent;
+        }
+    }
+</style>
+
+
+
+    <style>
+        .triangle-left {
+            width: 0;
+            height: 0;
+            margin-top: -107px;
+            border-top: 108px solid transparent;
+            border-right: 373px solid #ffffff;
+            border-bottom: 0px solid transparent;
+        }
+        @media (max-width: 480px) {
+
+            .triangle-left {
+                width: 0;
+                height: 0;
+                margin-top: -107px;
+                border-top: 108px solid transparent;
+                border-right: 277px solid #ffffff;
+                border-bottom: 0px solid transparent;
+            }
+        }
+    </style>
+    <div style="margin: 0 auto;width: 83%; margin-top: 150px;">
+        <h2 style="font-size: 38px;text-align: center;
+    color: rgba(21, 62, 90, 1);" class="Risingsun_counts_heading">Services</span></h2>
+
+    </div>
+    {% load static %}
+    <div class="card">
+        <div class="container">
+            <div class="box">
+                <div class="box-img">
+                    <img src="{% static 'images/home_page/service1.png' %}" alt="profile">
+                </div>
+                <div class="triangle-left"></div>
+                <div class="box-profile">
+                    <div class="box-name">
+                        <h3> <span style="text-decoration: underline;"><a href="main_gkc_service_3">Corporate and Other Laws</a> </span> </h3>
+                        <h3 style="font-size: 22px; margin-top: -22px;"><span style="text-decoration: none;">Lead
+                                By:</span> <span style="text-decoration: underline;">Rohit K. Choksi</span></h3>
+                        <h4>Learn More </h4>
+                    </div>
+
+                </div>
+            </div>
+
+
+
+       
+
+            <div class="box">
+                <div class="box-img">
+                    <img src="{% static 'images/services/service3.jpg' %}" alt="profile">
+                </div>
+                <div class="triangle-left"></div>
+                <div class="box-profile">
+                    <div class="box-name">
+                        <h3> <span style="text-decoration: underline;"><a href="main_gkc_service_4">Tax and Litigation Supports</a> </span> </h3>
+                        <h3 style="font-size: 22px; margin-top: -22px;"><span style="text-decoration: none;">Lead
+                                By:</span> <span style="text-decoration: underline;">Rohit K. Choksi</span></h3>
+                        <h4>Learn More </h4>
+                    </div>
+
+                </div>
+            </div>
+         
+            
+            <div class="box">
+                <div class="box-img">
+                    <img src="{% static 'images/services/service4.jpg' %}" alt="profile">
+                </div>
+                <div class="triangle-left"></div>
+                <div class="box-profile">
+                    <div class="box-name">
+                        <h3> <span style="text-decoration: underline;" > <a href="main_gkc_service_1">Transaction Processing and Advisory</a> </span> </h3>
+                        <h3 style="font-size: 22px; margin-top: -22px;"><span style="text-decoration: none;">Lead
+                                By:</span> <span style="text-decoration: underline;">Rohit K. Choksi</span></h3>
+                        <h4>Learn More </h4>
+                    </div>
+
+                </div>
+            </div>
+         
+
+            <div class="box">
+                <div class="box-img">
+                    <img src="{% static 'images/services/service2.jpg' %}" alt="profile">
+                </div>
+                <div class="triangle-left"></div>
+                <div class="box-profile">
+                    <div class="box-name">
+                        <h3> <span style="text-decoration: underline;"> <a href="main_gkc_service_2">Audit and Assurance</a> </span> </h3>
+                        <h3 style="font-size: 22px; margin-top: -22px;"><span style="text-decoration: none;">Lead
+                                By:</span> <span style="text-decoration: underline;">Rohit K. Choksi</span></h3>
+                        <h4>Learn More </h4>
+                    </div>
+
+                </div>
+            </div>
+           
+          
+           
+        </div>
+    </div>
+
+
+    {% endblock %}

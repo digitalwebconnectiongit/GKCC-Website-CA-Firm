@@ -1,0 +1,290 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timeline</title>
+    <style>
+        /* General Styling */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+        }
+
+        /* Timeline Wrapper */
+        .legacy_page_timeline {
+            position: relative;
+            width: 90%;
+            max-width: 1200px;
+            margin: 50px auto;
+        }
+
+        /* Center Line */
+        .legacy_page_timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 4px;
+            background-color: #4a90e2;
+            transform: translateX(-50%);
+            z-index: 0;
+        }
+
+        /* Timeline Item */
+        .legacy_page_timeline-item {
+            position: relative;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 40px 0;
+            opacity: 0;
+            transform: translateX(50%);
+            animation: slideIn 0.8s forwards;
+        }
+
+        /* Content Box */
+        .legacy_page_content {
+            background-color: white;
+            padding: 20px;
+            width: 42%;
+            z-index: 2;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .legacy_page_content:hover {
+            transform: scale(1.05);
+            box-shadow: 0px 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .legacy_page_content h3 {
+            margin: 0;
+            font-size: 42px;
+            color: #3636a6;
+            font-family: auto;
+            font-weight: 500;
+        }
+
+        .legacy_page_content p {
+          margin: 5px 0 0;
+          font-size: 22px;
+          font-weight: 500;
+          color: #ffffff;
+          font-family: initial;
+        }
+
+        /* Circle */
+        .legacy_page_circle {
+            width: 40px;
+            height: 40px;
+            background-color: rgb(235, 99, 32);
+            border-radius: 50%;
+            position: absolute;
+            left: 49%;
+            transform: translateX(-50%);
+            z-index: 1;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Left and Right Content Positioning */
+        .legacy_page_left-content {
+            text-align: right;
+        }
+
+        .legacy_page_right-content {
+            text-align: left;
+        }
+
+        /* Animation Keyframes */
+        @keyframes slideIn {
+            0% {
+                opacity: 0;
+                transform: translateX(50%);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsive Design for Small Devices */
+        @media screen and (max-width: 768px) {
+            /* Move centerline to the left */
+            .legacy_page_timeline::before {
+                left: 14%; /* Move center line closer to the left */
+                transform: none;
+            }
+
+            /* Align all content to the right of the center line */
+            .legacy_page_timeline-item {
+                flex-direction: column;
+                align-items: flex-start;
+                text-align: left;
+            }
+
+            /* Left and Right content all aligned to the right of the line */
+            .legacy_page_content {
+              width: 98%;
+              margin-left: 23%;
+            }
+
+            .legacy_page_circle {
+                left: 14%; /* Place circles on the left of the content */
+            }
+        }
+    </style>
+</head>
+<body>
+    {% load static %}
+  <div class="banner">
+    <img src="{% static 'images\timeline1.jpg' %}" alt="Home Icon">
+    
+  </div>
+  
+
+ <div class="about-section">
+    <h1>Our Legacy</h1>
+    <div style="width: 253px;" class="underline"></div>
+  </div>
+ <!-- 
+  <div style="margin: 20px;font-size: 20px;">
+    <p style="text-align: center;">
+      CNK & Associates (formerly known as Contractor, Nayak & Kishnadwala) came into existence on 1st April 2002,<br>
+       when our Founders (Shariq, Gautam and Himanshu) decided to join hands and create one combined organization, <br>
+       arising out of the merger of the following six firms:
+    </p>
+  </div> -->
+  
+    <!-- <div class="legacy_page_timeline"> -->
+      {% load static  %}
+      
+        <!-- Left 15 Timeline Items -->
+        <!-- <div class="legacy_page_timeline-item">
+            <div class="legacy_page_content legacy_page_left-content" style="background: rgb(236 86 12);">
+                <h3>1936</h3>
+                <p>Date of Constitution</p>
+            </div>
+            <div class="legacy_page_content legacy_page_right-content" style="background-image: url('https://www.markables.net/wp-content/themes/markables-web/static/images/dots-small-double.svg');">
+              <img style="width: 130px;" src="https://www.cnkindia.com/wp-content/uploads/2020/12/t1.png" alt="Home Icon">
+            </div>
+            <div class="legacy_page_circle"><img style="width: 71px;" src="{% static 'images/star.png' %}" alt="Home Icon"></div>
+        </div>
+        {% load static  %}
+        <div class="legacy_page_timeline-item" style="margin-top: -17px;">
+            <div class="legacy_page_content legacy_page_left-content" style="background-image: url('https://www.markables.net/wp-content/themes/markables-web/static/images/dots-small-double.svg');">
+              <img style="width: 215px; height: 200px; border-radius: 50%;" src="https://www.cnkindia.com/wp-content/uploads/2020/12/t2.png">
+            </div>
+            <div class="legacy_page_circle"><img style="width: 71px;" src="{% static 'images/star.png' %}" alt="Home Icon"></div>
+            <div class="legacy_page_content legacy_page_right-content" style="background: rgb(30 56 80);">
+              <h3 style="margin-top: 25px;">2005</h3>
+              <p>Merger of Founder Firms: </p>
+                <p>A.B. Contractor & Co., S.S. Nayak & Co.</p>
+                <p>P.T. Contractor & Co., S.S. Nayak & Co.</p>
+                <p> S.S. Nayak & Co.</p>
+            </div>
+        </div> -->
+
+        <!-- <div class="legacy_page_timeline-item">
+            <div class="legacy_page_content legacy_page_left-content" style="background: rgb(236 86 12);">
+                <h3>2004</h3>
+                <p>Manager of "ABC Company PVT" and <br>
+                  "P.T. Agrwal & Co".</p>
+            </div>
+             <div class="legacy_page_circle"><img style="width: 71px;" src="{% static 'images/star.png' %}" alt="Home Icon"></div>
+            <div class="legacy_page_content legacy_page_right-content" style="background-image: url('https://www.markables.net/wp-content/themes/markables-web/static/images/dots-small-double.svg');">
+             <img style="width: 215px;height: 200px;" src="https://www.cnkindia.com/wp-content/uploads/2021/01/t3.png">
+            </div>
+        </div> -->
+
+        <!-- <div class="legacy_page_timeline-item">
+            <div class="legacy_page_content legacy_page_left-content" style="background-image: url('https://www.markables.net/wp-content/themes/markables-web/static/images/dots-small-double.svg');">
+              <img style="width: 130px;" src="https://www.cnkindia.com/wp-content/uploads/2021/01/t4.png">
+            </div>
+             <div class="legacy_page_circle"><img style="width: 71px;" src="{% static 'images/star.png' %}" alt="Home Icon"></div>
+            <div class="legacy_page_content legacy_page_right-content" style="background: rgb(30 56 80);">
+                <h3>2015</h3>
+                <p>Established presence in Vadodara</p>
+            </div>
+        </div>
+
+        <div class="legacy_page_timeline-item">
+            <div class="legacy_page_content legacy_page_left-content" style="background: rgb(236 86 12);">
+                <h3>2011</h3>
+                <p>
+                  Merger of Audit Practice of <br>
+                  M/s A J Shah & Co. <br>
+                  Increased focus on Internal Audit</p>
+            </div> -->
+             <!-- <div class="legacy_page_circle"><img style="width: 71px;" src="{% static 'images/star.png' %}" alt="Home Icon"></div>
+            <div class="legacy_page_content legacy_page_right-content" style="background-image: url('https://www.markables.net/wp-content/themes/markables-web/static/images/dots-small-double.svg');">
+                <img style="width: 215px;height: 200px;" src="https://www.cnkindia.com/wp-content/uploads/2021/01/t5.png">
+            </div>
+        </div>
+
+        <div class="legacy_page_timeline-item">
+            <div class="legacy_page_content legacy_page_left-content" style="background-image: url('https://www.markables.net/wp-content/themes/markables-web/static/images/dots-small-double.svg');">
+                <img style="width: 130px;" src="https://www.cnkindia.com/wp-content/uploads/2021/01/t6.png">
+            </div>
+             <div class="legacy_page_circle"><img style="width: 71px;" src="{% static 'images/star.png' %}" alt="Home Icon"></div>
+            <div class="legacy_page_content legacy_page_right-content" style="background: rgb(30 56 80);">
+                <h3>2013</h3>
+                <p>Established international presence in Japan</p>
+            </div>
+        </div> -->
+
+        <!-- <div class="legacy_page_timeline-item">
+            <div class="legacy_page_content legacy_page_left-content" style="background: rgb(236 86 12);">
+                <h3>2016</h3>
+                <p>LP Conversion - Renaming of firm to </p>
+                  <p>CNK & Associates LLP</p>
+                  <p>Footprint in South with opening </p>
+            </div>
+             <div class="legacy_page_circle"><img style="width: 71px;" src="{% static 'images/star.png' %}" alt="Home Icon"></div>
+            <div class="legacy_page_content legacy_page_right-content" style="background-image: url('https://www.markables.net/wp-content/themes/markables-web/static/images/dots-small-double.svg');">
+                <img style="width: 130px;" src="https://www.cnkindia.com/wp-content/uploads/2021/01/t7.png">
+            </div>
+        </div> -->
+
+        <!-- Right 13 Timeline Items -->
+        <!-- <div class="legacy_page_timeline-item">
+            <div class="legacy_page_content legacy_page_right-content" style="background-image: url('https://www.markables.net/wp-content/themes/markables-web/static/images/dots-small-double.svg');">
+              <img style="width: 215px;height: 200px;" src="https://www.cnkindia.com/wp-content/uploads/2021/01/t8.png">
+            </div>
+             <div class="legacy_page_circle"><img style="width: 71px;" src="{% static 'images/star.png' %}" alt="Home Icon"></div>
+            <div class="legacy_page_content legacy_page_left-content" style="background: rgb(30 56 80);">
+                <h3>2018</h3>
+                <p>Consolidated presence in Vadodara by merger with our associates</p>
+            </div>
+        </div> -->
+<!-- 
+        <div class="legacy_page_timeline-item">
+            <div class="legacy_page_content legacy_page_right-content" style="background: rgb(236 86 12);">
+                <h3>1998</h3>
+                <p>Modernized Infrastructure</p>
+            </div>
+             <div class="legacy_page_circle"><img style="width: 71px;" src="{% static 'images/star.png' %}" alt="Home Icon"></div>
+            <div class="legacy_page_content legacy_page_left-content" style="background-image: url('https://www.markables.net/wp-content/themes/markables-web/static/images/dots-small-double.svg');">
+                <img width="130px" src="https://www.cnkindia.com/wp-content/uploads/2021/01/t9.png">
+            </div>
+        </div> -->
+
+        <!-- Additional Timeline Items as Required -->
+    <!-- </div> -->
+
+
+    <div>
+        <img style=" display: block;
+  margin-left: auto;
+  margin-right: auto; width: 70%" src="{% static 'images/one4.jpg' %}" alt="Home Icon">
+    </div>
+</body>
+</html>
+
+{% endblock %}

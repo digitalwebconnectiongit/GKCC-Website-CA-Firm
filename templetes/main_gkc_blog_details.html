@@ -1,0 +1,128 @@
+{% extends 'main_gkc_base.html' %}
+{% block content %}
+
+
+
+
+  <!-- blogs section .................... -->
+  <section class="risingsun_extra_cards_section">
+    <div class="risingsun_extra_cards_container">
+        {% for blog in blogs_list %}
+      <div class="risingsun_extra_card">
+        <div class="risingsun_extra_card_content">
+          {% load static %}
+          <img class="risingsun_extra_card_image" src="{% static 'images/home_page/blogs1.png' %}">
+          <div class="risingsun_extra_card_inner">
+            <h3 class="risingsun_extra_card_title">{{ blog.blog_name }}</h3>
+            <p class="risingsun_extra_card_text">
+              Our team delivers value by providing independent advice to public,
+               private and not-for-profit organizations…
+            </p>
+          </div>
+          <p class="risingsun_extra_card_learn_more">Learn More</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  
+  <style>
+    /* Section Layout */
+    .risingsun_extra_cards_section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 23px 20px;
+      background-color: #ffffff;
+    }
+  
+    .risingsun_extra_cards_container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: stretch; /* Ensure all cards stretch equally */
+      gap: 55px;
+      width: 85%;
+    }
+  
+    .risingsun_extra_card {
+      background-color: #ffffff;
+      border-radius: 10px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 381px;
+      box-sizing: border-box;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      flex: 1; /* Ensures equal height among all cards */
+    }
+  
+    .risingsun_extra_card_content {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between; /* Distribute content evenly */
+      align-items: center;
+      height: 100%; /* Make the content fill the height of the card */
+    }
+  
+    .risingsun_extra_card_inner {
+      flex: 1; /* Makes all inner content stretch equally */
+      width: 100%;
+      padding: 10px; /* Add padding for inner elements */
+      background-color: rgba(21, 62, 90, 1);
+      border-bottom-right-radius: 12px;
+      border-bottom-left-radius: 12px;
+    }
+  
+    .risingsun_extra_card_image {
+      width: 100%;
+      height: auto;
+    }
+  
+    .risingsun_extra_card_title {
+      font-size: 1.6rem;
+      text-align: left;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+  
+    .risingsun_extra_card_text {
+      font-size: 1.2rem;
+      text-align: left;
+      color: #f9f9f9;
+      margin-top: 0;
+      padding: 0 10px;
+    }
+  
+    .risingsun_extra_card_learn_more {
+      font-size: 20px;
+      margin-top: 15px;
+    }
+  
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      .risingsun_extra_cards_container {
+        gap: 20px;
+      }
+    }
+  
+    @media (max-width: 768px) {
+      .risingsun_extra_cards_container {
+        flex-direction: column;
+        gap: 15px;
+      }
+  
+      .risingsun_extra_card {
+        max-width: 100%;
+      }
+    }
+  </style>
+  
+
+
+
+
+{% endblock %}

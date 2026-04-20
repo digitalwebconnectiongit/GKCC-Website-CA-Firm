@@ -1,0 +1,351 @@
+.card-container_service_page {
+  display: flex;
+  justify-content: center;
+  align-items: stretch; /* Ensures equal height for all cards */
+  gap: 2em;
+  flex-wrap: wrap;
+  margin: 3em auto;
+  padding: 1em;
+  width: 100%;
+}
+
+.card_service_page:hover {
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transform: translateY(-10px);
+}
+
+.card-button_service_page:hover {
+  background-color: #1e6b1d;
+}
+
+  
+  /* Card Styling */
+  .card_service_page  {
+    background-color: #fff;
+  
+    padding: 1.5em;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 1.1);
+    width: 45%;
+    text-align: left;
+    transition: transform 0.3s;
+    display: flex;
+    gap: 10px;
+  }
+  
+  
+  @media (max-width: 768px) {
+    .card_service_page {
+        background-color: #fff;
+        border-radius: 10px;
+        padding: 1.5em;
+        box-shadow: 0 4px 7px rgba(0, 0, 0, 1.1);
+        width: 78%;
+        text-align: left;
+        transition: transform 0.3s;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+  }
+  .card-img_service_page  {
+    width: 50%;
+    height: 250px;
+    background-color: #ccc;
+    margin: 0 auto 1.5em;
+    overflow: hidden;
+  }
+  
+  .card-img_service_page  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  
+  /* Responsive Styles */
+  @media (max-width: 768px) {
+    .card-container_service_page {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 2em;
+        margin: 3em auto;
+        padding: 1em;
+        width: 100%;
+        height: auto;
+        flex-wrap: wrap;
+        justify-content: center;
+        /* Center the cards on all screen sizes */
+    }
+  
+    /* Card Styling */
+    .card_service_page  {
+        background-color: #fff;
+        border-radius: 10px;
+        padding: 1.5em;
+        box-shadow: 0 4px 7px rgba(0, 0, 0, 1.1);
+        width: 100%;
+        text-align: left;
+        transition: transform 0.3s;
+    }
+  
+    
+  .card-img_service_page  {
+    width: 98%;
+    height: 270px;
+    background-color: #ccc;
+    border-radius: 10px;
+    margin: 0 auto 1.5em;
+    overflow: hidden;
+  }
+  
+  .card-img_service_page  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    box-shadow: 0 4px 7px rgba(0, 0, 0, 1.1);
+  }
+  
+    
+    }
+
+  .card-heading_service_page  {
+    font-size: 1em;
+    color: #0b4907;
+    width: 50%;
+   
+  }
+
+
+
+  @media screen and (max-width: 768px) {
+    .card-heading_service_page  {
+      font-size: 1em;
+      color: #0b4907;
+      width: 88%;
+     
+    }
+}
+
+@media screen and (max-width: 480px) {
+  .card-heading_service_page  {
+    font-size: 1em;
+    color: #0b4907;
+    width: 88%;
+   
+  }
+}
+  
+  .card-heading_service_page_heading {
+    font-size: 32px;
+    font-weight: 600;
+  }
+  
+  .card-heading_service_page_text {
+    font-size: 20px;
+    font-weight: 500;
+    font-family: none;
+    color: #000000;
+  }
+  
+  /* Card Text */
+  .card-text_service_page  {
+    font-size: 1.5em;
+    color: #000000;
+    margin-bottom: 1.5em;
+    line-height: 1.6;
+  }
+  
+  /* Card Button */
+  .card-button_service_page  {
+    padding: 0.8em 1.5em;
+    font-size: 1.1em;
+    font-weight: bold;
+    background-color: #2b8928;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  
+  
+  
+
+
+
+
+
+
+
+
+
+
+  .card_service_page_Heading_main_dix{
+    margin-top: 110px;
+  }
+  .card_service_page_top_text{
+    color: green;
+    margin-bottom: -22px;
+    font-size: 1.4em;
+  }
+  
+  .card_service_page_top_heading{
+    font-size: 2em;
+    font-size: 40px;
+    margin-bottom: -11px;
+  }
+  
+  .card-heading_service_images
+  {
+    width: 90;
+  height: 90px;
+  }
+  
+  
+  
+  
+  
+  
+  .card_service_page :hover img {
+    transform: scale(1.1);
+  }
+  
+
+
+
+  .service_page_let_wark_together{
+    text-align: center;
+margin: 30px;
+padding: 80px;
+background-color: #176115;
+}
+.service_page_let_wark_together_h1{
+ color: white;
+ font-size: 50px;
+ font-weight: 700;
+}
+.service_page_let_wark_together_text{
+  font-size: 29px;
+  color: black;
+  font-family: none;
+
+}
+.service_page_let_wark_together_btn{
+    font-size: 12px;
+    background: 23527c;
+    background: rgb(35, 70, 109);
+    box-shadow: 0 4px 3px rgba(0, 0, 0, 1.1);
+    border-radius: 7px;
+    padding: 20px;
+    color: white;
+    font-weight: 600;
+}
+
+.service_page_let_wark_together_btn:hover{
+  color: black;
+}
+  
+
+  .about_services_experts-carousel-container {
+    display: flex;
+    margin-left: auto;
+  margin-right: auto;
+    gap: 10px;
+    padding: 20px;
+    max-width: 82%;
+    justify-content: center;
+    scroll-behavior: smooth;
+    overflow-x: hidden;  /* Hide any horizontal overflow */
+    width: 100%; /* Ensures the container doesn't exceed the viewport */
+    box-sizing: border-box; /* Prevents padding from affecting the width */
+    margin-top: 30px;
+}
+
+body {
+    overflow-x: hidden; /* Hides horizontal scrollbar if the body is causing the overflow */
+}
+
+
+.about_services_experts-carousel-card {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 10px;
+    transition: transform 0.1 ease;
+    cursor: pointer;
+    border: 2px solid #ddd;
+    /*Optional: Add border */;
+    -webkit-transition: transform 0.1 ease;
+    -moz-transition: transform 0.1 ease;
+    -ms-transition: transform 0.1 ease;
+    -o-transition: transform 0.1 ease;
+}
+
+.about_services_experts-carousel-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: filter 0.3s ease;
+    -webkit-transition: filter 0.3s ease;
+    -moz-transition: filter 0.3s ease;
+    -ms-transition: filter 0.3s ease;
+    -o-transition: filter 0.3s ease;
+}
+
+.about_services_experts-carousel-card:hover img {
+    filter: blur(5px);
+}
+
+.about_services_experts-card-name {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 10px 20px;
+    border-radius: 5px;
+    visibility: hidden;
+    opacity: 0;
+    transition: visibility 0s, opacity 0.3s ease;
+}
+
+.about_services_experts-carousel-card:hover .about_services_experts-card-name {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    .about_services_experts-carousel-card {
+        width: 250px;
+        height: 250px;
+    }
+
+    .about_services_experts-card-name {
+        font-size: 20px;
+    }
+    .service_page_let_wark_together {
+      text-align: center;
+      margin: 7px;
+      padding: 63px;
+      background-color: #176115;
+  }
+}
+
+@media screen and (max-width: 480px) {
+    .about_services_experts-carousel-card {
+        width: 200px;
+        height: 200px;
+    }
+
+    .about_services_experts-card-name {
+        font-size: 16px;
+    }
+}
+
+

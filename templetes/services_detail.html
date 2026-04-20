@@ -1,0 +1,972 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timeline</title>
+    <style>
+        /* General Styling */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+        }
+
+        /* Timeline Wrapper */
+        .legacy_page_timeline {
+            position: relative;
+            width: 90%;
+            max-width: 1200px;
+            margin: 50px auto;
+        }
+
+        /* Center Line */
+        .legacy_page_timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 4px;
+            background-color: #4a90e2;
+            transform: translateX(-50%);
+            z-index: 0;
+        }
+
+        /* Timeline Item */
+        .legacy_page_timeline-item {
+            position: relative;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 40px 0;
+            opacity: 0;
+            transform: translateX(50%);
+            animation: slideIn 0.8s forwards;
+        }
+
+        /* Content Box */
+        .legacy_page_content {
+            background-color: white;
+            padding: 20px;
+            width: 42%;
+            z-index: 2;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .legacy_page_content:hover {
+            transform: scale(1.05);
+            box-shadow: 0px 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .legacy_page_content h3 {
+            margin: 0;
+            font-size: 42px;
+            color: #3636a6;
+            font-family: auto;
+            font-weight: 500;
+        }
+
+        .legacy_page_content p {
+          margin: 5px 0 0;
+          font-size: 20px;
+          color: #484646;
+          font-family: initial;
+        }
+
+        /* Circle */
+        .legacy_page_circle {
+            width: 40px;
+            height: 40px;
+            background-color: rgb(235, 99, 32);
+            border-radius: 50%;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Left and Right Content Positioning */
+        .legacy_page_left-content {
+            text-align: right;
+        }
+
+        .legacy_page_right-content {
+            text-align: left;
+        }
+
+        /* Animation Keyframes */
+        @keyframes slideIn {
+            0% {
+                opacity: 0;
+                transform: translateX(50%);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsive Design for Small Devices */
+        @media screen and (max-width: 768px) {
+            /* Move centerline to the left */
+            .legacy_page_timeline::before {
+                left: 14%; /* Move center line closer to the left */
+                transform: none;
+            }
+
+            /* Align all content to the right of the center line */
+            .legacy_page_timeline-item {
+                flex-direction: column;
+                align-items: flex-start;
+                text-align: left;
+            }
+
+            /* Left and Right content all aligned to the right of the line */
+            .legacy_page_content {
+              width: 98%;
+              margin-left: 23%;
+            }
+
+            .legacy_page_circle {
+                left: 14%; /* Place circles on the left of the content */
+            }
+        }
+    </style>
+</head>
+<body>
+
+  <div class="banner">
+    <img src="https://img.freepik.com/free-photo/man-checking_53876-15020.jpg?t=st=1733906736~exp=1733910336~hmac=0e976f987d9c8bb9e09a0c3c7df1ce33e54a2f9894a39288c713efb5e194bc9b&w=996" alt="Top Banner">
+  </div>
+  
+<!-- 
+  <div class="about-section">
+    <h1>Our Legacy</h1>
+    <div style="width: 253px;" class="underline"></div>
+  </div>
+
+  <div style="margin: 20px;font-size: 20px;">
+    <p style="text-align: center;">
+      CNK & Associates (formerly known as Contractor, Nayak & Kishnadwala) came into existence on 1st April 2002,<br>
+       when our Founders (Shariq, Gautam and Himanshu) decided to join hands and create one combined organization, <br>
+       arising out of the merger of the following six firms:
+    </p>
+  </div> -->
+  
+    <!-- <div class="legacy_page_timeline">
+      {% load static  %} -->
+      
+        <!-- Left 15 Timeline Items -->
+        <!-- <div class="legacy_page_timeline-item">
+            <div class="legacy_page_content legacy_page_left-content">
+                <h3>1936</h3>
+                <p>Date of Constitution</p>
+            </div>
+            <div class="legacy_page_content legacy_page_right-content" style="background-image: url('https://www.markables.net/wp-content/themes/markables-web/static/images/dots-small-double.svg');">
+              <img style="width: 130px;" src="https://www.cnkindia.com/wp-content/uploads/2020/12/t1.png" alt="Home Icon">
+            </div>
+            <div class="legacy_page_circle"></div>
+        </div>
+
+        <div class="legacy_page_timeline-item" style="margin-top: -17px;">
+            <div class="legacy_page_content legacy_page_left-content" style="background-image: url('https://www.markables.net/wp-content/themes/markables-web/static/images/dots-small-double.svg');">
+              <img style="width: 215px; height: 200px; border-radius: 50%;" src="https://www.cnkindia.com/wp-content/uploads/2020/12/t2.png">
+            </div>
+            <div style="margin-top: -72px;" class="legacy_page_circle"></div>
+            <div class="legacy_page_content legacy_page_right-content">
+              <h3 style="margin-top: 25px;">2005</h3>
+              <p>Merger of Founder Firms: </p>
+                <p>A.B. Contractor & Co., S.S. Nayak & Co.</p>
+                <p>P.T. Contractor & Co., S.S. Nayak & Co.</p>
+                <p> S.S. Nayak & Co.</p>
+            </div>
+        </div>
+
+        <div class="legacy_page_timeline-item">
+            <div class="legacy_page_content legacy_page_left-content">
+                <h3>2004</h3>
+                <p>Manager of "ABC Company PVT" and <br>
+                  "P.T. Agrwal & Co".</p>
+            </div>
+            <div class="legacy_page_circle"></div>
+            <div class="legacy_page_content legacy_page_right-content" style="background-image: url('https://www.markables.net/wp-content/themes/markables-web/static/images/dots-small-double.svg');">
+             <img style="width: 215px;height: 200px;" src="https://www.cnkindia.com/wp-content/uploads/2021/01/t3.png">
+            </div>
+        </div>
+
+        <div class="legacy_page_timeline-item">
+            <div class="legacy_page_content legacy_page_left-content" style="background-image: url('https://www.markables.net/wp-content/themes/markables-web/static/images/dots-small-double.svg');">
+              <img style="width: 130px;" src="https://www.cnkindia.com/wp-content/uploads/2021/01/t4.png">
+            </div>
+            <div class="legacy_page_circle"></div>
+            <div class="legacy_page_content legacy_page_right-content">
+                <h3>2015</h3>
+                <p>Established presence in Vadodara</p>
+            </div>
+        </div>
+
+        <div class="legacy_page_timeline-item">
+            <div class="legacy_page_content legacy_page_left-content">
+                <h3>2011</h3>
+                <p>
+                  Merger of Audit Practice of <br>
+                  M/s A J Shah & Co. <br>
+                  Increased focus on Internal Audit</p>
+            </div>
+            <div class="legacy_page_circle"></div>
+            <div class="legacy_page_content legacy_page_right-content" style="background-image: url('https://www.markables.net/wp-content/themes/markables-web/static/images/dots-small-double.svg');">
+                <img style="width: 215px;height: 200px;" src="https://www.cnkindia.com/wp-content/uploads/2021/01/t5.png">
+            </div>
+        </div>
+
+        <div class="legacy_page_timeline-item">
+            <div class="legacy_page_content legacy_page_left-content" style="background-image: url('https://www.markables.net/wp-content/themes/markables-web/static/images/dots-small-double.svg');">
+                <img style="width: 130px;" src="https://www.cnkindia.com/wp-content/uploads/2021/01/t6.png">
+            </div>
+            <div class="legacy_page_circle"></div>
+            <div class="legacy_page_content legacy_page_right-content">
+                <h3>2013</h3>
+                <p>Established international presence in Japan</p>
+            </div>
+        </div>
+
+        <div class="legacy_page_timeline-item">
+            <div class="legacy_page_content legacy_page_left-content">
+                <h3>2016</h3>
+                <p>LP Conversion - Renaming of firm to </p>
+                  <p>CNK & Associates LLP</p>
+                  <p>Footprint in South with opening </p>
+            </div>
+            <div class="legacy_page_circle"></div>
+            <div class="legacy_page_content legacy_page_right-content" style="background-image: url('https://www.markables.net/wp-content/themes/markables-web/static/images/dots-small-double.svg');">
+                <img style="width: 130px;" src="https://www.cnkindia.com/wp-content/uploads/2021/01/t7.png">
+            </div>
+        </div> -->
+
+        <!-- Right 13 Timeline Items -->
+        <!-- <div class="legacy_page_timeline-item">
+            <div class="legacy_page_content legacy_page_right-content" style="background-image: url('https://www.markables.net/wp-content/themes/markables-web/static/images/dots-small-double.svg');">
+              <img style="width: 215px;height: 200px;" src="https://www.cnkindia.com/wp-content/uploads/2021/01/t8.png">
+            </div>
+            <div class="legacy_page_circle"></div>
+            <div class="legacy_page_content legacy_page_left-content">
+                <h3>2018</h3>
+                <p>Consolidated presence in Vadodara by merger with our associates</p>
+            </div>
+        </div>
+
+        <div class="legacy_page_timeline-item">
+            <div class="legacy_page_content legacy_page_right-content">
+                <h3>1998</h3>
+                <p>Modernized Infrastructure</p>
+            </div>
+            <div class="legacy_page_circle"></div>
+            <div class="legacy_page_content legacy_page_left-content" style="background-image: url('https://www.markables.net/wp-content/themes/markables-web/static/images/dots-small-double.svg');">
+                <img width="130px" src="https://www.cnkindia.com/wp-content/uploads/2021/01/t9.png">
+            </div>
+        </div> -->
+
+        <!-- Additional Timeline Items as Required -->
+    <!-- </div> -->
+<style>
+    
+
+.service_detail-main-container_top_box {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: auto;
+    background-color: #ffffff;
+}
+
+.service_detail-main-container {
+    display: flex;
+    width: 93%;
+    gap: 60px;
+    background: #fff;
+    padding: 20px;
+    align-items: stretch;
+}
+
+.service_detail-left-section {
+    flex: 0 0 30%; /* Set left section width to 38% */
+}
+
+.service_detail-right-section {
+    flex: 0 0 66%; /* Set right section width to 60% */
+    position: relative;
+}
+
+.service_detail-card {
+    padding: 20px;
+    text-align: left;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    box-sizing: border-box;
+}
+
+.service_detail-green-card {
+    background-color: #216c40;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.service_detail-left-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.service_detail-left-card-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 3px;
+    margin-top: 3px;
+}
+
+.service_detail-card-image {
+    width: 24%;
+    height: 28%;
+    line-height: 1.6;
+}
+
+.service_detail-card-header-text {
+    flex: 1;
+}
+
+.service_detail-card-title {
+    font-size: 20px;
+    margin: 5px 0;
+}
+
+.service_detail-card-description {
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.service_detail-slider {
+    display: flex;
+    gap: 10px;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+.service_detail-slider .service_detail-card {
+    flex: 0 0 49%;
+}
+
+.service_detail-slider-controls {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+}
+
+button {
+    background: #ffffff;
+    color: rgb(0, 0, 0);
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+button:hover {
+    background: #174e2f;
+}
+
+.service_detail-prev {
+    position: absolute;
+    left: -40px;
+}
+
+.service_detail-next {
+    position: absolute;
+    right: -40px;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .service_detail-main-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        width: 100%;
+        margin: 0 10px;
+    }
+
+    .service_detail-left-section, .service_detail-right-section {
+        flex: 100%;
+        max-width: 100%;
+    }
+
+    .service_detail-slider .service_detail-card {
+        flex: 0 0 95%;
+        margin: 0 auto;
+    }
+
+    .service_detail-prev {
+        left: 10px;
+    }
+
+    .service_detail-next {
+        right: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        height: auto;
+        padding: 20px 0;
+    }
+
+    .service_detail-main-container {
+        gap: 10px;
+        padding: 10px;
+        box-shadow: none;
+    }
+
+    .service_detail-left-section, .service_detail-right-section {
+        text-align: center;
+    }
+
+    .service_detail-card {
+        padding: 15px;
+        box-shadow: none;
+    }
+
+    .service_detail-slider-controls button {
+        padding: 8px 10px;
+    }
+}
+
+.service_detail-left-card-header_h2 {
+    margin: 0;
+}
+
+.service_detail-right-section-p {
+    font-size: 17px;
+    line-height: 1.6;
+    margin-top: -6px;
+}
+
+.service_detail-left-card-header_images {
+    width: 220px;
+    height: 125px;
+}
+.service_detail-card_right_img{
+    width: 100%;
+    height: 100%;
+}
+
+</style>
+<div class="about-section">
+    <h1>Business Advisory</h1>
+    <div style="width: 353px;" class="underline"></div>
+  </div>
+
+    
+<div  class="service_detail-main-container_top_box">
+    <div class="service_detail-main-container">
+        <!-- Left Section -->
+        <div class="service_detail-left-section" style=" margin-top: -20px;">
+            <!-- <h2 style="font-weight: bold;font-size: 19px;">FAQs:</h2> -->
+            <div class="service_detail_faq_main_box">
+                <div class="faq_item">
+                  <label class="service_detail_faq_top_lable" for="faq1"><span>1. What is included in Business Advisory services?</span></label>
+                  <input class="service_detail_faq_top_input" type="radio" name="faq" id="faq1">
+                  <ul class="service_detail_faq_top_input_slide">
+                    <p>
+                      <a href="#" style="font-size: 19px;">Business Advisory includes financial planning, tax and regulatory 
+                        compliance, strategic decision-making, risk 
+                        management, and investment advisory, customized to your business needs.</a>
+                    </p>
+                  </ul>
+                </div>
+              
+                <div class="faq_item">
+                  <label class="service_detail_faq_top_lable" for="faq2"><span>2. How can Business Advisory help my business grow?</span></label>
+                  <input class="service_detail_faq_top_input" type="radio" name="faq" id="faq2">
+                  <ul class="service_detail_faq_top_input_slide">
+                    <p>
+                      <a href="#" style="font-size: 19px;">We provide strategic insights to optimize your finances, manage risks, and guide
+                         you through complex financial decisions to ensure sustainable growth.</a>
+                    </p>
+                  </ul>
+                </div>
+              
+                <div class="faq_item">
+                  <label class="service_detail_faq_top_lable" for="faq3"><span>3. Do I need Business Advisory services for my small business?</span></label>
+                  <input class="service_detail_faq_top_input" type="radio" name="faq" id="faq3">
+                  <ul class="service_detail_faq_top_input_slide">
+                    <p>
+                      <a href="#" style="font-size: 19px;">Yes, Business Advisory is valuable for businesses of all sizes,
+                         helping you make informed decisions and achieve long-term success.</a>
+                    </p>
+                  </ul>
+                </div>
+              
+                <!-- <div class="faq_item">
+                  <label class="service_detail_faq_top_lable" for="faq4"><span>Dropdown 4</span></label>
+                  <input class="service_detail_faq_top_input" type="radio" name="faq" id="faq4">
+                  <ul class="service_detail_faq_top_input_slide">
+                    <p>
+                      <a href="#">Content for Dropdown 4 goes here.</a>
+                    </p>
+                  </ul>
+                </div> -->
+              </div>
+        </div>
+
+        <!-- Right Section -->
+        <div class="service_detail-right-section">
+            <div class="service_detail-slider">
+                <div class="service_detail-card">
+                    <img class="service_detail-card_right_img" src="https://equitos.co.in/wp-content/uploads/2021/04/Business-Advisory.jpg" alt="Strategic Advisory" class="service_detail-card-image">
+                    <!-- <h2>Environment, Social and Governance</h2> -->
+                    
+                </div>
+                <div class="service_detail-card">
+                   
+                    <!-- <h2>governance, risk and compliance</h2> -->
+                    <p class="service_detail-right-section-p">At G.K. Choksi & Co., we offer expert
+                         <span style="">Business Advisory </span>  services designed to guide your business through the complexities of today’s
+                          financial landscape. Our team of experienced professionals provides customized solutions 
+                          tailored to your company’s specific needs. From tax advisory and compliance to strategic 
+                          planning, we help businesses make informed decisions that lead to long-term growth and profitability. 
+                          With a deep understanding of market trends and regulatory requirements,
+                         we provide valuable insights that ensure your business thrives, even in a competitive market.</p>
+                </div>
+                <div class="service_detail-card">
+                    <img src="https://cdn-icons-png.flaticon.com/256/2362/2362189.png" alt="Another Service" class="service_detail-card-image">
+                    <!-- <h2>Another Service</h2> -->
+                    <p class="service_detail-right-section-p">Description of the service here. Explain how it benefits users
+                         effectively.</p>
+                </div>
+            </div>
+
+            <div class="service_detail-slider">
+               
+                <div class="service_detail-card">
+                   
+                    <!-- <h2>governance, risk and compliance</h2> -->
+                    <p class="service_detail-right-section-p">Our goal is to act as a trusted partner 
+                        in your business journey, helping you navigate financial challenges and take advantage of
+                         opportunities. Whether you are a startup or an established enterprise, our advisory services
+                          are designed to improve your operational efficiency, optimize resources, and build a sustainable 
+                          path to success. With our expertise, you can focus on achieving your business
+                         goals while we handle the intricacies of financial strategy and compliance.</p>
+                </div>
+                <div class="service_detail-card">
+                    <img class="service_detail-card_right_img" src="https://equitos.co.in/wp-content/uploads/2021/04/Business-Advisory.jpg" alt="Strategic Advisory" class="service_detail-card-image">
+                   
+                </div>
+            </div>
+       
+        </div>
+
+        
+    </div>
+    
+</div>
+
+<!-- second... -->
+<div  class="service_detail-main-container_top_box">
+    <div class="service_detail-main-container">
+        <!-- Left Section -->
+        <div class="service_detail-left-section">
+            <!-- <div class="service_detail_faq_main_box">
+                <div class="faq_item">
+                  <label class="service_detail_faq_top_lable" for="faq1"><span>1. What is included in Business Advisory services?</span></label>
+                  <input class="service_detail_faq_top_input" type="radio" name="faq" id="faq1">
+                  <ul class="service_detail_faq_top_input_slide">
+                    <p>
+                      <a href="#" style="font-size: 19px;">Business Advisory includes financial planning, tax and regulatory 
+                        compliance, strategic decision-making, risk 
+                        management, and investment advisory, customized to your business needs.</a>
+                    </p>
+                  </ul>
+                </div> -->
+<!--               
+                <div class="faq_item">
+                  <label class="service_detail_faq_top_lable" for="faq2"><span>2. How can Business Advisory help my business grow?</span></label>
+                  <input class="service_detail_faq_top_input" type="radio" name="faq" id="faq2">
+                  <ul class="service_detail_faq_top_input_slide">
+                    <p>
+                      <a href="#" style="font-size: 19px;">We provide strategic insights to optimize your finances, manage risks, and guide
+                         you through complex financial decisions to ensure sustainable growth.</a>
+                    </p>
+                  </ul>
+                </div> -->
+<!--               
+                <div class="faq_item">
+                  <label class="service_detail_faq_top_lable" for="faq3"><span>3. Do I need Business Advisory services for my small business?</span></label>
+                  <input class="service_detail_faq_top_input" type="radio" name="faq" id="faq3">
+                  <ul class="service_detail_faq_top_input_slide">
+                    <p>
+                      <a href="#" style="font-size: 19px;">Yes, Business Advisory is valuable for businesses of all sizes,
+                         helping you make informed decisions and achieve long-term success.</a>
+                    </p>
+                  </ul> -->
+                </div>
+              
+                <!-- <div class="faq_item">
+                  <label class="service_detail_faq_top_lable" for="faq4"><span>Dropdown 4</span></label>
+                  <input class="service_detail_faq_top_input" type="radio" name="faq" id="faq4">
+                  <ul class="service_detail_faq_top_input_slide">
+                    <p>
+                      <a href="#">Content for Dropdown 4 goes here.</a>
+                    </p>
+                  </ul>
+                </div> -->
+              <!-- </div> -->
+              
+              <style>
+              .service_detail_faq_main_box {
+                width: 415px;
+                background: #e3ffd9;
+                margin: 40px auto;
+              }
+              
+              .service_detail_faq_top_lable {
+                padding: 20px;
+                background: #216c40;
+                color: white;
+                font-size: 1.4em;
+                font-variant: small-caps;
+                cursor: pointer;
+                display: block;
+              }
+              
+              .service_detail_faq_top_lable::after {
+                float: right;
+                content: "+";
+                transition: transform 0.4s;
+              }
+              
+              .service_detail_faq_top_input_slide {
+                width: 100%;
+                height: 0;
+                overflow: hidden;
+                text-align: center;
+                transition: height 0.4s ease;
+              }
+              
+              .service_detail_faq_top_input_slide p {
+                margin: 0;
+                padding: 20px;
+              }
+              
+              .service_detail_faq_top_input {
+                display: none;
+              }
+              
+              .service_detail_faq_top_input:checked + label::after {
+                transform: rotate(45deg);
+              }
+              
+              .service_detail_faq_top_input:checked ~ .service_detail_faq_top_input_slide {
+                height: auto;
+              }
+              </style>
+              
+             
+        </div>
+
+        <!-- Right Section -->
+        <!-- <div class="service_detail-right-section">
+            <div class="service_detail-slider">
+               
+                <div class="service_detail-card"> -->
+                   
+                    <!-- <h2>governance, risk and compliance</h2> -->
+                    <!-- <p class="service_detail-right-section-p">Our goal is to act as a trusted partner 
+                        in your business journey, helping you navigate financial challenges and take advantage of
+                         opportunities. Whether you are a startup or an established enterprise, our advisory services
+                          are designed to improve your operational efficiency, optimize resources, and build a sustainable 
+                          path to success. With our expertise, you can focus on achieving your business
+                         goals while we handle the intricacies of financial strategy and compliance.</p>
+                </div> -->
+                <!-- <div class="service_detail-card">
+                    <img class="service_detail-card_right_img" src="https://equitos.co.in/wp-content/uploads/2021/04/Business-Advisory.jpg" alt="Strategic Advisory" class="service_detail-card-image">
+                   
+                </div> -->
+            <!-- </div> -->
+       
+        </div>
+
+        
+    </div>
+    
+</div>
+
+
+<style></style>
+
+<!-- third... -->
+<div  class="service_detail-main-container_top_box">
+    <div class="service_detail-main-container">
+        <!-- Left Section -->
+        <div class="service_detail-left-section">
+           <!-- add the left contain... -->
+        </div>
+
+        <!-- Right Section -->
+        <!-- <div class="service_detail-right-section">
+            <div class="service_detail-slider">
+               
+                <div class="">
+                   
+                    <h2>What we offer ?</h2>
+                    <p class="service_detail-right-section-p">Our reputation and long service has made it possible for us 
+                        to gain a lot of recognition from some of the best stockists around including the likes of Nokia,
+                        Parrot, Smartrack, Rhino, Right Connections and Steelmate among others. Being in business with these
+                        very reputable companies make it possible for us to always
+                         have the best motorcycle parts and accessories available for each and every one of our customers.</p>
+                </div>
+               
+            </div>
+       
+        </div> -->
+
+        
+    </div>
+    
+</div>
+
+
+
+
+
+<style>
+    
+
+  .card-container_service_exparts {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2em;
+    margin: 3em auto;
+    padding: 1em;
+    width: 90%;
+    height: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    /* Center the cards on all screen sizes */
+}
+
+/* Card Styling */
+.card_service_exparts  {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 1.5em;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 1.1);
+    width: 30%;
+    text-align: left;
+    transition: transform 0.3s;
+}
+
+
+.card-img_service_exparts  {
+    width: 98%;
+    height: 265px;
+    background-color: #ccc;
+    border-radius: 10px;
+    margin: 0 auto 1.5em;
+    overflow: hidden;
+}
+
+.card-img_service_exparts  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+ /* Responsive Styles */
+ @media (max-width: 768px) {
+    .service_detail_faq_main_box {
+        width: 356px;
+        background: #e3ffd9;
+        margin: 40px auto;
+    }
+    .card-container_service_exparts {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 2em;
+        margin: 3em auto;
+        padding: 1em;
+        width: 100%;
+        height: auto;
+        flex-wrap: wrap;
+        justify-content: center;
+        /* Center the cards on all screen sizes */
+    }
+
+    /* Card Styling */
+    .card_service_exparts  {
+        background-color: #fff;
+        border-radius: 10px;
+        padding: 1.5em;
+        box-shadow: 0 4px 7px rgba(0, 0, 0, 1.1);
+        width: 99%;
+        text-align: left;
+        transition: transform 0.3s;
+    }
+
+    
+.card-img_service_exparts  {
+    width: 98%;
+    height: 270px;
+    background-color: #ccc;
+    border-radius: 10px;
+    margin: 0 auto 1.5em;
+    overflow: hidden;
+}
+
+.card-img_service_exparts  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+    
+    }
+
+/*.card_service_exparts :hover {
+    transform: translateY(-5px);
+    /* Slight hover effect 
+}*/
+
+
+/* Card Image */
+
+/* Card Heading */
+.card-heading_service_exparts  {
+    font-size: 1.4em;
+    color: #0b4907;
+
+}
+
+/* Card Text */
+.card-text_service_exparts  {
+    font-size: 1.5em;
+    color: #000000;
+    margin-bottom: 1.5em;
+    line-height: 1.6;
+}
+
+/* Card Button */
+.card-button_service_exparts  {
+    padding: 0.8em 1.5em;
+    font-size: 1.1em;
+    font-weight: bold;
+    background-color: #2b8928;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+
+
+.card_service_exparts_Heading_main_dix{
+    margin-top: 110px;
+}
+.card_service_exparts_top_text{
+    color: green;
+    margin-bottom: -22px;
+    font-size: 23px;
+    font-weight: 600;
+}
+
+.card_service_exparts_top_heading{
+    
+    font-size: 44px;
+    font-weight: 600;
+    margin-bottom: -11px;
+}
+
+
+
+</style>
+
+
+
+<!-- <div style="text-align: center;" class="card_six_Heading_main_dix">
+      
+    <h1 class="card_six_top_heading">Our Experts </h1>
+</div> -->
+<!-- <div class="card-container_service_exparts ">
+    Card 1
+    <div class="card_service_exparts " >
+        <div class="card-img_service_exparts ">
+            <img src="https://www.shutterstock.com/image-photo/happy-office-laptop-business-man-600nw-2417739747.jpg" alt="Card Image 1">
+        </div>
+        <div class="card-heading_service_exparts "><span>Mr. Kuldeep Sharma </span>  /  <span>CEO  </span></div>
+        -->
+        <!-- <div>
+            <img style="margin-top: 25px; width: 32px;" src="https://cdn-icons-png.flaticon.com/256/3992/3992606.png">
+              <img style="margin-top: 25px; width: 32px;" src="https://cdn-icons-png.flaticon.com/256/9073/9073086.png">
+              <img style="margin-top: 25px; width: 32px;" src="https://cdn-icons-png.flaticon.com/256/9073/9073098.png">
+              
+        </div>
+    </div> -->
+
+    <!-- Card 2 -->
+    <!-- <div class="card_service_exparts " >
+        <div class="card-img_service_exparts ">
+            <img src="https://www.shutterstock.com/image-photo/happy-office-laptop-business-man-600nw-2417739747.jpg" alt="Card Image 1">
+        </div>
+        <div class="card-heading_service_exparts "><span>Mr. Kuldeep Sharma </span>  /  <span>CEO  </span></div>
+       
+        <div>
+            <img style="margin-top: 25px; width: 32px;" src="https://cdn-icons-png.flaticon.com/256/3992/3992606.png">
+              <img style="margin-top: 25px; width: 32px;" src="https://cdn-icons-png.flaticon.com/256/9073/9073086.png">
+              <img style="margin-top: 25px; width: 32px;" src="https://cdn-icons-png.flaticon.com/256/9073/9073098.png">
+              
+        </div>
+    </div> -->
+
+    <!-- Card 3 -->
+    <!-- <div class="card_service_exparts " >
+        <div class="card-img_service_exparts ">
+            <img src="https://www.shutterstock.com/image-photo/happy-office-laptop-business-man-600nw-2417739747.jpg" alt="Card Image 1">
+        </div>
+        <div class="card-heading_service_exparts "><span>Mr. Kuldeep Sharma </span>  /  <span>CEO  </span></div>
+       
+        <div>
+            <img style="margin-top: 25px; width: 32px;" src="https://cdn-icons-png.flaticon.com/256/3992/3992606.png">
+              <img style="margin-top: 25px; width: 32px;" src="https://cdn-icons-png.flaticon.com/256/9073/9073086.png">
+              <img style="margin-top: 25px; width: 32px;" src="https://cdn-icons-png.flaticon.com/256/9073/9073098.png">
+              
+        </div>
+    </div>
+
+
+</div> -->
+
+
+
+</body>
+</html>
+
+{% endblock %}

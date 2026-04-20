@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Navbar</title>
+    <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"
+        integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+  <style>
+    /* General navigation styles */
+    .gkc_top_nav {
+        position: fixed;  /* Fix the navigation bar at the top */
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 20px;
+        background-color: white; /* Set background color to white */
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Add shadow for better visibility */
+    }
+
+    .gkc_top_nav_logo img {
+        height: 60px;
+    }
+
+    .gkc_top_nav_menu {
+        list-style: none;
+        display: flex;
+        padding: 0;
+        margin: 0;
+        gap: 38px;
+        position: relative;
+    }
+
+    .gkc_top_nav_menu li {
+        position: relative;
+    }
+
+    .gkc_top_nav_menu li a {
+        text-decoration: none;
+        font-size: 24px;
+        font-weight: 500;
+        transition: color 0.3s;
+        color: rgba(21, 62, 90, 1);
+    }
+
+    .gkc_top_nav_menu li a:hover {
+        color: rgba(21, 62, 90, 1);
+       
+    }
+
+    .gkc_top_nav_checkbtn {
+        font-size: 30px;
+        cursor: pointer;
+        display: none;
+    }
+
+    .gkc_top_nav_menu_wrapper {
+        display: flex;
+        gap: 40px;
+    }
+
+    /* Dropdown menu styles */
+    .dropdown {
+        position: absolute;
+        top: 100%;
+        width: 300px;
+        left: 0;
+        background-color: white;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        display: none;
+        flex-direction: column;
+        list-style: none;
+        padding: 10px 0;
+        margin: 0;
+        z-index: 1000;
+    }
+
+    .dropdown li {
+        padding: 10px 20px;
+    }
+
+    .dropdown li a {
+        font-size: 21px;
+        color: rgba(21, 62, 90, 1);
+        text-decoration: none;
+    }
+
+    .dropdown li a:hover {
+        font-weight: 600;
+    }
+
+    .gkc_top_nav_menu li:hover .dropdown {
+        display: flex; /* Show the dropdown on hover */
+    }
+
+    /* Responsive Design - Tablet and mobile */
+    @media (max-width: 768px) {
+        .gkc_top_nav_checkbtn {
+            display: block;
+            order: 1;
+            margin-right: 10px;
+        }
+
+        .gkc_top_nav {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 5px;
+        }
+
+        .gkc_top_nav_menu {
+            position: fixed;
+            top: 0;
+            right: -100%;  /* Initially hide the menu */
+            width: 70%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            transition: all 0.3s ease;
+            background-color: white;
+            box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
+            z-index: 1000;  /* Ensure the menu stays on top */
+            padding-top: 80px; /* Add some padding to ensure the menu items don't overlap the top */
+        }
+
+        .gkc_top_nav_menu li {
+            border-bottom: 1px solid black;
+            padding: 15px;
+            width: 100%;
+        }
+
+        .gkc_top_nav_menu li a {
+            font-size: 20px;
+        }
+
+        .gkc_top_nav_menu.active {
+            right: 0;  /* Slide in the menu */
+        }
+
+        .dropdown {
+            position: relative;
+            top: 0;
+            left: 0;
+            box-shadow: none;
+        }
+
+        .dropdown li {
+            padding: 10px 15px;
+        }
+
+        .dropdown li a {
+            font-size: 18px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .gkc_top_nav_logo img {
+            height: 45px;
+        }
+
+        .gkc_top_nav_menu li a {
+            font-size: 18px;
+        }
+    }
+</style>
+
+<nav class="gkc_top_nav">
+    <div class="gkc_top_nav_checkbtn" id="hamburger">
+        <i class="fas fa-bars"></i>
+    </div>
+    <label class="gkc_top_nav_logo">
+       <a href="main_gkc_home_page"><img src="https://www.gkcco.com/wp-content/uploads/2019/11/logo.jpg" alt="logo"></a> 
+    </label>
+    <ul class="gkc_top_nav_menu" id="menu">
+        <li><a class="active" href="main_gkc_home_page">Home</a></li>
+        <li>
+            <a href="#">About Us</a>
+            <ul class="dropdown">
+                <li><a href="main_gkc_firm_values">Firm & Values</a></li>
+                <li><a href="main_gkc_timeline">Legacy</a></li>
+                <li><a href="#">The GKC Experience</a></li>
+                <li><a href="main_gkc_team">Leadership</a></li>
+            </ul>
+        </li>
+        <li>
+            <a href="main_gck_services">Services</a>
+            <ul class="dropdown">
+                <li><a href="main_gkc_service_3">Corporate and Other Laws</a></li>
+                <li><a href="main_gkc_service_4">Tax and Litigation Support</a></li>
+                <li><a href="main_gkc_service_1">Transaction Processing </a></li>
+                <li><a href="main_gkc_service_2"> Audit and Assurance</a></li>
+                <!-- <li><a href="#">Regulatory</a></li> -->
+
+            </ul>
+        </li>
+        <li>
+            <a href="#">Life@GKC</a>
+            <ul class="dropdown">
+                <li><a href="main_gkc_people_and_culture">People & Culture</a></li>
+                <li><a href="#">Student Membership</a></li>
+                <li><a href="main_gkc_career">Carrer</a></li>
+                <li><a href="main_gkc_blogs">Blogs</a></li>
+
+            </ul>
+        </li>
+        <li><a href="main_gkc_contact">Contact Us</a></li>
+        <li><a href="main_gkc_insights">Insights</a></li>
+    </ul>
+</nav>
+
+<script>
+    // Get the hamburger button and menu
+    const hamburger = document.getElementById('hamburger');
+    const menu = document.getElementById('menu');
+
+    // Toggle the menu when the hamburger icon is clicked
+    hamburger.addEventListener('click', () => {
+        menu.classList.toggle('active');
+    });
+</script>
+
+
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+
+    
+
+  <section id="footer">
+    <div class="main-footer">
+      <div class="logoinfo" data-aos="fade-up">
+        <h2>Contact Info</h2>
+
+        <div class="contact-details">
+         
+          <li>
+           <a href="tel:+919326048690">
+              ‘Madhuban’, Nr. Madalpur Underbridge,<br>
+             Ellisbridge, Ahmedabad – 380 006. India
+            </a>
+          </li>
+          <br>
+          <li>
+           <a href="mailto:yourmail@gmail.com">
+              +91 79 2644 8877, +91 79 68198900,<br>
+                +91 79 68198800
+            </a>
+          </li>
+
+          <li>
+            <a href="mailto:yourmail@gmail.com">
+              info@gkcco.com, ahmedabad@gkcco.com
+             </a>
+           </li>
+          </li>
+        </div>
+      </div>
+      
+      
+      <div class="com " data-aos="fade-up">
+        <h1>Quick Links</h1>
+        <ul>
+          <li><a href="main_gkc_home_page">Home Page</a></li>
+          <li><a href="#">About Us Page</a></li>
+          <li><a href="main_gck_services">  Services Page</a></li>
+          <li><a href="main_gkc_insights">  Insights Page</a></li>
+          <li><a href="main_gkc_career">  Career Page</a></li>
+          <li><a href="main_gkc_people_and_culture">  People & Culture</a></li>
+          <li><a href="main_gkc_contact">  Contact Page</a></li>
+        </ul>
+      </div>
+      <div class="info" data-aos="fade-up">
+        <h1>Follow Us</h1>
+        <div class="sociallogos">
+         <img src="https://www.gkcco.com/wp-content/uploads/2019/11/logo.jpg" style="width: 223px; height: 71px;">
+          <div class="logobox" style="margin-top: 35px;">
+            <a href="#"><img src="https://cdn-icons-png.flaticon.com/256/2111/2111463.png" style="width: 35px;"></a>
+            <a href="#"><img src="https://cdn-icons-png.flaticon.com/256/3536/3536394.png" style="width: 35px;"></a>
+            <a href="#"><img src="https://cdn-icons-png.flaticon.com/256/3536/3536505.png" style="width: 35px;"></a>
+            <a href="#"><img src="https://cdn-icons-png.flaticon.com/256/3991/3991722.png" style="width: 35px;"></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <style>
+    .main-footer {
+      padding: 70px 0;
+      display: flex;
+      justify-content: space-evenly;
+      background-color: rgba(21, 62, 90, 1);
+    }
+
+    .main-footer ul {
+      list-style: none;
+    }
+
+    .main-footer h1 {
+      font-size: 22px;
+      line-height: 117%;
+      color: #ffffff;
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    .main-footer h2 {
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    .main-footer ul li a {
+      color: #ffffffcc;
+      text-decoration: none;
+      font-size: 20px;
+    }
+
+    footer {
+      background-color: #19302E;
+      border-top: 1px solid #6EB981;
+      font-size: 17px;
+      padding: 15px 5px;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    footer a {
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .logoinfo p {
+      color: #6EB981;
+      font-size: 17px;
+      margin-top: 5px;
+    }
+
+    .contact-details {
+      margin-top: 20px;
+    }
+
+    .contact-details li {
+      list-style: none;
+      margin: 10px 0;
+    }
+
+    .contact-details li a {
+      text-decoration: none;
+      color: #f1f1f1;
+      font-size: 20px;
+    }
+
+    .contact-details .fa {
+      color: #f1f1f1;
+      margin-right: 10px;
+    }
+
+    .sociallogos {
+      padding: 20px 0;
+    }
+
+    .sociallogos .logobox a {
+      padding: 0 10px;
+      text-decoration: none;
+      color: #ffffff;
+      font-size: 22px;
+    }
+
+    .com ul li {
+      padding: 5px 0;
+    }
+
+    @media only screen and (max-width: 749px) {
+      .main-footer {
+        padding: 20px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .info {
+        padding: 20px 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .main-footer {
+        grid-template-columns: 1fr;
+      }
+
+      .sociallogos {
+        padding: 20px 0;
+      }
+
+      .com {
+        padding: 20px 0;
+      }
+
+    }
+  </style>
+
+</body>
+
+</html>

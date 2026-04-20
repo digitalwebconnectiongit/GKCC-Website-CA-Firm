@@ -1,0 +1,361 @@
+{% extends 'main_gkc_base.html' %}
+{% block content %}
+
+
+    
+<style>
+    ._risingsun_contact_form_box {
+        width: 85%;
+        margin: 50px auto;
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: flex-start;
+        background: rgba(255, 255, 255, 0.8); /* White with 80% opacity */
+       /* background-image: url('https://coldwellsolar.com/wp-content/uploads/2022/03/solar-panels-on-commercial-building.jpg');  Replace with your image URL */
+        background-size: cover;
+        background-position: center;
+        border-radius: 8px;
+        overflow: hidden;
+        padding: 20px;
+        box-sizing: border-box;
+        margin-top: 100px;
+    }
+    
+
+    /* Left Section (Text Content) */
+    ._risingsun_contact_form_content {
+        flex: 1 1 50%;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    ._risingsun_contact_form_heading {
+        font-size: 34px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        color: rgba(21, 62, 90, 1);
+    }
+
+    ._risingsun_contact_form_paragraph {
+        color: rgb(0, 0, 0);
+    font-size: 25px;
+    text-align: justify;
+    line-height: 1.6;
+    margin-top: -10px;
+    }
+
+    ._risingsun_contact_form_get_btn {
+        padding: 12px 65px;
+        border: 2px solid #F1A722;
+        font-weight: 600;
+        font-size: 19px;
+        border-radius: 8px;
+        background: #fff;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    ._risingsun_contact_form_get_btn:hover {
+        background: linear-gradient(180deg, #FDC115 0%, #EE5F3C 100%);
+        color: #fff;
+        border-color: #000;
+    }
+
+    /* Right Section (Form) */
+    ._risingsun_contact_form_form_section {
+       
+        padding: 20px;
+        border-radius: 8px;
+        background: rgb(255, 255, 255);
+        box-sizing: border-box;
+    }
+
+    ._risingsun_contact_form_label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 20px;
+        color: #ffffff;
+    }
+
+    ._risingsun_contact_form_input,
+    ._risingsun_contact_form_textarea {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 16px;
+        box-sizing: border-box;
+    }
+
+    ._risingsun_contact_form_textarea {
+        resize: none;
+        height: 100px;
+    }
+
+    ._risingsun_contact_form_button {
+        background: rgb(0, 0, 0);
+        color: white;
+        padding: 13px 21px;
+        border: none;
+        border-radius: 6px;
+        font-size: 18px;
+        font-weight: 600;
+        margin-top: 20px;
+        width: 500px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    ._risingsun_contact_form_button:hover {
+        background: linear-gradient(180deg, #d49e08 0%, #ea532d 100%);
+    }
+
+
+
+
+    .risingsun_contact_form_box_top_text{
+        margin: 0 auto;
+        width: 80%;
+    }
+
+    .risingsun_contact_form_box_top_text_con{
+        font-size: 25px;
+        margin-bottom: -119px;
+        text-align: justify;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+        ._risingsun_contact_form_box {
+            flex-wrap: wrap;
+        }
+
+        ._risingsun_contact_form_content,
+        ._risingsun_contact_form_form_section {
+            flex: 1 1 100%;
+        }
+    }
+
+    @media (max-width: 768px) {
+        ._risingsun_contact_form_box {
+            width: 95%;
+        }
+        ._risingsun_contact_form_button {
+            background: rgba(255, 106, 0, 1);
+            color: white;
+            padding: 13px 21px;
+            border: none;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 20px;
+            width: 200px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .firm_image1 {
+            width: 304px;
+            height: 250px;
+        }
+
+        ._risingsun_contact_form_heading {
+            font-size: 24px;
+        }
+
+        ._risingsun_contact_form_input,
+        ._risingsun_contact_form_textarea {
+            font-size: 14px;
+            padding: 8px;
+        }
+
+        ._risingsun_contact_form_button {
+            font-size: 16px;
+        }
+    }
+
+
+    .firm_image1{
+      width: 564px;
+      height: 277px;
+    }
+    .firm_image2{
+      width: 594px;
+      height: 237px;
+    }
+    @media (max-width: 480px) {
+        ._risingsun_contact_form_box {
+            width: 100%;
+            padding: 10px;
+        }
+
+        .firm_image1 {
+            width: 304px;
+            height: 250px;
+        }
+
+        .firm_image2{
+            width: 304px;
+            height: 250px;
+        }
+        ._risingsun_contact_form_heading {
+            font-size: 20px;
+        }
+
+        ._risingsun_contact_form_input,
+        ._risingsun_contact_form_textarea {
+            font-size: 12px;
+        }
+
+        ._risingsun_contact_form_button {
+            font-size: 14px;
+            padding: 8px;
+        }
+    }
+</style>
+
+<div class="risingsun_contact_form_box_top_text">
+    <p style="color: rgba(21, 62, 90, 1);font-size: 34px;font-weight: 600;text-decoration: underline; margin-top: 120px;">People and Culture </p>
+     
+    <p style="color: rgba(255, 106, 0, 1);
+              font-size: 25px;
+              text-decoration: underline;
+              margin-bottom: -14px;">Working at GKC</p>
+    <p class="risingsun_contact_form_box_top_text_con">
+      At G K Choksi & Co LLP, we offer a unique platform to collaborate with some of the brightest minds,
+       innovative thinkers, and industry pioneers who are instrumental in forging and nurturing impactful
+        professional relationships. Being part of GKC means engaging with
+       individuals who inspire creativity, foster growth, and drive excellence in every endeavor.
+    </p>
+</div>
+
+<div class="_risingsun_contact_form_box">
+    <!-- Left Section: Content -->
+    <div class="_risingsun_contact_form_content">
+      {% load static %}
+      <img class="firm_image1" src="{% static 'images/fire/cul1.png' %}" alt="Partners Image" alt="Slide 1">
+    </div>
+    <!-- Right Section: Form -->
+    <div class="_risingsun_contact_form_form_section">
+      <p class="_risingsun_contact_form_paragraph">
+        We are not just building careers; we are nurturing leaders. We provide an environment where ideas are valued, 
+        contributions are celebrated, and individuals are empowered to reach their full potential.
+         Our focus on continuous learning, collaboration, and innovation ensures that
+         working at GKC is not just a job—it’s a journey of personal and professional growth.
+      </p>
+      
+    </div>
+</div>
+
+
+
+
+
+<div class="risingsun_contact_form_box_top_text">
+  <p style="color: rgba(255, 106, 0, 1);
+            font-size: 29px;
+                margin-top: -60px;
+            text-decoration: underline;
+            margin-bottom: -14px;">Culture</p>
+  <p class="risingsun_contact_form_box_top_text_con">
+    At GKC, we are guided by a philosophy that aims to make it one of the most inspiring and rewarding workplaces. 
+    GKC fosters an environment where creativity thrives, ideas are welcomed, and challenges are embraced.
+     This culture motivates our people to push boundaries and consistently deliver their best.
+  </p>
+</div>
+
+<div class="_risingsun_contact_form_box">
+    <!-- Left Section: Content -->
+    <div class="_risingsun_contact_form_content">
+      <p class="_risingsun_contact_form_paragraph">
+        We encourage individuals to share their thoughts and innovative ideas without being confined by
+         traditional methods or conventional wisdom. At GKC, we believe that progress stems from thinking differently,
+         and we strive to create a space where everyone feels empowered to contribute to meaningful change.
+      </p>
+     
+      
+    </div>
+    <!-- Right Section: Form -->
+    <div class="_risingsun_contact_form_form_section">
+      {% load static %}
+      <img class="firm_image2" src="{% static 'images/fire/cul2.png' %}" alt="Partners Image" alt="Slide 1">
+      
+    </div>
+</div>
+
+
+
+
+
+<div class="risingsun_contact_form_box_top_text">
+
+  <p style="color: rgba(255, 106, 0, 1);
+            font-size: 29px;
+            margin-top: -65px;
+            text-decoration: underline;
+            margin-bottom: -14px;">Career Progression and Personal Growth</p>
+  <p class="risingsun_contact_form_box_top_text_con">
+    At G K Choksi & Co LLP, we offer a unique platform to collaborate with some of the brightest minds,
+     innovative thinkers, and industry pioneers who are instrumental in forging and nurturing impactful
+      professional relationships. Being part of GKC means engaging with individuals
+     who inspire creativity, foster growth, and drive excellence in every endeavor.
+  </p>
+</div>
+
+<div class="_risingsun_contact_form_box">
+  <!-- Left Section: Content -->
+  <div class="_risingsun_contact_form_content">
+    {% load static %}
+    <img class="firm_image1" src="{% static 'images/fire/cul3.png' %}" alt="Partners Image" alt="Slide 1">
+  </div>
+  <!-- Right Section: Form -->
+  <div class="_risingsun_contact_form_form_section">
+    <p class="_risingsun_contact_form_paragraph">
+      We are not just building careers; we are nurturing leaders. We provide an environment where
+       ideas are valued, contributions are celebrated, and individuals are empowered to reach their 
+       full potential. Our focus on continuous learning, collaboration, and innovation ensures that 
+      working at GKC is not just a job—it’s a journey of personal and professional growth.
+    </p>
+    
+  </div>
+</div>
+
+
+
+<div class="risingsun_contact_form_box_top_text">
+  <p style="color: rgba(255, 106, 0, 1);
+            font-size: 29px;
+                margin-top: -60px;
+            text-decoration: underline;
+            margin-bottom: -14px;">People Connect</p>
+  <p class="risingsun_contact_form_box_top_text_con">
+    People at GKC come from diverse ethnicities, cultures, genders, capabilities,
+     and experiences. As an inclusive workplace, GKC ensures everyone has an equal opportunity to 
+    participate, contribute, and grow, fostering a truly dynamic environment.
+  </p>
+</div>
+
+<div class="_risingsun_contact_form_box">
+    <!-- Left Section: Content -->
+    <div class="_risingsun_contact_form_content">
+      <p class="_risingsun_contact_form_paragraph">
+        Teams at GKC redefine the blend of work and workplace! Collaboration drives us,
+         healthy relationships sustain us, and knowledge-sharing thrives across all locations.
+          At GKC, every milestone is celebrated uniquely
+         and frequently, making the journey as fulfilling as the achievements.
+      </p>
+     
+      
+    </div>
+    <!-- Right Section: Form -->
+    <div class="_risingsun_contact_form_form_section">
+      {% load static %}
+      <img class="firm_image2" src="{% static 'images/fire/cul4.png' %}" alt="Partners Image" alt="Slide 1">
+      
+    </div>
+</div>
+
+
+
+
+{% endblock %}

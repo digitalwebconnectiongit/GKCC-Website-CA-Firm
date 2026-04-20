@@ -1,0 +1,427 @@
+
+
+{% extends 'base.html' %}
+{% block content %}
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+   
+    /*===== Vertical Timeline =====*/
+    #conference-timeline {
+      position: relative;
+      width: 75%;
+      margin: 0 auto;
+    }
+    #conference-timeline .timeline-start,
+    #conference-timeline .timeline-end {
+      display: table;
+      font-family: "Roboto", sans-serif;
+      font-size: 18px;
+      font-weight: 900;
+      text-transform: uppercase;
+      background: #dd8f10;
+      padding: 15px 23px;
+      color: #fff;
+      max-width: 5%;
+      width: 100%;
+      text-align: center;
+      margin: 0 auto;
+    }
+    #conference-timeline .conference-center-line {
+      position: absolute;
+      width: 3px;
+      height: 100%;
+      top: 0;
+      left: 50%;
+      margin-left: -2px;
+      background: #20206a;
+      z-index: -1;
+    }
+    #conference-timeline .conference-timeline-content {
+      padding-top: 0px;
+      padding-bottom: 0px;
+    }
+    .timeline-article {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+      margin: 20px 0;
+    }
+    .timeline-article .content-left-container,
+    .timeline-article .content-right-container {
+      max-width: 44%;
+      width: 100%;
+    }
+    .timeline-article .timeline-author {
+      display: block;
+      font-weight: 400;
+      font-size: 18px;
+      line-height: 24px;
+      color: #202056;
+      text-align: right;
+    }
+    .timeline-article .content-left,
+    .timeline-article .content-right {
+      position: relative;
+      width: auto;
+      border: 1px solid #ddd;
+      background-color: #fff;
+      box-shadow: 0 1px 3px rgba(0,0,0,.03);
+      padding: 27px 25px;
+    }
+    .timeline-article p {
+      margin: 0 0 0 60px;
+      padding: 0;
+      font-weight: 400;
+      color: #242424;
+      font-size: 21px;
+      line-height: 28px;
+      position: relative;
+    }
+    .timeline-article p span.article-number {
+      position: absolute;
+      font-weight: 300;
+      font-size: 44px;
+      top: 10px;
+      left: -60px;
+      color: #232665;
+    }
+    .timeline-article .content-left-container {
+      float: left;
+    }
+    .timeline-article .content-right-container {
+      float: right;
+    }
+    .timeline-article .content-left:before,
+    .timeline-article .content-right:before{
+      position: absolute;
+      top: 20px;
+      font-size: 23px;
+      font-family: "FontAwesome";
+      color: #fff;
+    }
+    .timeline-article .content-left:before {
+      content: "\f0da";
+      right: -8px;
+    }
+    .timeline-article .content-right:before {
+      content: "\f0d9";
+      left: -8px;
+    }
+    .timeline-article .meta-date {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 62px;
+      height: 62px;
+      margin-left: -31px;
+      color: #fff;
+      border-radius: 100%;
+      background: #ff9012;
+    }
+    .timeline-article .meta-date .date,
+    .timeline-article .meta-date .month {
+      display: block;
+      text-align: center;
+      font-weight: 900;
+    }
+    .timeline-article .meta-date .date {
+      font-size: 18px;
+      line-height: 40px;
+    }
+    .timeline-article .meta-date .month {
+      font-size: 15px;
+      line-height: 10px;
+    }
+    /*===== // Vertical Timeline =====*/
+    
+    /*===== Resonsive Vertical Timeline =====*/
+    @media only screen and (max-width: 830px) {
+      #conference-timeline .timeline-start,
+      #conference-timeline .timeline-end {
+        margin: 0;
+      }
+      #conference-timeline .conference-center-line {
+        margin-left: 0;
+        left: 50px;
+      }
+      .timeline-article .meta-date {
+        margin-left: 0;
+        left: 20px;
+      }
+      .timeline-article .content-left-container,
+      .timeline-article .content-right-container {
+        max-width: 100%;
+        width: auto;
+        float: none;
+        margin-left: 110px;
+        min-height: 53px;
+      }
+      .timeline-article .content-left-container {
+        margin-bottom: 20px;
+      }
+      .timeline-article .content-left,
+      .timeline-article .content-right {
+        padding: 10px 25px;
+        min-height: 65px;
+      }
+      .timeline-article .content-left:before {
+        content: "\f0d9";
+        right: auto;
+        left: -8px;
+      }
+      .timeline-article .content-right:before {
+        display: none;
+      }
+    }
+    @media only screen and (max-width: 400px) {
+      .timeline-article p {
+        margin: 0;
+      }
+      .timeline-article p span.article-number {
+        display: none;
+      }
+      
+    }
+    
+
+
+
+
+
+    
+    .GKC_top_sliders_container {
+      position: relative;
+      margin: 5rem auto 0;
+      width: 98%;
+      height: 500px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .GKC_top_sliders_slides {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .GKC_top_sliders_slide {
+      min-width: 100%;
+      position: relative;
+    }
+
+    .GKC_top_sliders_slide img {
+      width: 100%;
+      display: block;
+      height: 500px;
+    }
+
+    .GKC_top_sliders_content {
+      position: absolute;
+      top: 50%;
+      left: 10%;
+      color: white;
+     /* background: rgba(0, 0, 0, 0.5); */
+      padding: 1rem;
+      border-radius: 5px;
+    }
+
+    .GKC_top_sliders_content h2 {
+      margin: 0 0 0.5rem;
+      font-size: 2.6rem;
+    }
+
+    .GKC_top_sliders_content p {
+      margin: 0 0 1rem;
+      font-size: 26px;
+    }
+
+    .GKC_top_sliders_content button {
+      padding: 1.3rem 2.6rem;
+    color: white;
+    border: none;
+    font-size: 21px;
+    margin: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .GKC_top_sliders_content button:hover {
+      background: darkblue;
+    }
+
+    @media screen and (max-width: 768px) {
+      .GKC_top_sliders_content {
+        top: 25%;
+        left: 5%;
+      }
+
+      .GKC_top_sliders_content h2 {
+        font-size: 1.5rem;
+      }
+    }
+
+    @media screen and (max-width:450px) {
+      .GKC_top_sliders_container {
+        position: relative;
+        margin: 5rem auto 0;
+        width: 98%;
+        height: 300px;
+        overflow: hidden;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <title>Responsive Vertical Timeline</title>
+      
+      <!-- Fonts -->
+      <link href='https://fonts.googleapis.com/css?family=Roboto:400,300,400italic,700,900' rel='stylesheet' type='text/css'>
+      <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.2.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+      <!-- // Fonts -->
+    </head>
+    <body>
+      
+ 
+  <div class="GKC_top_sliders_container">
+    <div class="GKC_top_sliders_slides">
+      <div class="GKC_top_sliders_slide">
+        <img
+          src="https://img.freepik.com/premium-photo/cartoon-office-mentor-blue-background-with-copy-space_1077802-430292.jpg?w=1380"
+          alt="Slide 1">
+        
+      </div>
+      <div class="GKC_top_sliders_slide">
+        <img
+          src="https://img.freepik.com/premium-photo/girl-write-open-white-book-accounting-minimal-clean-light-blue-desk-with-laptop-accessories-copy-space-flat-lay-top-view-mock-up_315337-7591.jpg?w=1380"
+          alt="Slide 2">
+        
+      </div>
+      <div class="GKC_top_sliders_slide">
+        <img
+          src="https://img.freepik.com/free-photo/flat-lay-boss-s-day-composition-with-copy-space_23-2148664138.jpg?t=st=1734273005~exp=1734276605~hmac=0fb4a567fb92e69b238ad231869e1c8136d7395edca79c1727b40bfb6fd9cc90&w=1380"
+          alt="Slide 3">
+       
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentIndex = 0;
+    const slides = document.querySelectorAll('.GKC_top_sliders_slide');
+    const slidesContainer = document.querySelector('.GKC_top_sliders_slides');
+
+    function showNextSlide() {
+      currentIndex = (currentIndex + 1) % slides.length;
+      slidesContainer.style.transform = `translateX(-${currentIndex * 100}%)`;
+    }
+
+    setInterval(showNextSlide, 3000);
+
+    function toggleMenu() {
+      const menu = document.querySelector('.GKC_top_navbar_menu');
+      menu.classList.toggle('active');
+    }
+  </script>
+
+
+
+  <div style="font-size: 36px;
+    margin-top: 50px;
+    text-align: center;
+    color: #46467c;
+    ">
+    <h1 style="font-weight: 700;">
+      Our Legacy 
+    </h1>
+  </div>
+      <!-- Vertical Timeline -->
+      <section id="conference-timeline" style="margin-top: 80px;">
+     
+        <div class="conference-center-line"></div>
+        <div class="conference-timeline-content">
+          <!-- Article -->
+          <div class="timeline-article">
+            <div class="content-left-container">
+              <div class="content-left">
+                <p>When I orbited the Earth in a spaceship, I saw for the first time how beautiful our planet is. Mankind, let us preserve and increase this beauty, and not destroy it! <span class="article-number">01</span></p>
+              </div>
+              <span class="timeline-author">John Doe</span>
+            </div>
+            <div class="content-right-container">
+              <div class="content-right">
+                <p>When I orbited the Earth in a spaceship, I saw for the first time how beautiful our planet is. <span class="article-number">02</span></p>
+              </div>
+              <span class="timeline-author">John Doe</span>
+            </div>
+            <div class="meta-date">
+              <span class="date">18</span>
+              <span class="month">APR</span>
+            </div>
+          </div>
+          <!-- // Article -->
+          
+          <!-- Article -->
+          <div class="timeline-article">
+            <div class="content-left-container">
+              <div class="content-left">
+                <p>When I orbited the Earth in a spaceship, I saw for the first time how beautiful our planet is. Mankind, let us preserve and increase this beauty, and not destroy it! <span class="article-number">01</span></p>
+              </div>
+              <span class="timeline-author">John Doe</span>
+            </div>
+            <div class="content-right-container">
+              <div class="content-right">
+                <p>When I orbited the Earth in a spaceship, I saw for the first time how beautiful our planet is. <span class="article-number">02</span></p>
+              </div>
+              <span class="timeline-author">John Doe</span>
+            </div>
+            <div class="meta-date">
+              <span class="date">18</span>
+              <span class="month">APR</span>
+            </div>
+          </div>
+          <!-- // Article -->
+          
+          <!-- Article -->
+          <div class="timeline-article">
+            <div class="content-left-container">
+              <div class="content-left">
+                <p>When I orbited the Earth in a spaceship, I saw for the first time how beautiful our planet is. Mankind, let us preserve and increase this beauty, and not destroy it! <span class="article-number">01</span></p>
+              </div>
+              <span class="timeline-author">John Doe</span>
+            </div>
+            <div class="content-right-container">
+              <div class="content-right">
+                <p>When I orbited the Earth in a spaceship, I saw for the first time how beautiful our planet is. <span class="article-number">02</span></p>
+              </div>
+              <span class="timeline-author">John Doe</span>
+            </div>
+            <div class="meta-date">
+              <span class="date">18</span>
+              <span class="month">APR</span>
+            </div>
+          </div>
+          <!-- // Article -->
+        </div>
+        
+      </section>
+      <!-- // Vertical Timeline -->
+    </body>
+    </html>
+</body>
+</html>
+
+
+{% endblock %}

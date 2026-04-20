@@ -1,0 +1,512 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<style>
+    .overlay {
+        background-image: linear-gradient(to right, rgb(29 31 58 / 123%), rgb(19 62 235 / 72%));
+        width: 94%;
+        height: 100%;
+        margin-left: auto;
+        z-index: 1;
+        position: relative;
+        padding: 110px 0;
+        margin-top: 70px;
+        margin-right: auto;
+    }
+
+    .section-bg {
+        background-size: cover;
+        position: relative;
+        background-position: left;
+        z-index: 0;
+        padding: 0;
+        min-height: auto;
+        overflow: hidden;
+    }
+
+    .contact-form {
+        position: relative;
+        padding: 45px 0 45px 60px;
+    }
+
+    .contact-form:before {
+        position: absolute;
+        content: '';
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        border-radius: 6px;
+        background: #ffffff;
+        box-shadow: 10px 40px 40px rgba(0, 0, 0, .2);
+        pointer-events: none;
+        right: auto;
+        width: 100vw;
+    }
+
+    .particles-js-canvas-el {
+        position: absolute;
+        left: 0;
+        top: 0;
+        z-index: 1;
+    }
+
+    .contact-form input {
+        border: 0;
+        background: transparent;
+
+        display: block;
+        width: 100%;
+        min-height: 50px;
+        padding: 11px 0;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 27px;
+
+        background-color: transparent;
+        background-image: none;
+        border-radius: 0;
+        -webkit-appearance: none;
+        transition: .3s ease-in-out;
+        border: 2px solid transparent;
+        border-bottom-color: rgba(0, 0, 0, .1);
+    }
+
+    .contact-form textarea {
+        border: 0;
+        background: transparent;
+        display: block;
+        width: 100%;
+        min-height: 50px;
+        padding: 11px 0;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 27px;
+
+        background-color: transparent;
+        background-image: none;
+        border-radius: 0;
+        -webkit-appearance: none;
+        transition: .3s ease-in-out;
+        border: 2px solid transparent;
+        border-bottom-color: rgba(0, 0, 0, .1);
+    }
+
+    .contact-form input::placeholder {
+        color: #222;
+    }
+
+    .contact-form textarea::placeholder {
+        color: #222;
+
+    }
+
+    .contact-form input {
+        margin-bottom: 30px;
+        font-size: 16px;
+        font-weight: 600;
+        height: 55px;
+    }
+
+    .contact-form input:hover,
+    .contact-form input:focus {
+        outline: none;
+        box-shadow: none;
+        background: transparent;
+        border: 2px solid transparent;
+        border-bottom-color: rgb(254, 132, 111);
+
+    }
+
+    .contact-form textarea:hover,
+    .contact-form textarea:focus {
+        background: transparent;
+        outline: none;
+        box-shadow: none;
+        border: 2px solid transparent;
+        border-bottom-color: rgb(254, 132, 111);
+
+    }
+
+
+    .taso-btn {
+        background-color: #fff;
+        margin: 25px 0;
+        color: #214dcb;
+        -webkit-box-shadow: 0px 10px 30px 0px rgba(255, 255, 255, 0.32);
+        box-shadow: 0px 10px 30px 0px rgba(255, 255, 255, 0.17);
+    }
+
+    .contact-info {
+        padding: 0 30px 0px 0;
+    }
+
+    h2.contact-title {
+        font-size: 35px;
+        font-weight: 600;
+        color: #fff;
+        margin-bottom: 30px;
+    }
+
+    .contact-info p {
+        color: #ececec;
+    }
+
+    ul.contact-info {
+        margin-top: 30px;
+    }
+
+    ul.contact-info li {
+        margin-bottom: 22px;
+    }
+
+
+
+    ul.contact-info span {
+        font-size: 20px;
+        line-height: 26px;
+    }
+
+    ul.contact-info li {
+        display: flex;
+        width: 100%;
+    }
+
+    .info-left {
+        width: 10%;
+    }
+
+    .info-left i {
+        width: 30px;
+        height: 30px;
+        line-height: 30px;
+        font-size: 30px;
+        color: #ffffff;
+    }
+
+    .info-right h4 {
+        color: #fff;
+        font-size: 18px;
+    }
+
+    .contact-page .info-left i {
+        color: #FE846F;
+    }
+
+    .btn {
+        display: inline-block;
+        font-weight: 400;
+        text-align: center;
+        white-space: nowrap;
+        vertical-align: middle;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+        font-family: 'Poppins', sans-serif;
+        padding: 10px 30px 10px;
+        font-size: 17px;
+        line-height: 28px;
+        border: 0px;
+        border-radius: 10px;
+        -webkit-transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, -webkit-box-shadow 0.15s ease-in-out;
+        transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, -webkit-box-shadow 0.15s ease-in-out;
+        -o-transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+        transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+        transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out, -webkit-box-shadow 0.15s ease-in-out;
+    }
+
+    .btn-big {
+        color: #ffffff;
+        -webkit-box-shadow: 0px 5px 20px 0px rgba(45, 45, 45, 0.47843137254901963);
+        box-shadow: 2px 5px 10px 0px rgba(45, 45, 45, 0.19);
+        color: #fff !important;
+        margin-right: 20px;
+        background: #115b1c;
+        width: 240px;
+        transition: .2s;
+        border: 2px solid #000000;
+        margin-top: 50px;
+    }
+
+    @media only screen and (max-width: 767px) {
+        .contact-form {
+            padding: 30px;
+        }
+
+        .contact-form:before {
+            width: 100%;
+        }
+
+    }
+</style>
+
+<div class="banner">
+    <img src="https://img.freepik.com/free-photo/gadgets-office-supplies_144627-38084.jpg?t=st=1733907028~exp=1733910628~hmac=7fd15061d0791d35b8ea473db9570dfabe8f8d04070089c09cbf3deba8ced596&w=996" alt="Top Banner">
+</div>
+
+
+
+<div class="about-section">
+    <h1>Contact Us</h1>
+    <div style="width: 205px;" class="underline"></div>
+</div>
+
+<div style="text-align: center;
+    margin: 30px;
+    font-size: 25px;
+    font-weight: 500; font-family: none;">
+    <span>
+        <p>
+           <span style="font-size: 29px;
+                    font-weight: 900;
+                    color: #5b9e44;">Let’s Connect</span> Have a query? Want to know more about us? <bR>
+            Are you stuck in quite a financial pickle?<br>
+            Well, what’s the hold? We are here to make it easier for you!
+        </p>
+    </span>
+</div>
+
+<style>
+    .contact_us_top_bax_card {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 85px;
+        background-color: #f4f4f4;
+    }
+    
+    .contact_us_top_container {
+        width: 85%;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: space-around;
+    }
+    
+    .contact_us_top_card {
+        flex: 1 1 calc(33.33% - 20px);
+        max-width: calc(33.33% - 20px);
+        box-sizing: border-box;
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        text-align: center;
+        padding: 20px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s;
+    }
+    
+    .contact_us_top_card:hover {
+        transform: translateY(-5px);
+        background-color: #c3cef6;
+    }
+    
+    .contact_us_top_card-image {
+        width: 100px;
+        height: 100px;
+        object-fit: cover;
+        margin-bottom: 10px;
+        border-radius: 50%;
+    }
+    
+    .contact_us_top_card-heading {
+        font-size: 1.25rem;
+        margin: 10px 0;
+    }
+    
+    .contact_us_top_card-text {
+       font-size: 20px;
+        color: #3752c8;
+        padding: 6px;
+    }
+    
+    @media (max-width: 768px) {
+        .contact_us_top_card {
+            flex: 1 1 calc(50% - 20px);
+            max-width: calc(50% - 20px);
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .contact_us_top_card {
+            flex: 1 1 100%;
+            max-width: 100%;
+        }
+    }
+    
+    
+    
+      
+      /* Main Container */
+      .contact_us_location-box {
+        width: 80%;
+        margin: 50px auto;
+        display: flex;
+        align-items: flex-start;
+        gap: 20px;
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        margin-top: 30px;
+      }
+      
+      /* Map Section */
+      .contact_us_location-box-map {
+        position: relative;
+        flex: 1 1 50%;
+      }
+      
+      .contact_us_location-box-map-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      
+      .contact_us_location-box-map-overlay {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background: rgba(0, 0, 0, 0.7);
+        color: #fff;
+        padding: 5px 10px;
+        font-size: 0.9rem;
+        border-radius: 4px;
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      
+      .contact_us_location-box-map:hover .contact_us_location-box-map-overlay {
+        opacity: 1;
+      }
+      
+      /* Form Section */
+      .contact_us_location-box-form {
+        flex: 1 1 50%;
+        padding: 20px;
+        box-sizing: border-box;
+      }
+      
+      .contact_us_location-box-form-label {
+        display: block;
+        margin-bottom: 5px;
+        font-size: 17px;
+        color: #333;
+      }
+      
+      .contact_us_location-box-form-input,
+      .contact_us_location-box-form-textarea {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 1rem;
+        box-sizing: border-box;
+      }
+      
+      .contact_us_location-box-form-textarea {
+        height: 100px;
+        resize: none;
+      }
+      
+      .contact_us_location-box-form-button {
+        background: #007BFF;
+        color: #fff;
+        padding: 10px 15px;
+        border: none;
+        border-radius: 4px;
+        font-size: 20px;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+      
+      .contact_us_location-box-form-button:hover {
+        background: #0056b3;
+      }
+      
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .contact_us_location-box {
+          flex-direction: column; /* Stack vertically */
+        }
+        .contact_us_location-box-map,
+        .contact_us_location-box-form {
+          flex: 1 1 100%;
+        }
+      }
+      
+    
+    
+    
+    
+    
+    </style>
+    <div class="contact_us_top_bax_card">
+        {% load static %}
+    <div class="contact_us_top_container">
+            <div class="contact_us_top_card">
+                <div ><img style="width: 96px;" src="https://cdn-icons-png.flaticon.com/256/17807/17807775.png" alt="Aviation"></div>
+                <h2 class="contact_us_top_card-heading" style="font-size:21px;">Contact Us</h2>
+                <p class="contact_us_top_card-text">+90 9988554477</p>
+                <p class="contact_us_top_card-text">+90 9988554477</p>
+    
+            </div>
+            <div class="contact_us_top_card">
+                <div ><img style="width: 96px;" src="https://cdn-icons-png.flaticon.com/256/2590/2590818.png" alt="Aviation"></div>
+                <h2 class="contact_us_top_card-heading" style="font-size:21px;">Email ID</h2>
+                <p class="contact_us_top_card-text">textinfo982@gmail.com</p>
+                <p class="contact_us_top_card-text">demoinfo7002@gmail.com</p>
+    
+            </div>
+            <div class="contact_us_top_card">
+                <div ><img style="width: 96px;" src="https://cdn-icons-png.flaticon.com/256/1927/1927656.png" alt="Aviation"></div>
+                <h2 class="contact_us_top_card-heading" style="font-size:21px;">Website</h2>
+                <p class="contact_us_top_card-text">www.textdemoinfo.in</p>
+            </div>
+        </div></div>
+    
+
+
+
+
+<div style="text-align: center;margin-top: 120px;font-weight: 800;"> <h2>Location </h2></div>
+        <div class="contact_us_location-box">
+           
+            <!-- Map Section -->
+            <div class="contact_us_location-box-map">
+              <div class="contact_us_location-box-map-overlay">
+                <h2>Location Name</h2>
+                <h1>Thaltej Ahmedabad India</h1>
+              </div>
+              <img src="https://onefivenine.com/images/GoogleMapImages/23_0572_51.jpg" alt="Map" class="contact_us_location-box-map-image">
+            </div>
+          
+            <!-- Form Section -->
+            <div class="contact_us_location-box-form">
+              <form>
+                <label for="fullname" class="contact_us_location-box-form-label">Full Name</label>
+                <input type="text" id="fullname" name="fullname" class="contact_us_location-box-form-input" placeholder="Enter your full name">
+                
+                <label for="contact" class="contact_us_location-box-form-label">Contact No</label>
+                <input type="text" id="contact" name="contact" class="contact_us_location-box-form-input" placeholder="Enter your contact number">
+                
+                <label for="email" class="contact_us_location-box-form-label">Email</label>
+                <input type="email" id="email" name="email" class="contact_us_location-box-form-input" placeholder="Enter your email">
+                
+                <label for="message" class="contact_us_location-box-form-label">Message</label>
+                <textarea id="message" name="message" class="contact_us_location-box-form-textarea" placeholder="Your message"></textarea>
+                
+                <button type="submit" class="contact_us_location-box-form-button">Contact Us</button>
+              </form>
+            </div>
+          </div>
+          
+        
+
+{% endblock %}

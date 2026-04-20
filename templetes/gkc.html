@@ -1,0 +1,2243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Navbar with Slider</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    .GKC_top_navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: white;
+      padding: 0.5rem 1rem;
+      position: fixed;
+      top: 0;
+      width: 98%;
+      left: 1%;
+      z-index: 1000;
+      box-sizing: border-box;
+    }
+
+    .GKC_top_navbar .GKC_top_navbar_logo {
+      color: blue;
+      font-size: 1.5rem;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .GKC_top_navbar .GKC_top_navbar_menu {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .GKC_top_navbar .GKC_top_navbar_menu li {
+      position: relative;
+      margin-left: 1.5rem;
+    }
+
+    .GKC_top_navbar .GKC_top_navbar_menu a {
+      color: blue;
+      text-decoration: none;
+      padding: 0.5rem;
+      display: block;
+      font-size: 23px;
+    }
+
+    .GKC_top_navbar .GKC_top_navbar_menu a:hover {
+      background-color: #e0e0e0;
+      border-radius: 5px;
+    }
+
+    .GKC_top_navbar .GKC_top_navbar_menu .GKC_top_navbar_dropdown {
+      position: relative;
+    }
+
+    .GKC_top_navbar .GKC_top_navbar_menu .GKC_top_navbar_dropdown_content {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: white;
+      min-width: 310px;
+      box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+    }
+
+    .GKC_top_navbar .GKC_top_navbar_menu .GKC_top_navbar_dropdown_content a {
+      padding: 0.5rem;
+      color: blue;
+    }
+
+    .GKC_top_navbar .GKC_top_navbar_menu .GKC_top_navbar_dropdown:hover .GKC_top_navbar_dropdown_content {
+      display: block;
+    }
+
+    @media screen and (max-width: 768px) {
+      .GKC_top_navbar .GKC_top_navbar_menu {
+        flex-direction: column;
+        background-color: white;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 100%;
+        display: none;
+      }
+
+      .GKC_top_navbar .GKC_top_navbar_menu.active {
+        display: flex;
+      }
+
+      .GKC_top_navbar .GKC_top_navbar_menu li {
+        margin: 0;
+        text-align: center;
+      }
+
+      .GKC_top_navbar .GKC_top_navbar_toggle {
+        display: block;
+        color: blue;
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+    }
+
+    @media screen and (min-width: 769px) {
+      .GKC_top_navbar .GKC_top_navbar_toggle {
+        display: none;
+      }
+    }
+
+
+
+
+
+
+    /*top slider ....*/
+
+
+    .GKC_top_sliders_container {
+      position: relative;
+      margin: 5rem auto 0;
+      width: 98%;
+      height: 500px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .GKC_top_sliders_slides {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .GKC_top_sliders_slide {
+      min-width: 100%;
+      position: relative;
+    }
+
+    .GKC_top_sliders_slide img {
+      width: 100%;
+      display: block;
+      height: 500px;
+    }
+
+    .GKC_top_sliders_content {
+      position: absolute;
+      top: 50%;
+      left: 10%;
+      color: white;
+     /* background: rgba(0, 0, 0, 0.5); */
+      padding: 1rem;
+      border-radius: 5px;
+    }
+
+    .GKC_top_sliders_content h2 {
+      margin: 0 0 0.5rem;
+      font-size: 2.6rem;
+    }
+
+    .GKC_top_sliders_content p {
+      margin: 0 0 1rem;
+      font-size: 26px;
+    }
+
+    .GKC_top_sliders_content button {
+      padding: 12px 49px;
+    color: white;
+    border: none;
+    font-size: 21px;
+    margin: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .GKC_top_sliders_content button:hover {
+      background: darkblue;
+    }
+
+    @media screen and (max-width: 768px) {
+      .GKC_top_sliders_content {
+        top: 25%;
+        left: 21%;
+      }
+      .GKC_top_sliders_content button {
+        padding: 8px 13px;
+        color: white;
+        border: none;
+        font-size: 18px;
+        margin: 10px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+      .GKC_top_sliders_content h2 {
+        font-size: 1.5rem;
+      }
+    }
+
+    @media screen and (max-width:450px) {
+      .GKC_top_sliders_container {
+        position: relative;
+        margin: 5rem auto 0;
+        width: 98%;
+        height: 300px;
+        overflow: hidden;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+      .GKC_top_sliders_content button {
+        padding: 8px 13px;
+        color: white;
+        border: none;
+        font-size: 18px;
+        margin: 10px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    @media screen and (max-width: 768px) {
+      .GKC_top_sliders_content {
+          top: 10%;
+          left: 10%;
+      }
+  }
+    }
+
+
+    /* Animation for slide content */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.GKC_top_sliders_slide.active .GKC_top_sliders_content {
+  animation: slideIn 0.8s ease-out;
+}
+
+/* Add smooth transition for the sliding effect */
+.GKC_top_sliders_slides {
+  display: flex;
+  transition: transform 1s ease-in-out; /* Smoother animation */
+}
+
+.GKC_top_sliders_content {
+  transition: opacity 0.5s ease-in-out; /* Fade effect on content */
+}
+
+/* Slider container */
+.GKC_top_sliders_container {
+  position: relative;
+  margin: 5rem auto 0;
+  width: 98%;
+  height: 500px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  perspective: 1000px; /* For 3D effect */
+}
+
+.curtain {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7); /* Semi-transparent overlay */
+  z-index: 15; /* Above slides */
+  transform: translateY(-100%); /* Start hidden */
+  animation: curtainEffect 1s ease-in-out forwards; /* Apply animation */
+}
+
+/* Curtain animation */
+@keyframes curtainEffect {
+  0% {
+    transform: translateY(-100%);
+  }
+  50% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+
+
+
+
+
+    /*certificates slider ....... */
+
+
+    .GKC_certification_section_main {
+      display: flex;
+      justify-content: space-between;
+      margin: 2rem auto;
+      width: 80%;
+      gap: 2rem;
+      flex-wrap: wrap;
+      /* Ensures layout wraps on smaller screens */
+    }
+
+    .GKC_certification_section_left {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .GKC_certification_section_left h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .GKC_certification_section_left p {
+      font-size: 22px;
+    }
+
+    .GKC_certification_section_left button {
+      align-self: flex-start;
+      padding: 0.5rem 1rem;
+      background: blue;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .GKC_certification_section_left button:hover {
+      background: darkblue;
+    }
+
+    .GKC_certification_section_right {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      position: relative;
+    }
+
+    .GKC_certification_section_slider_heading {
+      font-size: 33px;
+      font-weight: bold;
+      margin-bottom: 1rem;
+      text-align: center;
+      color: #3b3b9b;
+    }
+
+    .GKC_certification_section_slider_controls {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          width: 89%;
+          border-bottom: 1px solid;
+    }
+
+    .GKC_certification_section_prev,
+    .GKC_certification_section_next {
+      background: rgb(255, 255, 255);
+      color: rgb(38, 35, 95);
+      border: none;
+      padding: 0.5rem 1rem;
+      font-size: 20px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .GKC_certification_section_prev:hover,
+    .GKC_certification_section_next:hover {
+      background: rgb(196, 196, 255);
+    }
+
+    .GKC_certification_section_slide_indicator {
+      font-size: 1rem;
+      color: blue;
+      text-align: center;
+    }
+
+    /* Image Slider Styles */
+    .GKC_certification_section_right_slider {
+      width: 100%;
+      max-width: 600px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      position: relative;
+    }
+
+    .GKC_certification_section_right_slides {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .GKC_certification_section_right_slide {
+      min-width: 100%;
+      position: relative;
+    }
+
+    .GKC_certification_section_right_slide img {
+      width: 100%;
+      display: block;
+      height: 500px;
+      object-fit: cover;
+      /* Ensures images cover the entire space */
+    }
+
+    .GKC_certification_section_right_slide .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      opacity: 0;
+      transition: opacity 0.3s ease-in-out;
+      padding: 1rem;
+    }
+
+    .GKC_certification_section_right_slide:hover .overlay {
+      opacity: 1;
+    }
+
+    .GKC_certification_section_right_slide .overlay h4,
+    .GKC_certification_section_right_slide .overlay p,
+    .GKC_certification_section_right_slide .overlay button {
+      margin: 0.5rem 0;
+    }
+
+    /* Mobile Devices (up to 600px) */
+    @media screen and (max-width: 600px) {
+      .GKC_certification_section_main {
+        flex-direction: column;
+        width: 95%;
+        gap: 1rem;
+      }
+
+      .GKC_certification_section_slider_heading {
+        font-size: 22px;
+        font-weight: bold;
+      }
+
+      .GKC_certification_section_left h2 {
+        font-size: 1.5rem;
+      }
+
+      .GKC_certification_section_left p {
+        font-size: 0.875rem;
+      }
+
+      .GKC_certification_section_left button {
+        font-size: 0.875rem;
+      }
+
+      .GKC_certification_section_right_slider {
+        max-width: 100%;
+      }
+
+      .GKC_certification_section_right_slide img {
+        height: 350px;
+        /* Adjust height for mobile */
+      }
+
+      .GKC_certification_section_slider_controls {
+        width: 100%;
+        max-width: none;
+      }
+    }
+
+    /* Tablets (601px to 768px) */
+    @media screen and (max-width: 768px) {
+      .GKC_certification_section_left h2 {
+        font-size: 1.75rem;
+      }
+
+      .GKC_certification_section_left p {
+        font-size: 0.95rem;
+      }
+
+      .GKC_certification_section_left button {
+        font-size: 1rem;
+      }
+
+      .GKC_certification_section_right_slider {
+        max-width: 90%;
+      }
+
+      .GKC_certification_section_right_slide img {
+        height: 400px;
+        /* Adjust height for tablets */
+      }
+    }
+
+    /* Laptops (769px to 1024px) */
+    @media screen and (max-width: 1024px) {
+      .GKC_certification_section_left h2 {
+        font-size: 1.8rem;
+      }
+
+      .GKC_certification_section_left p {
+        font-size: 1rem;
+      }
+
+      .GKC_certification_section_left button {
+        font-size: 1.1rem;
+      }
+
+      .GKC_certification_section_right_slider {
+        max-width: 80%;
+      }
+
+      .GKC_certification_section_right_slide img {
+        height: 450px;
+        /* Adjust height for laptops */
+      }
+    }
+
+    /* Desktops (1025px and above) */
+    @media screen and (min-width: 1025px) {
+      .GKC_certification_section_left h2 {
+        font-size: 2rem;
+      }
+
+      .GKC_certification_section_left p {
+        font-size: 22px;
+        font-weight: 500;
+      }
+
+      .GKC_certification_section_left button {
+        font-size: 1.2rem;
+      }
+
+      .GKC_certification_section_right_slider {
+        max-width: 600px;
+      }
+
+      .GKC_certification_section_right_slide img {
+        height: 500px;
+   
+      }
+    }
+
+
+
+
+    /* images gallary section ... */
+
+
+    .Gkc_images_gallery_container {
+      width: 80%;
+      position: relative;
+      overflow: hidden;
+      margin: auto;
+  }
+
+  .Gkc_images_gallery_wrapper {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+  }
+
+  .Gkc_images_gallery_item {
+      flex: 0 0 317px;
+      width: 300px;
+      height: 300px;
+      margin: 0 10px;
+      object-fit: cover;
+  }
+
+  .Gkc_images_gallery_controls {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      transform: translateY(-50%);
+      width: 100%;
+  }
+
+  .Gkc_images_gallery_button {
+      background: rgba(0, 0, 0, 0.5);
+      color: white;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+      font-size: 18px;
+      border-radius: 5px;
+  }
+
+  .Gkc_images_gallery_button:hover {
+      background: rgba(0, 0, 0, 0.7);
+  }
+
+  /* Responsive Styles */
+  @media screen and (max-width: 768px) {
+      .Gkc_images_gallery_item {
+          flex: 0 0 200px; /* Smaller size for mobile */
+          height: 200px;
+      }
+  }
+
+  @media screen and (max-width: 480px) {
+      .Gkc_images_gallery_item {
+          flex: 0 0 270px; /* Even smaller for smaller devices */
+          height: 160px;
+      }
+  }
+
+
+
+
+
+  /*  Industry section ........ */
+  
+
+
+  .home_page_industry_container_top_bax {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #ffffff;
+    margin-bottom: 80px;
+  }
+
+  .home_page_industry_container {
+    width: 85%;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+  }
+
+  .home_page_industry_card {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border-radius: 8px;
+    padding: 10px;
+    width: calc(25% - 20px); /* 4 cards per row */
+    box-sizing: border-box;
+    transition: transform 0.3s ease;
+  }
+
+  .home_page_industry_card:hover {
+    transform: translateY(-9px);
+    color: #ff9012;
+    
+  }
+  .home_page_industry_heading:hover{
+    color: #ff9012;
+  }
+
+  .home_page_industry_icon {
+    font-size: 24px;
+    margin-right: 10px;
+  }
+
+  .home_page_industry_icon img {
+    width: 60px;
+  }
+
+  .home_page_industry_heading {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+  }
+
+  @media (max-width: 1200px) {
+    .home_page_industry_card {
+      width: calc(25% - 20px); /* 4 cards per row */
+    }
+  }
+
+  @media (max-width: 992px) {
+    .home_page_industry_card {
+      width: calc(33.33% - 20px); /* 3 cards per row */
+    }
+  }
+
+  @media (max-width: 768px) {
+    .home_page_industry_card {
+      width: calc(50% - 20px); /* 2 cards per row */
+    }
+  }
+
+  @media (max-width: 576px) {
+    .home_page_industry_card {
+      width: calc(100% - 20px); /* 1 card per row */
+    }
+  }
+  
+
+
+
+
+  /* Counting Cards Section........................ */
+
+
+
+.HomePageCount_card-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px;
+  margin-top: 120px;
+}
+
+.HomePageCount_card {
+  width: 17%;
+  background-color: rgb(35, 70, 109);
+  color: white;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  padding: 22px;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  cursor: pointer;
+  border-radius: 0px;
+}
+
+/* Card color variations */
+.HomePageCount_card:nth-child(odd) {
+  background-color: rgb(87 114 144); /* Dark background */
+}
+
+.HomePageCount_card:nth-child(even) {
+  background-color: white; /* Light background for even cards */
+  color: rgb(35, 70, 109); /* Dark text color */
+}
+
+/* Hover effect */
+.HomePageCount_card:hover {
+  transform: scale(1.05); /* Slightly enlarge the card on hover */
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* Bigger shadow */
+}
+
+.HomePageCount_card:nth-child(odd):hover {
+  background-color: white; /* Dark to light on hover for odd cards */
+  color: rgb(253, 162, 43); /* Highlight color */
+}
+
+.HomePageCount_card:nth-child(even):hover {
+  background-color: rgb(35, 70, 109); /* Light to dark on hover for even cards */
+  color: rgb(253, 162, 43); /* Highlight color */
+}
+
+.HomePageCount_logo img {
+  width: 50%;
+  max-width: 80px;
+  margin-bottom: 10px;
+}
+
+.HomePageCount_counter {
+  font-size: 31px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.HomePageCount_heading {
+  font-size: 20px;
+  font-weight: normal;
+}
+
+/* Media Queries for Responsiveness */
+@media (max-width: 1200px) {
+  .HomePageCount_card {
+      width: 30%; /* 3 cards in a row on medium screens */
+  }
+}
+
+@media (max-width: 768px) {
+  .HomePageCount_card {
+      width: 45%; /* 2 cards in a row on smaller screens */
+  }
+}
+
+@media (max-width: 480px) {
+  .HomePageCount_card {
+      width: 100%; /* 1 card per row on mobile screens */
+  }
+}
+
+
+
+
+   /* Mission and Vision Section Styles */
+ 
+   .GKC_mission_vission_section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 3rem;
+    gap: 35px;
+    background-color: #ffffff;
+    color: rgb(0, 0, 0);
+    margin: 0 auto; /* Centers the section */
+    width: 80%; /* Sets the section to 80% of the viewport width */
+    border-radius: 10px; /* Optional: Adds rounded corners */
+}
+
+/* Left Side Text */
+.GKC_mission_vission_text {
+    width: 50%;
+}
+
+.GKC_mission_vission_text h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.GKC_mission_vission_text p {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  line-height: 29px;
+}
+
+.GKC_mission_vission_text a {
+    display: inline-block;
+    padding: 1rem 2rem;
+    background-color: #ff9012;
+    color: rgb(0, 0, 0);
+    font-size: 1.1rem;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.GKC_mission_vission_text a:hover {
+    background-color: #ff9012;
+}
+
+/* Right Side Image (Two Images in One Row) */
+.GKC_mission_vission_image {
+    width: 50%;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.GKC_mission_vission_image img {
+  width: 48%;
+  height: 300px;
+}
+
+/* First Section (Image on Right, Text on Left) */
+.GKC_mission_vission_section_1 {
+    flex-direction: row-reverse;
+}
+
+/* Second Section (Image on Left, Text on Right) */
+.GKC_mission_vission_section_2 {
+    flex-direction: row;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    .GKC_mission_vission_section {
+        flex-direction: column;
+        text-align: center;
+        padding: 2rem 1rem;
+    }
+
+    .GKC_nav_logo{
+      width: 250px;
+    }
+
+    .GKC_mission_vission_text, .GKC_mission_vission_image {
+        width: 100%;
+    }
+
+    .GKC_mission_vission_text h2 {
+        font-size: 2rem;
+    }
+
+    .GKC_mission_vission_text p {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+        line-height: 29px;
+    }
+
+    .GKC_mission_vission_text a {
+        font-size: 1rem;
+    }
+
+    .GKC_mission_vission_image {
+        display: block; /* Stack images vertically on small screens */
+    }
+
+    .GKC_mission_vission_image img {
+        width: 100%;
+        margin-bottom: 1rem;
+    }
+}
+
+  </style>
+</head>
+
+<body>
+
+
+  <nav class="GKC_top_navbar">
+    <a href="#" class="GKC_top_navbar_logo"><img class="GKC_nav_logo" src='https://www.gkcco.com/wp-content/uploads/2019/11/logo.jpg'></a>
+    <span class="GKC_top_navbar_toggle" onclick="toggleMenu()">&#9776;</span>
+    <ul class="GKC_top_navbar_menu">
+      <li><a href="#">Home</a></li>
+
+      <li class="GKC_top_navbar_dropdown">
+        <a href="#">About Us &#9662;</a>
+        <div class="GKC_top_navbar_dropdown_content">
+          <a href="#">Firm & Values</a>
+          <a href="#">The GKC Experience</a>
+          <a href="#">Leadership</a>
+        </div>
+      </li>
+
+      <li class="GKC_top_navbar_dropdown">
+        <a href="#">Services &#9662;</a>
+        <div class="GKC_top_navbar_dropdown_content">
+          <a href="#">Management Consulting</a>
+          <a href="#">Business Advisory</a>
+          <a href="#">Audit</a>
+          <a href="#">Tax</a>
+          <a href="#">Regulatory</a>
+        </div>
+      </li>
+      <li class="GKC_top_navbar_dropdown">
+        <a href="#">Life@ GKCC &#9662;</a>
+        <div class="GKC_top_navbar_dropdown_content">
+          <a href="#">People & Culture</a>
+          <a href="#">Syudent Membership</a>
+          <a href="#">Carrer</a>
+        </div>
+      </li>
+
+
+      <li><a href="#">Contact Us</a></li>
+      <li><a href="#">Insights</a></li>
+
+    </ul>
+  </nav>
+
+
+
+  <!-- top slider section  -->
+
+
+  <div class="GKC_top_sliders_container">
+    
+    <div class="GKC_top_sliders_slides">
+   
+      <div class="GKC_top_sliders_slide">
+        <!-- <div class="video-overlay"></div> -->
+        <img
+          src="https://img.freepik.com/premium-photo/cartoon-office-mentor-blue-background-with-copy-space_1077802-430292.jpg?w=1380"
+          alt="Slide 1">
+        <div class="GKC_top_sliders_content">
+          <h2>TAX AND LITIGATION SUPPORT</h2>
+          <p>Managing tax strategy in the wake of Today's 
+          </p>
+          <button  style="background-color: #3b3b9b;">Learn More</button>
+          <button style="background-color: #ff9012;">Learn More</button>
+        </div>
+      </div>
+      <div class="GKC_top_sliders_slide">
+        <img
+          src="https://img.freepik.com/premium-photo/girl-write-open-white-book-accounting-minimal-clean-light-blue-desk-with-laptop-accessories-copy-space-flat-lay-top-view-mock-up_315337-7591.jpg?w=1380"
+          alt="Slide 2">
+        <div class="GKC_top_sliders_content">
+          <h2>TRANSACTION PROCESSING AND ADVISORY </h2>
+          <p>We gain an understanding of your purpose in mking ...</p>
+            
+            <button  style="background-color: #3b3b9b;">Learn More</button>
+            <button style="background-color: #ff9012;">Learn More</button>
+        </div>
+      </div>
+      <div class="GKC_top_sliders_slide">
+        <img
+          src="https://img.freepik.com/free-photo/flat-lay-boss-s-day-composition-with-copy-space_23-2148664138.jpg?t=st=1734273005~exp=1734276605~hmac=0fb4a567fb92e69b238ad231869e1c8136d7395edca79c1727b40bfb6fd9cc90&w=1380"
+          alt="Slide 3">
+        <div class="GKC_top_sliders_content">
+          <h2>AUDIT AND ASSURANCE </h2>
+          <p>Globalization of the indian economy has been a .....</p>
+          <button  style="background-color: #3b3b9b;">Learn More</button>
+          <button style="background-color: #ff9012;">Learn More</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentIndex = 0;
+    const slides = document.querySelectorAll('.GKC_top_sliders_slide');
+    const slidesContainer = document.querySelector('.GKC_top_sliders_slides');
+    const curtain = document.querySelector('.curtain');
+    
+    function showNextSlide() {
+      // Activate the curtain animation
+      curtain.classList.add('active');
+      
+      // Wait for curtain animation to complete before changing slides
+      setTimeout(() => {
+        slides[currentIndex].classList.remove('active');
+        currentIndex = (currentIndex + 1) % slides.length;
+        slidesContainer.style.transform = `translateX(-${currentIndex * 100}%)`;
+        slides[currentIndex].classList.add('active');
+        
+        // Hide curtain
+        curtain.classList.remove('active');
+      }, 1000); // Match curtain animation duration
+    }
+    
+    // Initialize the first slide as active
+    slides[0].classList.add('active');
+    
+    // Start the interval for automatic sliding
+    setInterval(showNextSlide, 4000);
+    
+
+  </script>
+
+
+  
+
+  
+<!-- counting cards section .... -->
+
+<!-- Counting cards section -->
+<div class="HomePageCount_card-container">
+  <!-- Card 1 -->
+  <div class="HomePageCount_card" data-count="100">
+    <div class="HomePageCount_logo">
+      <img src="https://cdn-icons-png.flaticon.com/256/12406/12406548.png" alt="Logo 1">
+    </div>
+    <div class="HomePageCount_counter">50 +</div>
+    <div class="HomePageCount_heading">Years of Service</div>
+  </div>
+  <!-- Card 2 -->
+  <div class="HomePageCount_card" data-count="150">
+    <div class="HomePageCount_logo">
+      <img src="https://cdn-icons-png.flaticon.com/256/1483/1483234.png" alt="Logo 2">
+    </div>
+    <div class="HomePageCount_counter">12 + </div>
+    <div class="HomePageCount_heading">Locations </div>
+  </div>
+  <!-- Card 3 -->
+  <div class="HomePageCount_card" data-count="80">
+    <div class="HomePageCount_logo">
+      <img src="https://cdn-icons-png.flaticon.com/256/2640/2640818.png" alt="Logo 3">
+    </div>
+    <div class="HomePageCount_counter">80 +</div>
+    <div class="HomePageCount_heading">Human Capital </div>
+  </div>
+  <!-- Card 4 -->
+  <div class="HomePageCount_card" data-count="120">
+    <div class="HomePageCount_logo">
+      <img src="https://cdn-icons-png.flaticon.com/256/11808/11808912.png" alt="Logo 4">
+    </div>
+    <div class="HomePageCount_counter">120 +</div>
+    <div class="HomePageCount_heading">Country Access</div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+      // Function to animate the counter
+      function animateCounter(card, targetCount) {
+          const counterElement = card.querySelector('.HomePageCount_counter');
+          let currentCount = 0;
+
+          // Interval to animate the counter
+          const interval = setInterval(function () {
+              if (currentCount < targetCount) {
+                  currentCount++;
+                  counterElement.textContent = currentCount + " +";
+              } else {
+                  clearInterval(interval); // Stop when we reach the target count
+              }
+          }, 10); // Update the counter every 10ms (adjust for speed)
+      }
+
+      // Set the default counter values when the page is loaded
+      const cards = document.querySelectorAll('.HomePageCount_card');
+      cards.forEach(function (card) {
+          const targetCount = parseInt(card.getAttribute('data-count'));
+          animateCounter(card, targetCount); // Animate the counter on page load
+      });
+  });
+</script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+<meta charset="UTF-8" />
+
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+
+
+<link rel='stylesheet' id='bridge-style-handle-google-fonts-css'
+    href='https://fonts.googleapis.com/css?family=Raleway%3A100%2C200%2C300%2C400%2C500%2C600%2C700%2C800%2C900%2C100italic%2C300italic%2C400italic%2C700italic%7CEB+Garamond%3A100%2C200%2C300%2C400%2C500%2C600%2C700%2C800%2C900%2C100italic%2C300italic%2C400italic%2C700italic%7CAvenir+Next+Regular%3A100%2C200%2C300%2C400%2C500%2C600%2C700%2C800%2C900%2C100italic%2C300italic%2C400italic%2C700italic%7COpen+Sans%3A100%2C200%2C300%2C400%2C500%2C600%2C700%2C800%2C900%2C100italic%2C300italic%2C400italic%2C700italic%7CFira+Sans%3A100%2C200%2C300%2C400%2C500%2C600%2C700%2C800%2C900%2C100italic%2C300italic%2C400italic%2C700italic&#038;subset=latin%2Clatin-ext&#038;ver=1.0.0'
+    type='text/css' media='all' />
+<link rel='stylesheet' id='bridge-core-dashboard-style-css'
+    href='https://www.cnkindia.com/wp-content/plugins/bridge-core/modules/core-dashboard/assets/css/core-dashboard.min.css?ver=6.3.5'
+    type='text/css' media='all' />
+<link rel='stylesheet' id='bridge-childstyle-css'
+    href='https://www.cnkindia.com/wp-content/themes/bridge-child/style.css?ver=6.3.5' type='text/css'
+    media='all' />
+<link rel='stylesheet' id='elementor-icons-css'
+    href='https://www.cnkindia.com/wp-content/plugins/elementor/assets/lib/eicons/css/elementor-icons.min.css?ver=5.32.0'
+    type='text/css' media='all' />
+<link rel='stylesheet' id='elementor-frontend-css'
+    href='https://www.cnkindia.com/wp-content/plugins/elementor/assets/css/frontend.min.css?ver=3.25.7'
+    type='text/css' media='all' />
+<link rel='stylesheet' id='swiper-css'
+    href='https://www.cnkindia.com/wp-content/plugins/elementor/assets/lib/swiper/css/swiper.min.css?ver=5.3.6'
+    type='text/css' media='all' />
+<link rel='stylesheet' id='e-swiper-css'
+    href='https://www.cnkindia.com/wp-content/plugins/elementor/assets/css/conditionals/e-swiper.min.css?ver=3.25.7'
+    type='text/css' media='all' />
+<link rel='stylesheet' id='elementor-post-441-css'
+    href='https://www.cnkindia.com/wp-content/uploads/elementor/css/post-441.css?ver=1731997310' type='text/css'
+    media='all' />
+<link rel='stylesheet' id='font_awesome_5-css'
+    href='https://www.cnkindia.com/wp-content/plugins/ultimate-addons-for-elementor/classes/../../elementor/assets/lib/font-awesome/css/fontawesome.min.css?ver=6.3.5'
+    type='text/css' media='all' />
+<link rel='stylesheet' id='font_awesome_solid-css'
+    href='https://www.cnkindia.com/wp-content/plugins/ultimate-addons-for-elementor/classes/../../elementor/assets/lib/font-awesome/css/solid.min.css?ver=6.3.5'
+    type='text/css' media='all' />
+<link rel='stylesheet' id='font_awesome_regular-css'
+    href='https://www.cnkindia.com/wp-content/plugins/ultimate-addons-for-elementor/classes/../../elementor/assets/lib/font-awesome/css/regular.min.css?ver=6.3.5'
+    type='text/css' media='all' />
+<link rel='stylesheet' id='font_awesome_brand-css'
+    href='https://www.cnkindia.com/wp-content/plugins/ultimate-addons-for-elementor/classes/../../elementor/assets/lib/font-awesome/css/brands.min.css?ver=6.3.5'
+    type='text/css' media='all' />
+<link rel='stylesheet' id='custom-style-css'
+    href='https://www.cnkindia.com/wp-content/plugins/ultimate-addons-for-elementor/classes/../css/style.css?ver=6.3.5'
+    type='text/css' media='all' />
+<link rel='stylesheet' id='elementor-post-9-css'
+    href='https://www.cnkindia.com/wp-content/uploads/elementor/css/post-9.css?ver=1731997312' type='text/css'
+    media='all' />
+<link rel='stylesheet' id='eael-general-css'
+    href='https://www.cnkindia.com/wp-content/plugins/essential-addons-for-elementor-lite/assets/front-end/css/view/general.min.css?ver=5.9.24'
+    type='text/css' media='all' />
+<link rel='stylesheet' id='google-fonts-1-css'
+    href='https://fonts.googleapis.com/css?family=EB+Garamond%3A100%2C100italic%2C200%2C200italic%2C300%2C300italic%2C400%2C400italic%2C500%2C500italic%2C600%2C600italic%2C700%2C700italic%2C800%2C800italic%2C900%2C900italic&#038;display=auto&#038;ver=6.3.5'
+    type='text/css' media='all' />
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+<script type='text/javascript' src='https://www.cnkindia.com/wp-includes/js/jquery/jquery.min.js?ver=3.7.0'
+    id='jquery-core-js'></script>
+<script type='text/javascript' src='https://www.cnkindia.com/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1'
+    id='jquery-migrate-js'></script>
+<script type='text/javascript' src='https://www.cnkindia.com/wp-content/themes/bridge-child/custom.js'
+    id='child-script-js'></script>
+<link rel="https://api.w.org/" href="https://www.cnkindia.com/wp-json/" />
+<link rel="alternate" type="application/json" href="https://www.cnkindia.com/wp-json/wp/v2/pages/9" />
+<link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://www.cnkindia.com/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 6.3.5" />
+<link rel="canonical" href="https://www.cnkindia.com/" />
+<link rel='shortlink' href='https://www.cnkindia.com/' />
+<link rel="alternate" type="application/json+oembed"
+    href="https://www.cnkindia.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.cnkindia.com%2F" />
+<link rel="alternate" type="text/xml+oembed"
+    href="https://www.cnkindia.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.cnkindia.com%2F&#038;format=xml" />
+<style type='text/css'>
+    .ae_data .elementor-editor-element-setting {
+        display: none !important;
+    }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href='https://fonts.googleapis.com/css2?display=swap&family=EB+Garamond' rel='stylesheet'>
+<meta name="generator"
+    content="Elementor 3.25.7; features: e_optimized_control_loading; settings: css_print_method-external, google_font-enabled, font_display-auto">
+
+<style type="text/css" id="wp-custom-css">
+   
+
+    
+
+
+
+    .is-boxes .elementor-image-box-wrapper {
+        background-color: #f3f3f3;
+        position: relative;
+        min-height: 21vw;
+    }
+
+    .is-boxes .elementor-image-box-wrapper:before {
+        content: '';
+      
+        background-size: contain;
+        background-repeat: no-repeat;
+        display: inline-block;
+        position: absolute;
+        top: -28%;
+        left: -12.5%;
+        width: 28%;
+        height: 46%;
+    }
+
+    .is-boxes .elementor-image-box-img {
+        border-top: 1vw solid #fff;
+        border-right: 1vw solid #fff;
+        border-bottom: 0.5vw solid #fff;
+        background-color: #fff;
+    }
+
+    .is-boxes .elementor-image-box-title {
+        margin-top: 9%;
+        margin-left: 10%;
+        display: inline-block;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #f7a901;
+    }
+
+    .is-boxes .elementor-image-box-description {
+        margin: 14% 4% 4% -18%;
+    }
+
+    .vertical-timeline .cd-timeline-content {
+        box-shadow: none;
+        border: 0;
+        text-align: right;
+        background: transparent;
+    }
+
+    .vertical-timeline .cd-timeline-content h2,
+    .vertical-timeline .cd-timeline-content-area {
+        padding-right: 0 !important;
+    }
+
+    .address-wrapper .map .elementor-image-box-content .elementor-image-box-title {
+        background-color: #f7a901;
+        display: inline-block;
+        position: absolute;
+        bottom: 18%;
+        right: 0;
+        padding: 2% 3%;
+    }
+
+    .address-wrapper .vm {
+        background-color: #f7a901;
+        display: inline-block;
+        color: #fff;
+        padding: 2% 3%;
+        margin-top: 3%;
+        line-height: 1;
+    }
+
+    .pa-wrapper .elementor-accordion .elementor-accordion-item:nth-child(odd) {
+        background-color: #667dac;
+        border: 0;
+    }
+
+    .pa-wrapper .elementor-accordion .elementor-accordion-item:nth-child(even) {
+        background-color: #879dc9;
+        border: 0;
+    }
+
+    .pa-wrapper .pa-table ul>li {
+        list-style-type: none;
+        margin: 1% 0;
+        padding-bottom: 1%;
+        border-bottom: 1px solid #f7a901;
+    }
+
+    .pa-wrapper .pa-table ul>li:last-child {
+        border-bottom: 0;
+    }
+
+    .pa-wrapper .elementor-accordion .elementor-tab-content {
+        padding: 0;
+    }
+
+    .pa-wrapper .elementor-accordion .elementor-tab-content ul>li {
+        padding: 15px 20px;
+        margin: 0;
+        list-style-type: none;
+    }
+
+    .pa-wrapper .elementor-accordion .elementor-tab-content {
+        border: 0;
+    }
+
+    .pa-wrapper .elementor-accordion .elementor-tab-content ul>li.active {
+        background-color: #56698f;
+        color: #fff;
+    }
+
+    .pa-wrapper .elementor-accordion .elementor-tab-content ul>li.active a {
+        color: #fff;
+    }
+
+    .vnm .vision .elementor-image-box-content {
+        margin-top: 8%;
+    }
+
+    .header_bottom_widget.widget_search {
+        position: absolute;
+        width: 237px;
+        top: 104px;
+        right: 0;
+        padding: 20%;
+        background: rgb(86 105 143 / 80%);
+        display: none;
+    }
+
+    .header_bottom_widget.widget_search #s {
+        background: transparent;
+        padding: 12px;
+        color: #fff;
+        border: 1px solid #fff;
+        border-right: 0;
+    }
+
+    .header_bottom_widget.widget_search #searchsubmit {
+        font-family: FontAwesome !important;
+        background: transparent;
+        border: 1px solid #fff;
+        border-left: 0;
+        color: #fff;
+        padding: 13px;
+        position: relative;
+        left: -4px;
+    }
+
+    .header_bottom_widget.widget_search #s::placeholder {
+        color: #fff;
+    }
+
+    .header_bottom_widget.widget_search #s:focus,
+    .header_bottom_widget.widget_search #searchsubmit:focus {
+        outline: 0;
+    }
+
+    .page_header.scrolled .header_bottom_widget.widget_search {
+        top: 57px;
+    }
+
+    .header_bottom_right_widget_holder .fa-search.open:before {
+        content: "\f00d";
+    }
+
+    .cd-timeline-content .timeline-arrow {
+        border: 0;
+    }
+
+    .single-post .container_inner {
+        width: 84%;
+    }
+
+    .single-post .post .date {
+        font-size: 1vw;
+        color: #56698f;
+        display: block;
+    }
+
+  
+   
+
+ 
+</style>
+
+</head>
+
+<body>
+
+
+<div class="wrapper">
+    <div class="wrapper_inner">
+        <div class="content content_top_margin">
+            <div class="content_inner  ">
+                <div data-elementor-type="wp-page" data-elementor-id="9" class="elementor elementor-9">
+                   
+                    <section  style="background: white;     padding: 12% 0% 2% 0%;"
+                        class="elementor-section elementor-top-section elementor-element elementor-element-a0943ab elementor-section-full_width vnm elementor-section-height-default elementor-section-height-default parallax_section_no qode_elementor_container_no"
+                        data-id="a0943ab" data-element_type="section"
+                        data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+                        <div class="elementor-container elementor-column-gap-default" style="margin-top: -130px;">
+                            <div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-397c7ed"
+                                data-id="397c7ed" data-element_type="column">
+                                <div class="elementor-widget-wrap elementor-element-populated">
+                                    <div class="elementor-element elementor-element-8747ae2 elementor-position-left vision animated-slow elementor-vertical-align-top elementor-invisible elementor-widget elementor-widget-image-box"
+                                        data-id="8747ae2" data-element_type="widget"
+                                        data-settings="{&quot;_animation&quot;:&quot;fadeInLeft&quot;}"
+                                        data-widget_type="image-box.default">
+                                        <div class="elementor-widget-container" style="">
+                                            <div class="elementor-image-box-wrapper">
+                                                <figure class="elementor-image-box-img"><img fetchpriority="high"
+                                                        decoding="async" width="130" height="279"
+                                                        src="https://www.cnkindia.com/wp-content/uploads/2021/01/vision.png"
+                                                        class="attachment-full size-full wp-image-3454" alt="" />
+                                                </figure>
+                                                <div class="elementor-image-box-content" style="    margin-left: -56px;margin-top: -46px;">
+                                                    <h3 class="elementor-image-box-title">Vision</h3>
+                                                    <p class="elementor-image-box-description">At GK Choksi, our 
+                                                      Vision is to become a trusted partner for businesses,
+                                                       offering innovative financial solutions that support long-term success. We strive to create lasting relationships by 
+                                                       understanding each client’s unique needs and providing tailored
+                                                       efficient financial services. With a commitment to integrity and excellence.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-2798c2e"
+                                data-id="2798c2e" data-element_type="column">
+                                <div class="elementor-widget-wrap elementor-element-populated">
+                                    <div class="elementor-element elementor-element-86fd365 elementor-position-left vision animated-slow elementor-vertical-align-top elementor-invisible elementor-widget elementor-widget-image-box"
+                                        data-id="86fd365" data-element_type="widget"
+                                        data-settings="{&quot;_animation&quot;:&quot;fadeInRight&quot;}"
+                                        data-widget_type="image-box.default">
+                                        <div class="elementor-widget-container" style="padding: 17% 27% 15% 0%;">
+                                            <div class="elementor-image-box-wrapper">
+                                                <figure class="elementor-image-box-img"><img decoding="async"
+                                                        width="139" height="279"
+                                                        src="https://www.cnkindia.com/wp-content/uploads/2021/01/mission.png"
+                                                        class="attachment-full size-full wp-image-3457" alt="" />
+                                                </figure>
+                                                <div class="elementor-image-box-content"  style="    margin-left: -56px;margin-top: -46px;">
+                                                    <h3 class="elementor-image-box-title">Our Mission</h3>
+                                                    <p class="elementor-image-box-description">At GK Choksi, our mission is to provide expert financial
+                                                      services that empower businesses to make informed decisions. We aim to offer transparent, timely, 
+                                                      and accurate advice in tax planning, compliance, and strategic financial management. Our goal is to help clients 
+                                                     navigate the complexities of finance while achieving sustainable growth and financial security.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<script type='text/javascript'>
+    const lazyloadRunObserver = () => {
+        const lazyloadBackgrounds = document.querySelectorAll(`.e-con.e-parent:not(.e-lazyloaded)`);
+        const lazyloadBackgroundObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    let lazyloadBackground = entry.target;
+                    if (lazyloadBackground) {
+                        lazyloadBackground.classList.add('e-lazyloaded');
+                    }
+                    lazyloadBackgroundObserver.unobserve(entry.target);
+                }
+            });
+        }, { rootMargin: '200px 0px 200px 0px' });
+        lazyloadBackgrounds.forEach((lazyloadBackground) => {
+            lazyloadBackgroundObserver.observe(lazyloadBackground);
+        });
+    };
+    const events = [
+        'DOMContentLoaded',
+        'elementor/lazyload/observe',
+    ];
+    events.forEach((event) => {
+        document.addEventListener(event, lazyloadRunObserver);
+    });
+</script>
+<link rel='stylesheet' id='widget-counter-css'
+    href='https://www.cnkindia.com/wp-content/plugins/elementor/assets/css/widget-counter.min.css?ver=3.25.7'
+    type='text/css' media='all' />
+<link rel='stylesheet' id='e-animation-fadeInLeft-css'
+    href='https://www.cnkindia.com/wp-content/plugins/elementor/assets/lib/animations/styles/fadeInLeft.min.css?ver=3.25.7'
+    type='text/css' media='all' />
+<link rel='stylesheet' id='widget-image-box-css'
+    href='https://www.cnkindia.com/wp-content/plugins/elementor/assets/css/widget-image-box.min.css?ver=3.25.7'
+    type='text/css' media='all' />
+<link rel='stylesheet' id='e-animation-fadeInRight-css'
+    href='https://www.cnkindia.com/wp-content/plugins/elementor/assets/lib/animations/styles/fadeInRight.min.css?ver=3.25.7'
+    type='text/css' media='all' />
+<link rel='stylesheet' id='mailpoet_public-css'
+    href='https://www.cnkindia.com/wp-content/plugins/mailpoet/assets/dist/css/mailpoet-public.6d11f60f.css?ver=6.3.5'
+    type='text/css' media='all' />
+<link rel='stylesheet' id='mailpoet_custom_fonts_0-css'
+    href='https://fonts.googleapis.com/css?family=Abril+FatFace%3A400%2C400i%2C700%2C700i%7CAlegreya%3A400%2C400i%2C700%2C700i%7CAlegreya+Sans%3A400%2C400i%2C700%2C700i%7CAmatic+SC%3A400%2C400i%2C700%2C700i%7CAnonymous+Pro%3A400%2C400i%2C700%2C700i%7CArchitects+Daughter%3A400%2C400i%2C700%2C700i%7CArchivo%3A400%2C400i%2C700%2C700i%7CArchivo+Narrow%3A400%2C400i%2C700%2C700i%7CAsap%3A400%2C400i%2C700%2C700i%7CBarlow%3A400%2C400i%2C700%2C700i%7CBioRhyme%3A400%2C400i%2C700%2C700i%7CBonbon%3A400%2C400i%2C700%2C700i%7CCabin%3A400%2C400i%2C700%2C700i%7CCairo%3A400%2C400i%2C700%2C700i%7CCardo%3A400%2C400i%2C700%2C700i%7CChivo%3A400%2C400i%2C700%2C700i%7CConcert+One%3A400%2C400i%2C700%2C700i%7CCormorant%3A400%2C400i%2C700%2C700i%7CCrimson+Text%3A400%2C400i%2C700%2C700i%7CEczar%3A400%2C400i%2C700%2C700i%7CExo+2%3A400%2C400i%2C700%2C700i%7CFira+Sans%3A400%2C400i%2C700%2C700i%7CFjalla+One%3A400%2C400i%2C700%2C700i%7CFrank+Ruhl+Libre%3A400%2C400i%2C700%2C700i%7CGreat+Vibes%3A400%2C400i%2C700%2C700i&#038;ver=6.3.5'
+    type='text/css' media='all' />
+<link rel='stylesheet' id='mailpoet_custom_fonts_1-css'
+    href='https://fonts.googleapis.com/css?family=Heebo%3A400%2C400i%2C700%2C700i%7CIBM+Plex%3A400%2C400i%2C700%2C700i%7CInconsolata%3A400%2C400i%2C700%2C700i%7CIndie+Flower%3A400%2C400i%2C700%2C700i%7CInknut+Antiqua%3A400%2C400i%2C700%2C700i%7CInter%3A400%2C400i%2C700%2C700i%7CKarla%3A400%2C400i%2C700%2C700i%7CLibre+Baskerville%3A400%2C400i%2C700%2C700i%7CLibre+Franklin%3A400%2C400i%2C700%2C700i%7CMontserrat%3A400%2C400i%2C700%2C700i%7CNeuton%3A400%2C400i%2C700%2C700i%7CNotable%3A400%2C400i%2C700%2C700i%7CNothing+You+Could+Do%3A400%2C400i%2C700%2C700i%7CNoto+Sans%3A400%2C400i%2C700%2C700i%7CNunito%3A400%2C400i%2C700%2C700i%7COld+Standard+TT%3A400%2C400i%2C700%2C700i%7COxygen%3A400%2C400i%2C700%2C700i%7CPacifico%3A400%2C400i%2C700%2C700i%7CPoppins%3A400%2C400i%2C700%2C700i%7CProza+Libre%3A400%2C400i%2C700%2C700i%7CPT+Sans%3A400%2C400i%2C700%2C700i%7CPT+Serif%3A400%2C400i%2C700%2C700i%7CRakkas%3A400%2C400i%2C700%2C700i%7CReenie+Beanie%3A400%2C400i%2C700%2C700i%7CRoboto+Slab%3A400%2C400i%2C700%2C700i&#038;ver=6.3.5'
+    type='text/css' media='all' />
+<link rel='stylesheet' id='mailpoet_custom_fonts_2-css'
+    href='https://fonts.googleapis.com/css?family=Ropa+Sans%3A400%2C400i%2C700%2C700i%7CRubik%3A400%2C400i%2C700%2C700i%7CShadows+Into+Light%3A400%2C400i%2C700%2C700i%7CSpace+Mono%3A400%2C400i%2C700%2C700i%7CSpectral%3A400%2C400i%2C700%2C700i%7CSue+Ellen+Francisco%3A400%2C400i%2C700%2C700i%7CTitillium+Web%3A400%2C400i%2C700%2C700i%7CUbuntu%3A400%2C400i%2C700%2C700i%7CVarela%3A400%2C400i%2C700%2C700i%7CVollkorn%3A400%2C400i%2C700%2C700i%7CWork+Sans%3A400%2C400i%2C700%2C700i%7CYatra+One%3A400%2C400i%2C700%2C700i&#038;ver=6.3.5'
+    type='text/css' media='all' />
+<script type='text/javascript' src='https://www.cnkindia.com/wp-includes/js/jquery/ui/core.min.js?ver=1.13.2'
+    id='jquery-ui-core-js'></script>
+<script type='text/javascript' src='https://www.cnkindia.com/wp-includes/js/jquery/ui/accordion.min.js?ver=1.13.2'
+    id='jquery-ui-accordion-js'></script>
+<script type='text/javascript' src='https://www.cnkindia.com/wp-includes/js/jquery/ui/tabs.min.js?ver=1.13.2'
+    id='jquery-ui-tabs-js'></script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/themes/bridge/js/plugins/doubletaptogo.js?ver=6.3.5'
+    id='doubleTapToGo-js'></script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/themes/bridge/js/plugins/modernizr.min.js?ver=6.3.5'
+    id='modernizr-js'></script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/themes/bridge/js/plugins/jquery.appear.js?ver=6.3.5'
+    id='appear-js'></script>
+<script type='text/javascript' src='https://www.cnkindia.com/wp-includes/js/hoverIntent.min.js?ver=1.10.2'
+    id='hoverIntent-js'></script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/themes/bridge/js/plugins/counter.js?ver=6.3.5'
+    id='counter-js'></script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/themes/bridge/js/plugins/easypiechart.js?ver=6.3.5'
+    id='easyPieChart-js'></script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/themes/bridge/js/plugins/mixitup.js?ver=6.3.5'
+    id='mixItUp-js'></script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/themes/bridge/js/plugins/jquery.prettyPhoto.js?ver=6.3.5'
+    id='prettyphoto-js'></script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/themes/bridge/js/plugins/jquery.fitvids.js?ver=6.3.5'
+    id='fitvids-js'></script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/themes/bridge/js/plugins/jquery.flexslider-min.js?ver=6.3.5'
+    id='flexslider-js'></script>
+<script id="mediaelement-core-js-before" type="text/javascript">
+    var mejsL10n = { "language": "en", "strings": { "mejs.download-file": "Download File", "mejs.install-flash": "You are using a browser that does not have Flash player enabled or installed. Please turn on your Flash player plugin or download the latest version from https:\/\/get.adobe.com\/flashplayer\/", "mejs.fullscreen": "Fullscreen", "mejs.play": "Play", "mejs.pause": "Pause", "mejs.time-slider": "Time Slider", "mejs.time-help-text": "Use Left\/Right Arrow keys to advance one second, Up\/Down arrows to advance ten seconds.", "mejs.live-broadcast": "Live Broadcast", "mejs.volume-help-text": "Use Up\/Down Arrow keys to increase or decrease volume.", "mejs.unmute": "Unmute", "mejs.mute": "Mute", "mejs.volume-slider": "Volume Slider", "mejs.video-player": "Video Player", "mejs.audio-player": "Audio Player", "mejs.captions-subtitles": "Captions\/Subtitles", "mejs.captions-chapters": "Chapters", "mejs.none": "None", "mejs.afrikaans": "Afrikaans", "mejs.albanian": "Albanian", "mejs.arabic": "Arabic", "mejs.belarusian": "Belarusian", "mejs.bulgarian": "Bulgarian", "mejs.catalan": "Catalan", "mejs.chinese": "Chinese", "mejs.chinese-simplified": "Chinese (Simplified)", "mejs.chinese-traditional": "Chinese (Traditional)", "mejs.croatian": "Croatian", "mejs.czech": "Czech", "mejs.danish": "Danish", "mejs.dutch": "Dutch", "mejs.english": "English", "mejs.estonian": "Estonian", "mejs.filipino": "Filipino", "mejs.finnish": "Finnish", "mejs.french": "French", "mejs.galician": "Galician", "mejs.german": "German", "mejs.greek": "Greek", "mejs.haitian-creole": "Haitian Creole", "mejs.hebrew": "Hebrew", "mejs.hindi": "Hindi", "mejs.hungarian": "Hungarian", "mejs.icelandic": "Icelandic", "mejs.indonesian": "Indonesian", "mejs.irish": "Irish", "mejs.italian": "Italian", "mejs.japanese": "Japanese", "mejs.korean": "Korean", "mejs.latvian": "Latvian", "mejs.lithuanian": "Lithuanian", "mejs.macedonian": "Macedonian", "mejs.malay": "Malay", "mejs.maltese": "Maltese", "mejs.norwegian": "Norwegian", "mejs.persian": "Persian", "mejs.polish": "Polish", "mejs.portuguese": "Portuguese", "mejs.romanian": "Romanian", "mejs.russian": "Russian", "mejs.serbian": "Serbian", "mejs.slovak": "Slovak", "mejs.slovenian": "Slovenian", "mejs.spanish": "Spanish", "mejs.swahili": "Swahili", "mejs.swedish": "Swedish", "mejs.tagalog": "Tagalog", "mejs.thai": "Thai", "mejs.turkish": "Turkish", "mejs.ukrainian": "Ukrainian", "mejs.vietnamese": "Vietnamese", "mejs.welsh": "Welsh", "mejs.yiddish": "Yiddish" } };
+</script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-includes/js/mediaelement/mediaelement-and-player.min.js?ver=4.2.17'
+    id='mediaelement-core-js'></script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-includes/js/mediaelement/mediaelement-migrate.min.js?ver=6.3.5'
+    id='mediaelement-migrate-js'></script>
+<script type='text/javascript' id='mediaelement-js-extra'>
+    /* <![CDATA[ */
+    var _wpmejsSettings = { "pluginPath": "\/wp-includes\/js\/mediaelement\/", "classPrefix": "mejs-", "stretching": "responsive", "audioShortcodeLibrary": "mediaelement", "videoShortcodeLibrary": "mediaelement" };
+    /* ]]> */
+</script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-includes/js/mediaelement/wp-mediaelement.min.js?ver=6.3.5'
+    id='wp-mediaelement-js'></script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/themes/bridge/js/plugins/infinitescroll.min.js?ver=6.3.5'
+    id='infiniteScroll-js'></script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/themes/bridge/js/plugins/jquery.waitforimages.js?ver=6.3.5'
+    id='waitforimages-js'></script>
+<script type='text/javascript' src='https://www.cnkindia.com/wp-includes/js/jquery/jquery.form.min.js?ver=4.3.0'
+    id='jquery-form-js'></script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/themes/bridge/js/plugins/waypoints.min.js?ver=6.3.5'
+    id='waypoints-js'></script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/themes/bridge/js/plugins/jplayer.min.js?ver=6.3.5'
+    id='jplayer-js'></script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/themes/bridge/js/plugins/bootstrap.carousel.js?ver=6.3.5'
+    id='bootstrapCarousel-js'></script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/themes/bridge/js/plugins/skrollr.js?ver=6.3.5'
+    id='skrollr-js'></script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/themes/bridge/js/plugins/Chart.min.js?ver=6.3.5'
+    id='charts-js'></script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/themes/bridge/js/plugins/jquery.easing.1.3.js?ver=6.3.5'
+    id='easing-js'></script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/themes/bridge/js/plugins/abstractBaseClass.js?ver=6.3.5'
+    id='abstractBaseClass-js'></script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/themes/bridge/js/plugins/jquery.countdown.js?ver=6.3.5'
+    id='countdown-js'></script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/themes/bridge/js/plugins/jquery.multiscroll.min.js?ver=6.3.5'
+    id='multiscroll-js'></script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/themes/bridge/js/plugins/jquery.justifiedGallery.min.js?ver=6.3.5'
+    id='justifiedGallery-js'></script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/themes/bridge/js/plugins/bigtext.js?ver=6.3.5'
+    id='bigtext-js'></script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/themes/bridge/js/plugins/jquery.sticky-kit.min.js?ver=6.3.5'
+    id='stickyKit-js'></script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/themes/bridge/js/plugins/owl.carousel.min.js?ver=6.3.5'
+    id='owlCarousel-js'></script>
+<script type='text/javascript' src='https://www.cnkindia.com/wp-content/themes/bridge/js/plugins/typed.js?ver=6.3.5'
+    id='typed-js'></script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/themes/bridge/js/plugins/jquery.carouFredSel-6.2.1.min.js?ver=6.3.5'
+    id='carouFredSel-js'></script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/themes/bridge/js/plugins/lemmon-slider.min.js?ver=6.3.5'
+    id='lemmonSlider-js'></script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/themes/bridge/js/plugins/jquery.fullPage.min.js?ver=6.3.5'
+    id='one_page_scroll-js'></script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/themes/bridge/js/plugins/jquery.mousewheel.min.js?ver=6.3.5'
+    id='mousewheel-js'></script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/themes/bridge/js/plugins/jquery.touchSwipe.min.js?ver=6.3.5'
+    id='touchSwipe-js'></script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/themes/bridge/js/plugins/jquery.isotope.min.js?ver=6.3.5'
+    id='isotope-js'></script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/themes/bridge/js/plugins/packery-mode.pkgd.min.js?ver=6.3.5'
+    id='packery-js'></script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/themes/bridge/js/plugins/jquery.stretch.js?ver=6.3.5'
+    id='stretch-js'></script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/themes/bridge/js/plugins/imagesloaded.js?ver=6.3.5'
+    id='imagesLoaded-js'></script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/themes/bridge/js/plugins/rangeslider.min.js?ver=6.3.5'
+    id='rangeSlider-js'></script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/themes/bridge/js/plugins/jquery.event.move.js?ver=6.3.5'
+    id='eventMove-js'></script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/themes/bridge/js/plugins/jquery.twentytwenty.js?ver=6.3.5'
+    id='twentytwenty-js'></script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/themes/bridge/js/plugins/swiper.min.js?ver=6.3.5'
+    id='swiper-js'></script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/themes/bridge/js/default_dynamic.js?ver=1696783058'
+    id='bridge-default-dynamic-js'></script>
+<script type='text/javascript' id='bridge-default-js-extra'>
+    /* <![CDATA[ */
+    var QodeAdminAjax = { "ajaxurl": "https:\/\/www.cnkindia.com\/wp-admin\/admin-ajax.php" };
+    var qodeGlobalVars = { "vars": { "qodeAddingToCartLabel": "Adding to Cart...", "page_scroll_amount_for_sticky": "" } };
+    /* ]]> */
+</script>
+<script type='text/javascript' src='https://www.cnkindia.com/wp-content/themes/bridge/js/default.min.js?ver=6.3.5'
+    id='bridge-default-js'></script>
+<script type='text/javascript' src='https://www.cnkindia.com/wp-includes/js/comment-reply.min.js?ver=6.3.5'
+    id='comment-reply-js'></script>
+<script type='text/javascript' id='qode-like-js-extra'>
+    /* <![CDATA[ */
+    var qodeLike = { "ajaxurl": "https:\/\/www.cnkindia.com\/wp-admin\/admin-ajax.php" };
+    /* ]]> */
+</script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/themes/bridge/js/plugins/qode-like.min.js?ver=6.3.5'
+    id='qode-like-js'></script>
+<script type='text/javascript' id='eael-general-js-extra'>
+    /* <![CDATA[ */
+    var localize = { "ajaxurl": "https:\/\/www.cnkindia.com\/wp-admin\/admin-ajax.php", "nonce": "16b7a15f82", "i18n": { "added": "Added ", "compare": "Compare", "loading": "Loading..." }, "eael_translate_text": { "required_text": "is a required field", "invalid_text": "Invalid", "billing_text": "Billing", "shipping_text": "Shipping", "fg_mfp_counter_text": "of" }, "page_permalink": "https:\/\/www.cnkindia.com\/", "cart_redirectition": "", "cart_page_url": "", "el_breakpoints": { "mobile": { "label": "Mobile Portrait", "value": 767, "default_value": 767, "direction": "max", "is_enabled": true }, "mobile_extra": { "label": "Mobile Landscape", "value": 880, "default_value": 880, "direction": "max", "is_enabled": false }, "tablet": { "label": "Tablet Portrait", "value": 1024, "default_value": 1024, "direction": "max", "is_enabled": true }, "tablet_extra": { "label": "Tablet Landscape", "value": 1200, "default_value": 1200, "direction": "max", "is_enabled": false }, "laptop": { "label": "Laptop", "value": 1366, "default_value": 1366, "direction": "max", "is_enabled": false }, "widescreen": { "label": "Widescreen", "value": 2400, "default_value": 2400, "direction": "min", "is_enabled": false } } };
+    /* ]]> */
+</script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/plugins/essential-addons-for-elementor-lite/assets/front-end/js/view/general.min.js?ver=5.9.24'
+    id='eael-general-js'></script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/plugins/elementor/assets/lib/jquery-numerator/jquery-numerator.min.js?ver=0.2.1'
+    id='jquery-numerator-js'></script>
+<script type='text/javascript' id='mailpoet_public-js-extra'>
+    /* <![CDATA[ */
+    var MailPoetForm = { "ajax_url": "https:\/\/www.cnkindia.com\/wp-admin\/admin-ajax.php", "is_rtl": "", "ajax_common_error_message": "An error has happened while performing a request, please try again later." };
+    /* ]]> */
+</script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/plugins/mailpoet/assets/dist/js/public.js?ver=4.42.0'
+    id='mailpoet_public-js' defer data-wp-strategy='defer'></script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/plugins/elementor/assets/js/webpack.runtime.min.js?ver=3.25.7'
+    id='elementor-webpack-runtime-js'></script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/plugins/elementor/assets/js/frontend-modules.min.js?ver=3.25.7'
+    id='elementor-frontend-modules-js'></script>
+<script id="elementor-frontend-js-before" type="text/javascript">
+    var elementorFrontendConfig = {
+        "environmentMode": { "edit": false, "wpPreview": false, "isScriptDebug": false }, "i18n": { "shareOnFacebook": "Share on Facebook", "shareOnTwitter": "Share on Twitter", "pinIt": "Pin it", "download": "Download", "downloadImage": "Download image", "fullscreen": "Fullscreen", "zoom": "Zoom", "share": "Share", "playVideo": "Play Video", "previous": "Previous", "next": "Next", "close": "Close", "a11yCarouselWrapperAriaLabel": "Carousel | Horizontal scrolling: Arrow Left & Right", "a11yCarouselPrevSlideMessage": "Previous slide", "a11yCarouselNextSlideMessage": "Next slide", "a11yCarouselFirstSlideMessage": "This is the first slide", "a11yCarouselLastSlideMessage": "This is the last slide", "a11yCarouselPaginationBulletMessage": "Go to slide" }, "is_rtl": false, "breakpoints": { "xs": 0, "sm": 480, "md": 768, "lg": 1025, "xl": 1440, "xxl": 1600 }, "responsive": {
+            "breakpoints": { "mobile": { "label": "Mobile Portrait", "value": 767, "default_value": 767, "direction": "max", "is_enabled": true }, "mobile_extra": { "label": "Mobile Landscape", "value": 880, "default_value": 880, "direction": "max", "is_enabled": false }, "tablet": { "label": "Tablet Portrait", "value": 1024, "default_value": 1024, "direction": "max", "is_enabled": true }, "tablet_extra": { "label": "Tablet Landscape", "value": 1200, "default_value": 1200, "direction": "max", "is_enabled": false }, "laptop": { "label": "Laptop", "value": 1366, "default_value": 1366, "direction": "max", "is_enabled": false }, "widescreen": { "label": "Widescreen", "value": 2400, "default_value": 2400, "direction": "min", "is_enabled": false } },
+            "hasCustomBreakpoints": false
+        }, "version": "3.25.7", "is_static": false, "experimentalFeatures": { "e_nested_atomic_repeaters": true, "e_optimized_control_loading": true, "e_onboarding": true, "e_css_smooth_scroll": true, "home_screen": true, "link-in-bio": true, "floating-buttons": true }, "urls": { "assets": "https:\/\/www.cnkindia.com\/wp-content\/plugins\/elementor\/assets\/", "ajaxurl": "https:\/\/www.cnkindia.com\/wp-admin\/admin-ajax.php", "uploadUrl": "https:\/\/www.cnkindia.com\/wp-content\/uploads" }, "nonces": { "floatingButtonsClickTracking": "9b946a3d9c" }, "swiperClass": "swiper-container", "settings": { "page": [], "editorPreferences": [] }, "kit": { "active_breakpoints": ["viewport_mobile", "viewport_tablet"], "global_image_lightbox": "yes", "lightbox_enable_counter": "yes", "lightbox_enable_fullscreen": "yes", "lightbox_enable_zoom": "yes", "lightbox_enable_share": "yes", "lightbox_title_src": "title", "lightbox_description_src": "description" }, "post": { "id": 9, "title": "CNK%20%7C%20Professional%20Services", "excerpt": "", "featuredImage": false }
+    };
+</script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/plugins/elementor/assets/js/frontend.min.js?ver=3.25.7'
+    id='elementor-frontend-js'></script>
+<script type='text/javascript' src='https://www.cnkindia.com/wp-includes/js/underscore.min.js?ver=1.13.4'
+    id='underscore-js'></script>
+<script type='text/javascript' id='wp-util-js-extra'>
+    /* <![CDATA[ */
+    var _wpUtilSettings = { "ajax": { "url": "\/wp-admin\/admin-ajax.php" } };
+    /* ]]> */
+</script>
+<script type='text/javascript' src='https://www.cnkindia.com/wp-includes/js/wp-util.min.js?ver=6.3.5'
+    id='wp-util-js'></script>
+<script type='text/javascript' id='wpforms-elementor-js-extra'>
+    /* <![CDATA[ */
+    var wpformsElementorVars = { "captcha_provider": "recaptcha", "recaptcha_type": "v2" };
+    /* ]]> */
+</script>
+<script type='text/javascript'
+    src='https://www.cnkindia.com/wp-content/plugins/wpforms/assets/js/integrations/elementor/frontend.min.js?ver=1.8.6.3'
+    id='wpforms-elementor-js'></script>
+
+
+
+
+
+
+
+
+
+  
+  <!-- certification sections  -->
+
+
+  <div class="GKC_certification_section_main">
+    <div class="GKC_certification_section_left">
+      <h2><span style="color: #3b3b9b; font-size:35px">Latest News</span>
+        <br>
+     
+        <p>Welcome aspirant CA who have cleared IPCC group. Few seats available.
+        <p>Mail your cv to <span style="color: blue;">hr@gkcco.com</span></p>
+        <p>Looking for experienced CA (Audit & Assurance) for Ahmedabad location. Send your cv to <span
+            style="color: blue;">hr@gkcco.com</span></p>
+        </p>
+      </h2>
+      <h2  ><span style="color: #3b3b9b; font-size:35px">Latest Update</span>
+       
+        <p>Welcome aspirant CA who have cleared IPCC group. Few seats available.
+        <p>Mail your cv to <span style="color: blue;">hr@gkcco.com</span></p>
+        <p >Looking for experienced CA (Audit & Assurance) for Ahmedabad location. Send your cv to <span
+            >hr@gkcco.com</span></p>
+        </p>
+      </h2>
+
+    </div>
+    <div class="GKC_certification_section_right">
+      <h3 class="GKC_certification_section_slider_heading">Certificate of appreciation to articles !!</h3>
+      <div class="GKC_certification_section_right_slider">
+        <div class="GKC_certification_section_right_slides">
+          <div class="GKC_certification_section_right_slide">
+            <img src="https://www.gkcco.com/wp-content/uploads/2022/04/4b23826f-2693-43a9-9bb5-bf1c974969e6.jpg"
+              alt="Image 1">
+            <div class="overlay">
+              <h4>Our office article Anchal Shah Secured 4th position in Dastur Essary Competition of Chamber
+                of Tax Consultants. She has been called to
+                Mumbai for facilitation.. majority students in top 10 was from law university ..</h4>
+              <p>PRIVATISATION OF PUBLIC SECTOR UNDERTAKINGS:
+                OPPORTUNITIES AND CHALLENGES
+              </p>
+              <button>Learn More</button>
+            </div>
+          </div>
+          <div class="GKC_certification_section_right_slide">
+            <img src="https://www.gkcco.com/wp-content/uploads/2022/04/2513c064-84ad-4bc5-9632-2c13e45bee09.jpg"
+              alt="Image 2">
+            <div class="overlay">
+              <h4>Second Image Title</h4>
+              <p>Second Image Description</p>
+              <button>Learn More</button>
+            </div>
+          </div>
+          <div class="GKC_certification_section_right_slide">
+            <img src="https://www.gkcco.com/wp-content/uploads/2022/04/b03b9db3-04e4-40a3-8113-7799c6f7a95f.jpg"
+              alt="Image 3">
+            <div class="overlay">
+              <h4>Third Image Title</h4>
+              <p>Third Image Description</p>
+              <button>Learn More</button>
+            </div>
+          </div>
+          <div class="GKC_certification_section_right_slide">
+            <img src="https://www.gkcco.com/wp-content/uploads/2022/04/b4b5fd13-3c5b-4265-80e3-1c85218e3af4.jpg"
+              alt="Image 4">
+            <div class="overlay">
+              <h4>Fourth Image Title</h4>
+              <p>Fourth Image Description</p>
+              <button>Learn More</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="GKC_certification_section_slider_controls">
+        <button class="GKC_certification_section_prev">Prev</button>
+        <span class="GKC_certification_section_slide_indicator">1/4</span>
+        <button class="GKC_certification_section_next">Next</button>
+      </div>
+     
+    </div>
+  </div>
+
+  <script>
+    let sliderIndex = 0;
+    const slides_certificates = document.querySelectorAll('.GKC_certification_section_right_slide');
+    const totalSlides = slides_certificates.length;
+    const indicator = document.querySelector('.GKC_certification_section_slide_indicator');
+
+    function updateSlider() {
+      const offset = -sliderIndex * 100;
+      document.querySelector('.GKC_certification_section_right_slides').style.transform = `translateX(${offset}%)`;
+      indicator.textContent = `${sliderIndex + 1}/${totalSlides}`;
+    }
+
+    function showNextSlide() {
+      sliderIndex = (sliderIndex + 1) % totalSlides;
+      updateSlider();
+    }
+
+    function showPrevSlide() {
+      sliderIndex = (sliderIndex - 1 + totalSlides) % totalSlides;
+      updateSlider();
+    }
+
+    document.querySelector('.GKC_certification_section_next').addEventListener('click', showNextSlide);
+    document.querySelector('.GKC_certification_section_prev').addEventListener('click', showPrevSlide);
+
+    setInterval(showNextSlide, 4000);
+  </script>
+
+  
+
+
+
+ <!-- /*  images gallary_ section */ -->
+
+
+
+ <h2  style="  margin-top: -5px;
+              color: #3b3b9b;
+              font-size: 35px;
+              text-align: center;">53rd Foundation Day Celebration !!</h2>
+  <div class="Gkc_images_gallery_container">
+    <div class="Gkc_images_gallery_wrapper">
+        <!-- First Set of 5 Images -->
+        <img class="Gkc_images_gallery_item" src="https://www.gkcco.com/wp-content/uploads/2022/12/5.jpg" alt="Image 1">
+        <img class="Gkc_images_gallery_item" src="https://www.gkcco.com/wp-content/uploads/2022/12/1.jpg" alt="Image 2">
+        <img class="Gkc_images_gallery_item" src="https://www.gkcco.com/wp-content/uploads/2022/12/2.jpg" alt="Image 3">
+        <img class="Gkc_images_gallery_item" src="https://www.gkcco.com/wp-content/uploads/2022/12/3.jpg" alt="Image 4">
+        <img class="Gkc_images_gallery_item" src="https://www.gkcco.com/wp-content/uploads/2022/12/5.jpg" alt="Image 5">
+        <!-- Second Set of 5 Images -->
+        <img class="Gkc_images_gallery_item" src="https://www.gkcco.com/wp-content/uploads/2022/12/1.jpg" alt="Image 6">
+        <img class="Gkc_images_gallery_item" src="https://www.gkcco.com/wp-content/uploads/2022/12/2.jpg" alt="Image 7">
+        <img class="Gkc_images_gallery_item" src="https://www.gkcco.com/wp-content/uploads/2022/12/5.jpg" alt="Image 8">
+        <img class="Gkc_images_gallery_item" src="https://www.gkcco.com/wp-content/uploads/2022/12/1.jpg" alt="Image 9">
+        <img class="Gkc_images_gallery_item" src="https://www.gkcco.com/wp-content/uploads/2022/12/3.jpg" alt="Image 10">
+    </div>
+
+    <!-- Controls -->
+    <div class="Gkc_images_gallery_controls">
+        <button class="Gkc_images_gallery_button" id="prevButton">Prev</button>
+        <button class="Gkc_images_gallery_button" id="nextButton">Next</button>
+    </div>
+</div>
+
+<script>
+    const wrapper = document.querySelector('.Gkc_images_gallery_wrapper');
+    const prevButton = document.getElementById('prevButton');
+    const nextButton = document.getElementById('nextButton');
+    const totalImages = document.querySelectorAll('.Gkc_images_gallery_item').length;
+    const visibleImages = 5; // Number of images to show at once
+    let gallary_currentIndex = 0;
+
+    // Function to update the gallery display
+    function updateGallery() {
+        const offset = -gallary_currentIndex * 310; // 300px width + 10px margin
+        wrapper.style.transform = `translateX(${offset}px)`;
+    }
+
+    // Handle Next Button Click
+    nextButton.addEventListener('click', () => {
+        if (gallary_currentIndex < totalImages - visibleImages) {
+            gallary_currentIndex++;
+        } else {
+            gallary_currentIndex = 0; // Reset to the first set of images
+        }
+        updateGallery();
+    });
+
+    // Handle Prev Button Click
+    prevButton.addEventListener('click', () => {
+        if (gallary_currentIndex > 0) {
+            gallary_currentIndex--;
+        } else {
+            gallary_currentIndex = totalImages - visibleImages; // Go to the last set of images
+        }
+        updateGallery();
+    });
+
+    // Initialize the gallery
+    updateGallery();
+</script>
+
+
+
+
+
+
+
+
+<!-- industry section ........ -->
+
+
+<div>
+  <h2 style="margin-top: 118px;
+    color: #3b3b9b;
+    font-size: 35px;
+    text-align: center">INDUSTRIES </h2>
+</div>
+
+
+
+{% load static %}
+<div class="home_page_industry_container_top_bax">
+  <div class="home_page_industry_container">
+      <div class="home_page_industry_card">
+          <div class="home_page_industry_icon"><img src="{% static 'images/home_page/flight.png' %}" alt="Aviation">
+          </div>
+          <div class="home_page_industry_heading">Aviation</div>
+      </div>
+      <div class="home_page_industry_card">
+          <div class="home_page_industry_icon"><img src="{% static 'images/home_page/car-autometion.png' %}"
+                  alt="Automobiles"></div>
+          <div class="home_page_industry_heading">Automobiles</div>
+      </div>
+      <div class="home_page_industry_card">
+          <div class="home_page_industry_icon"><img src="{% static 'images/home_page/marketing.png' %}"
+                  alt="BPO / KPO"></div>
+          <div class="home_page_industry_heading">BPO / KPO</div>
+      </div>
+      <div class="home_page_industry_card">
+          <div class="home_page_industry_icon"><img src="{% static 'images/home_page/real_estate.png' %}"
+                  alt="Real Estate"></div>
+          <div class="home_page_industry_heading">Real Estate</div>
+      </div>
+      <div class="home_page_industry_card">
+          <div class="home_page_industry_icon"><img src="{% static 'images/home_page/engineering_steel.png' %}"
+                  alt="Engineering Steel"></div>
+          <div class="home_page_industry_heading">Engineering Steel</div>
+      </div>
+      <div class="home_page_industry_card">
+          <div class="home_page_industry_icon"><img src="{% static 'images/home_page/counsumers.png' %}"
+                  alt="Consumers"></div>
+          <div class="home_page_industry_heading">Consumers</div>
+      </div>
+      <div class="home_page_industry_card">
+          <div class="home_page_industry_icon"><img src="{% static 'images/home_page/energy_evn.png' %}"
+                  alt="Energy Environments"></div>
+          <div class="home_page_industry_heading">Energy Environments</div>
+      </div>
+      <div class="home_page_industry_card">
+          <div class="home_page_industry_icon"><img src="{% static 'images/home_page/hospital.png' %}"
+                  alt="Hospitality"></div>
+          <div class="home_page_industry_heading">Hospitality</div>
+      </div>
+      <div class="home_page_industry_card">
+          <div class="home_page_industry_icon"><img src="{% static 'images/home_page/infrastructures.png' %}"
+                  alt="Infrastructures"></div>
+          <div class="home_page_industry_heading">Infrastructures</div>
+      </div>
+      <div class="home_page_industry_card">
+          <div class="home_page_industry_icon"><img src="{% static 'images/home_page/consulting_Engineer.png' %}"
+                  alt="Consulting Engineer"></div>
+          <div class="home_page_industry_heading">Consulting Engineer</div>
+      </div>
+      <div class="home_page_industry_card">
+          <div class="home_page_industry_icon"><img src="{% static 'images/home_page/financial_services.png' %}"
+                  alt="Financial Services"></div>
+          <div class="home_page_industry_heading">Financial Services</div>
+      </div>
+      <div class="home_page_industry_card">
+          <div class="home_page_industry_icon"><img src="{% static 'images/home_page/banking.png' %}"
+                  alt="Banking and NBSC"></div>
+          <div class="home_page_industry_heading">Banking and NBSC</div>
+      </div>
+      <div class="home_page_industry_card">
+          <div class="home_page_industry_icon"><img src="{% static 'images/home_page/it.png' %}"
+                  alt="Information Technology"></div>
+          <div class="home_page_industry_heading">Information Technology</div>
+      </div>
+      <div class="home_page_industry_card">
+          <div class="home_page_industry_icon"><img src="{% static 'images/home_page/manufacturing.png' %}"
+                  alt="Manufacturing"></div>
+          <div class="home_page_industry_heading">Manufacturing</div>
+      </div>
+      <div class="home_page_industry_card">
+          <div class="home_page_industry_icon"><img src="{% static 'images/home_page/pharmaculture.png' %}"
+                  alt="Pharmaculture"></div>
+          <div class="home_page_industry_heading">Pharmaculture</div>
+      </div>
+      <div class="home_page_industry_card">
+          <div class="home_page_industry_icon"><img src="{% static 'images/home_page/mining.png' %}" alt="Mining">
+          </div>
+          <div class="home_page_industry_heading">Mining</div>
+      </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+<!-- our mission our vission section ...... -->
+  <!-- First Section: Image on Right, Text on Left -->
+  <!-- <section class="GKC_mission_vission_section GKC_mission_vission_section_1">
+    <div class="GKC_mission_vission_text">
+        <h2>Our Mission</h2>
+        <p>
+          At GK Choksi, our mission is to provide expert financial services that empower businesses 
+          to make informed decisions. We aim to offer transparent, timely, and accurate advice in tax
+           planning, compliance, and strategic financial management. Our goal is to help clients 
+           navigate the complexities of finance while achieving sustainable growth and financial security.
+</p>
+        <a href="#">LEARN MORE</a>
+    </div>
+    <div class="GKC_mission_vission_image">
+        <img src="https://www.gkcco.com/wp-content/uploads/2022/12/1.jpg" alt="Image 1">
+        <img src="https://www.gkcco.com/wp-content/uploads/2022/12/5.jpg" alt="Image 2">
+    </div>
+</section> -->
+
+<!-- Second Section: Image on Left, Text on Right -->
+<!-- <section class="GKC_mission_vission_section GKC_mission_vission_section_2">
+  <div class="GKC_mission_vission_text">
+    <h2>Our Vision</h2>
+    <p>At GK Choksi, our vision is to become a trusted partner for businesses, 
+      offering innovative financial solutions that support long-term success.
+      We strive to create lasting relationships by understanding each client’s
+      unique needs and providing tailored, efficient financial services. With a 
+      commitment to integrity and excellence, 
+      </p>
+    <a href="#">LEARN MORE</a>
+</div>
+    <div class="GKC_mission_vission_image">
+        <img src="https://www.gkcco.com/wp-content/uploads/2022/12/2.jpg" alt="Image 3">
+        <img src="https://www.gkcco.com/wp-content/uploads/2022/12/4.jpg" alt="Image 4">
+    </div>
+   
+</section> -->
+
+
+
+
+<style>
+  
+</style>
+
+
+
+
+
+
+  
+<section id="footer">
+  <div class="main-footer">
+    <div class="logoinfo" data-aos="fade-up">
+      <h2>Responsive Footer</h2>
+      <p>By Nikhil</p>
+
+      <div class="contact-details">
+        <h1>Contact Us</h1>
+        <li>
+          <div class="fa fa-phone"></div><a href="tel:+919326048690">+91 0987654321</a></li>
+        <li>
+          <div class="fa fa-envelope"></div><a href="mailto:yourmail@gmail.com">yourmail@gmail.com</a></li>
+        </li>
+    </div>
+  </div>
+  <div class="com " data-aos="fade-up">
+    <h1>About</h1>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Projects</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </div>
+  <div class="info" data-aos="fade-up">
+    <h1>Social Media</h1>
+    <div class="sociallogos">
+      <div class="logobox">
+        <a href="#" class="fa fa-instagram"></a>
+        <a href="#" class="fa fa-linkedin"></a>
+        <a href="#" class="fa fa-facebook"></a>
+        <a href="#" class="fa fa-youtube-play"></a>
+      </div>
+    </div>
+  </div>
+  </div>
+<footer>© Your Copyright 2021 All Rights Reserved</footer>
+</section>
+
+
+<style>
+  
+.main-footer {
+  padding: 70px 0;
+  display: flex;
+  justify-content: space-evenly;
+  background-color: rgb(87 114 144);
+}
+
+.main-footer ul {
+  list-style: none;
+}
+
+.main-footer h1 {
+  font-size: 22px;
+  line-height: 117%;
+  color: #ffffff;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.main-footer h2 {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.main-footer ul li a {
+  color: #ffffffcc;
+  text-decoration:none;
+}
+
+footer {
+  background-color: #19302E;
+  border-top: 1px solid #6EB981;
+  font-size: 17px;
+  padding: 15px 5px;
+  color: #ffffff;
+  text-align: center;
+}
+
+footer a {
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.logoinfo p {
+  color: #6EB981;
+  font-size: 17px;
+  margin-top: 5px;
+}
+
+.contact-details {
+  margin-top: 20px;
+}
+
+.contact-details li {
+  list-style: none;
+  margin: 10px 0;
+}
+
+.contact-details li a {
+  text-decoration:none;
+  color: #f1f1f1;
+}
+
+.contact-details .fa {
+  color: #f1f1f1;
+  margin-right: 10px;
+}
+
+.sociallogos{
+  padding:20px 0;
+}
+
+.sociallogos .logobox a{
+  padding:0 10px;
+  text-decoration:none;
+  color:#ffffff;
+  font-size:22px;
+}
+
+.com ul li{
+  padding:5px 0;
+}
+
+@media only screen and (max-width: 749px) {
+  .main-footer {
+    padding:20px;
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+  }
+    .info{
+      padding:20px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-footer {
+    grid-template-columns: 1fr;
+  }
+  .sociallogos{
+    padding:20px 0;
+  }
+  .com{
+    padding:20px 0;
+  } 
+
+}
+</style>
+
+</body>
+
+</html>

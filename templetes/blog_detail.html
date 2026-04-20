@@ -1,0 +1,251 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    .blog-detail-container {
+        display: flex;
+        justify-content: center;
+        margin: 2em auto;
+        width: 95%;
+        padding: 0 1em;
+        margin-top: 130px;
+    }
+
+    .blog-detail-left {
+        width: 70%;
+        padding-right: 2em;
+        box-sizing: border-box;
+    }
+
+    .blog-detail-right {
+        width: 25%;
+        padding-left: 2em;
+        box-sizing: border-box;
+    }
+
+    .banner img {
+        width: 100%;
+        height: auto;
+    }
+
+    .about-section h1 {
+        font-size: 2.5em;
+        font-weight: bold;
+        color: #333;
+        text-align: left;
+    }
+
+    .underline {
+        height: 3px;
+        background-color: #1b086d;
+        margin-top: 10px;
+    }
+
+    .blog-detail-description p {
+        font-size: 1.2em;
+        line-height: 1.6;
+        color: #555;
+    }
+
+    .blog-content-item {
+        margin-bottom: 2em;
+    }
+
+    .blog-content-image {
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+        margin: 1em 0;
+    }
+
+    .related-blogs, .trending-blogs {
+        margin-bottom: 2em;
+    }
+
+    .related-blog-card, .trending-blog-card {
+        background-color: #fff;
+        margin-bottom: 1em;
+        padding: 1em;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s;
+    }
+
+    .related-blog-card:hover, .trending-blog-card:hover {
+        transform: translateY(-8px);
+    }
+
+    .related-blog-card img, .trending-blog-card img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+    }
+
+    .related-blog-card h3, .trending-blog-card h3 {
+        font-size: 1.2em;
+        margin-top: 1em;
+        color: #333;
+    }
+
+    @media (max-width: 1024px) {
+        .blog-detail-container {
+            flex-direction: column;
+            padding: 0;
+        }
+
+        .blog-detail-left, .blog-detail-right {
+            width: 100%;
+            padding: 0;
+            margin-bottom: 2em;
+        }
+
+        .blog-detail-right {
+            padding-left: 0;
+        }
+
+        .blog-detail-left {
+            padding-right: 0;
+        }
+
+        .about-section h1 {
+            font-size: 2em;
+        }
+
+        .blog-detail-description p {
+            font-size: 1em;
+        }
+
+        .related-blog-card, .trending-blog-card {
+            padding: 0.5em;
+        }
+
+        .related-blog-card h3, .trending-blog-card h3 {
+            font-size: 1em;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .blog-detail-container {
+            padding: 0;
+        }
+
+        .blog-detail-left {
+            padding: 0;
+            margin-bottom: 2em;
+        }
+
+        .related-blog-card, .trending-blog-card {
+            padding: 0.5em;
+        }
+
+        .related-blog-card img, .trending-blog-card img {
+            height: 160px;
+        }
+    }
+</style>
+
+<div class="blog-detail-container">
+    <div class="blog-detail-left">
+        <div class="banner">
+            <img src="{{ blog.blog_top_image_1.url }}" alt="Top Banner">
+        </div>
+
+        <div class="about-section">
+            <h1>{{ blog.blog_name }}</h1>
+        </div>
+
+        <div class="blog-detail">
+            <div class="blog-detail-header">
+                <div class="blog-detail-username" style="
+                    font-weight: 500;
+                    font-size: 20px;
+                    color: blue;"><i style="font-size: 22px;
+                    padding: 10px;
+                    color: black;" class="fa">&#xf007;</i>{{ blog.user_name }}
+                 <span>
+                    <i style="font-size:22px;
+                    padding: 10px;
+                    color: black;" class="fa">&#xf073;</i>  {{blog.date}}
+                 </span>
+                </div>
+            </div>
+
+            <div class="blog-detail-description">
+                <p>{{ blog.description|safe }}</p>
+            </div>
+
+            <!-- Display additional blog images -->
+            {% if blog.blog_top_image_2 %}
+                <div class="blog-detail-image">
+                    <img src="{{ blog.blog_top_image_2.url }}" alt="Blog Image 2" class="blog-content-image">
+                </div>
+            {% endif %}
+            {% if blog.blog_top_image_3 %}
+                <div class="blog-detail-image">
+                    <img src="{{ blog.blog_top_image_3.url }}" alt="Blog Image 3" class="blog-content-image">
+                </div>
+            {% endif %}
+            {% if blog.blog_top_image_4 %}
+                <div class="blog-detail-image">
+                    <img src="{{ blog.blog_top_image_4.url }}" alt="Blog Image 4" class="blog-content-image">
+                </div>
+            {% endif %}
+            {% if blog.blog_top_image_5 %}
+                <div class="blog-detail-image">
+                    <img src="{{ blog.blog_top_image_5.url }}" alt="Blog Image 5" class="blog-content-image">
+                </div>
+            {% endif %}
+
+            <!-- Display Blog Content -->
+            <div class="blog-content-section">
+                {% for content in blog.contents.all %}
+                    <div class="blog-content-item">
+                        <h3>{{ content.title }}</h3>
+                        {% if content.image %}
+                            <img src="{{ content.image.url }}" alt="{{ content.title }}" class="blog-content-image">
+                        {% endif %}
+                        <p style="font-size: 20px;">{{ content.description|safe }}</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <div class="blog-detail-right">
+        <h2>Related Blogs</h2>
+        <div class="related-blogs">
+            {% for related_blog in related_blogs %}
+                <div class="related-blog-card">
+                    <a href="{% url 'blog_detail' related_blog.id %}">
+                        <img src="{{ related_blog.blog_top_image_1.url }}" alt="Related Blog Image">
+                        <h3>{{ related_blog.blog_name }}</h3>
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+
+        <h2>Trending Blogs</h2>
+        <div class="trending-blogs">
+            {% for trending_blog in trending_blogs %}
+                <div class="trending-blog-card">
+                    <a href="{% url 'blog_detail' trending_blog.id %}">
+                        <img src="{{ trending_blog.blog_top_image_1.url }}" alt="Trending Blog Image">
+                        <h3>{{ trending_blog.blog_name }}</h3>
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+{% block extra_js %}
+<script>
+    CKEDITOR.replace('id_description', {
+        toolbar: 'full',
+        height: 300,
+        width: 'auto',
+        extraPlugins: 'codesnippet',  // For adding code snippets
+    });
+</script>
+{% endblock %}
+
+{% endblock %}

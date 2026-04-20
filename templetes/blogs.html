@@ -1,0 +1,348 @@
+{% extends 'base.html' %}  
+{% block content %}
+
+<style>
+/* Card Container */
+.blogs-page-cards-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch; /* Ensures all cards are the same height */
+  gap: 2em;
+  margin: 5em auto;
+  padding: 1em;
+  width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 35px;
+}
+
+/* Individual Card */
+.blogs-page-cards {
+  background-color: #fff;
+  display: flex;
+  flex-direction: column; /* For proper alignment of content */
+  padding: 1.5em;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 1.1);
+  width: 29%;
+  text-align: center;
+  position: relative;
+  transition: transform 0.3s;
+}
+
+.blogs-page-cards:hover {
+  transform: translateY(-8px);
+}
+
+/* Card Image */
+.blogs-page-cards-img {
+  width: 100%;
+  height: 260px;
+  background-color: #ccc;
+  position: relative;
+  overflow: hidden;
+}
+
+.blogs-page-cards-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Center Icon */
+.blogs-page-center-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: rgba(0, 0, 0, 0.6);
+  color: white;
+  padding: 15px;
+  font-size: 24px;
+  cursor: pointer;
+  display: none; /* Hidden by default */
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.blogs-page-cards-img:hover .blogs-page-center-icon {
+  display: block; /* Show the icon on hover */
+  transform: translate(-50%, -50%) scale(1.1); /* Slight zoom effect */
+  text-align: center;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+   text-decoration: none;
+
+}
+
+/* Card Content */
+.blogs-page-cards-heading {
+  font-size: 1.7em;
+  margin-bottom: 1em;
+  margin-top: 10px;
+  text-align: left;
+  font-weight: 600;
+  color: #333;
+  flex-grow: 1;
+  font-family: none;
+}
+
+.blogs-page-cards-text {
+  font-size: 1.3em;
+  text-align: left;
+  color: #555;
+  margin-bottom: 1.5em;
+  line-height: 1.6;
+  margin-top: -19px;
+  flex-grow: 1;
+}
+
+/* Bottom Actions Container */
+.blogs-page-card-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto; /* Push this to the bottom */
+}
+
+.blogs-page-cards-a {
+  padding: 0.8em 1.5em;
+  font-size: 1.3em;
+  margin-left: -23px;
+  font-weight: 500;
+  background-color: #ffffff;
+  color: rgb(0, 0, 0);
+  border: none;
+  color: blue;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  align-self: flex-start;
+}
+
+.blogs-page-cards-a:hover {
+  color: #1b086d;
+}
+
+.blogs-page-card-username {
+  font-size: 1.3em;
+  color: blue;
+  font-weight: 500;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .blogs-page-cards {
+    width: 100%;
+    margin-bottom: 2em;
+  }
+}
+
+/* Search Bar Container */
+.blogs-page-search-bar-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-top: 30px;
+  padding: 1em;
+  box-sizing: border-box;
+}
+
+/* Search Bar Wrapper */
+.blogs-page-search-bar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 600px; /* Maximum width for larger screens */
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Input Field */
+.blogs-page-search-bar input {
+  width: 100%;
+  padding: 0.8em 1em;
+  border: none;
+  outline: none;
+  font-size: 1em;
+  color: #333;
+  background-color: transparent;
+}
+
+/* Search Icon Button */
+.blogs-page-search-bar button {
+  background-color: #007bff;
+  border: none;
+  padding: 0.8em 1.2em;
+  cursor: pointer;
+  color: white;
+  font-size: 1.2em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0 25px 25px 0;
+  transition: background-color 0.3s;
+}
+
+.blogs-page-search-bar button:hover {
+  background-color: #0056b3;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .blogs-page-search-bar {
+    max-width: 90%;
+  }
+
+  .blogs-page-search-bar input {
+    font-size: 0.9em;
+    padding: 0.6em 0.8em;
+  }
+
+  .blogs-page-search-bar button {
+    padding: 0.6em 1em;
+    font-size: 1em;
+  }
+}
+
+.pagination-controls {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.pagination-controls button {
+  padding: 10px 20px;
+  margin: 0 5px;
+  font-size: 16px;
+  cursor: pointer;
+  border: none;
+  border-radius: 5px;
+  background-color: #007bff;
+  color: white;
+}
+
+.pagination-controls button:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+</style>
+
+<div class="banner">
+  <img src="https://www.shutterstock.com/image-photo/young-woman-working-on-computer-600nw-1711024264.jpg" alt="Top Banner">
+</div>
+
+
+<div class="about-section">
+  <h1>Our Blogs</h1>
+  <div style="width: 253px;" class="underline"></div>
+</div>
+
+<div class="blogs-page-search-bar-container">
+  <div class="blogs-page-search-bar">
+    <input type="text" id="search-input" placeholder="Search...">
+    <button>
+      <i style="font-size:24px" class="fa">&#xf002;</i>
+    </button>
+  </div>
+</div>
+
+<div class="blogs-page-cards-container" id="blog-cards-container">
+  {% for blog in blogs_list %}
+  <div class="blogs-page-cards" data-name="{{ blog.blog_name }}">
+    <a href="{% url 'blog_detail' blog.id %}">
+      <div class="blogs-page-cards-img">
+        <img src="{{ blog.blog_top_image_1.url }}" alt="Blog Image">
+        <div class="blogs-page-center-icon">
+          <i style="font-size:24px;margin-top:100px" class="fa">&#xf1e0;</i>
+        </div> 
+      </div>
+      <div class="blogs-page-cards-heading">{{ blog.blog_name|slice:":65" }}</div>
+      <div class="blogs-page-cards-text">
+        {{ blog.description|safe|slice:":180" }}
+      </div>
+      <div class="blogs-page-card-actions">
+        <a class="blogs-page-cards-a">Learn More <i style="padding: 5px; font-size: 20px;" class="fa">&#xf0a9;</i></a>
+        <div class="blogs-page-card-username"><i style="font-size:19px" class="fa">&#xf073;</i>  15 - June - 2024</div>
+      </div>
+    </a>
+  </div>
+  
+  {% endfor %}
+</div>
+
+<!-- Pagination Controls -->
+<div class="pagination-controls" style="text-align: center; margin: 20px;">
+  <button id="prev-btn" disabled>Previous</button>
+  <span id="page-indicator">Page 1/1</span>
+  <button id="next-btn">Next</button>
+</div>
+
+<script>
+  const blogCards = document.querySelectorAll('.blogs-page-cards'); // All blog cards
+  const searchInput = document.getElementById('search-input'); // Search input element
+  const prevBtn = document.getElementById('prev-btn'); // Previous button
+  const nextBtn = document.getElementById('next-btn'); // Next button
+  const pageIndicator = document.getElementById('page-indicator'); // Page indicator
+  const blogsPerPage = 6; // Number of blogs to display per page
+  let currentPage = 1; // Current page
+  let filteredCards = Array.from(blogCards); // Cards to display, initially all
+
+  // Function to update the visible cards based on the search and pagination
+  function updateDisplay() {
+    const totalBlogs = filteredCards.length; // Total number of visible cards
+    const totalPages = Math.ceil(totalBlogs / blogsPerPage); // Total number of pages
+    const startIndex = (currentPage - 1) * blogsPerPage; // Start index for the current page
+    const endIndex = startIndex + blogsPerPage; // End index for the current page
+
+    // Show or hide cards based on the filtered list and current page
+    blogCards.forEach((card) => {
+      card.style.display = 'none'; // Hide all cards initially
+    });
+    filteredCards.forEach((card, index) => {
+      if (index >= startIndex && index < endIndex) {
+        card.style.display = ''; // Show cards in the current page range
+      }
+    });
+
+    // Update button states and page indicator
+    prevBtn.disabled = currentPage === 1; // Disable "Previous" on the first page
+    nextBtn.disabled = currentPage === totalPages || totalBlogs === 0; // Disable "Next" on the last page or if no results
+    pageIndicator.textContent = totalBlogs > 0 ? `Page ${currentPage}/${totalPages}` : 'No results';
+  }
+
+  // Event listener for the search input
+  searchInput.addEventListener('input', () => {
+    const searchQuery = searchInput.value.toLowerCase(); // Get the search query in lowercase
+
+    // Filter cards based on the search query
+    filteredCards = Array.from(blogCards).filter((card) =>
+      card.getAttribute('data-name').toLowerCase().includes(searchQuery)
+    );
+
+    // Reset to the first page and update display
+    currentPage = 1;
+    updateDisplay();
+  });
+
+  // Event listeners for pagination buttons
+  nextBtn.addEventListener('click', () => {
+    currentPage++; // Increment the current page
+    updateDisplay();
+  });
+
+  prevBtn.addEventListener('click', () => {
+    currentPage--; // Decrement the current page
+    updateDisplay();
+  });
+
+  // Initial display of blogs
+  updateDisplay();
+</script>
+
+
+{% endblock %}
